@@ -50,8 +50,8 @@ experimental pAffinity for 171 complexes from this group, comparing the full ear
 model with GraphDTA, the external model with the highest macro-averaged Spearman correlation
 across the 20 qualifying groups. Annotations report within-group Spearman correlation, its
 complex-level bootstrap 95% interval, C-index, and top-10 overlap. The dashed diagonal denotes
-perfect agreement. (b) **Pending one fixed-checkpoint inference on the 1AQ7 complex.** Pocket
-residues are colored by the sum of learned pair-pooling weights over ligand atoms for the
+perfect agreement. (b) Fixed-checkpoint pair-pooling readout for the 1AQ7 complex. Pocket
+residues are colored by the sum of learned pair-pooling weights over ligand atoms for the 96
 distance-selected residue–ligand pairs; ligand atoms and bonds are shown for spatial reference.
 The five highest-weight residues are labeled by chain ordinal and sequence position. This panel
 is a qualitative readout of the model's pooling weights.
@@ -73,14 +73,18 @@ sums them over ligand atoms to obtain one weight per pocket residue. It does not
 Transformer self-attention weights, compute hydrogen-bond or hydrophobic-contact labels, or
 alter the model.
 
-The prepared script runs one inference on the 1AQ7 test complex with affinity labels removed
-from the model batch. It writes pair-level and residue-level CSV files, a 3D Matplotlib figure,
-and a summary containing checkpoint identity and weight checks. The available complex cache
-stores pocket coordinates and sequence positions rather than depositor residue numbering, so
-the plot labels chain ordinal and sequence position; it does not write B-factors or require
-PyMOL.
+One inference was run on the 1AQ7 test complex with affinity labels removed from the model
+batch. The fixed checkpoint selected 96 valid residue–ligand pairs. Their masked-softmax
+pooling weights sum to 1.00000002; after aggregation by residue, positions 174 and 193 had the
+largest weights (0.2414 and 0.1694), and the five highest-weight residues together accounted
+for 0.5973. The run made no optimizer updates and left the model state unchanged. The output
+includes pair-level and residue-level CSV files, a 3D Matplotlib figure, and a summary with
+checkpoint identity and weight checks. The available complex cache stores pocket coordinates
+and sequence positions rather than depositor residue numbering, so the plot labels chain
+ordinal and sequence position. These weights summarize the model's pooling readout and do not
+establish a causal or chemical interaction mechanism.
 
-Run the readout on GPU 7 from the project root:
+To reproduce the readout on GPU 7 from the project root:
 
 ```bash
 bash experiments/lp_pdbbind/case_study_v1/run_capture_gpu7.sh

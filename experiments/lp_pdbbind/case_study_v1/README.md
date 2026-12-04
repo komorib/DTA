@@ -30,12 +30,18 @@ evaluated test set.
 
 ## Fig. 4b readout
 
-The GPU readout has not been run. After activating the `gernabind` environment, execute from the
-repository root:
+The fixed-checkpoint readout was captured on GPU 7 for the 1AQ7 test complex, with affinity
+labels removed from the model batch. It records the original distance top-k selection of 96
+residue–ligand pairs and the model's masked-softmax pair-pooling weights. The pair weights sum to
+1.00000002; the five highest-weight residues account for 0.5973 after aggregation by residue.
+The model state was unchanged and no optimizer steps were taken. The readout is qualitative and
+does not by itself establish a causal or chemical interaction mechanism.
+
+To reproduce it, activate the `gernabind` environment and execute from the repository root:
 
 ```bash
 bash experiments/lp_pdbbind/case_study_v1/run_capture_gpu7.sh
 ```
 
-The output goes to `results/structure_readout_1aq7/`. This is a qualitative pair-pooling
-visualization; the weights are not Transformer self-attention values.
+The output is in `results/structure_readout_1aq7/`. This is a pair-pooling visualization; the
+weights are not Transformer self-attention values.

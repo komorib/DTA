@@ -1,0 +1,109 @@
+{
+  "candidate_pair_count": 96,
+  "captured_weight_definition": "softmax of the model's masked scalar pair-pooling logits",
+  "checkpoint": {
+    "bytes": 105299781,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/aligned_msa/best.pt",
+    "sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad"
+  },
+  "hooked_module": "pair_token_pool.score",
+  "key": "1aq7_protein",
+  "model_state_unchanged": true,
+  "optimizer_steps": 0,
+  "outputs": {
+    "figure_4b.png": "/home/user/wangzhiwen/GerNA-Bind/experiments/lp_pdbbind/case_study_v1/results/structure_readout_1aq7/figure_4b.png",
+    "residue_weights.csv": "/home/user/wangzhiwen/GerNA-Bind/experiments/lp_pdbbind/case_study_v1/results/structure_readout_1aq7/residue_weights.csv",
+    "selected_pair_weights.csv": "/home/user/wangzhiwen/GerNA-Bind/experiments/lp_pdbbind/case_study_v1/results/structure_readout_1aq7/selected_pair_weights.csv"
+  },
+  "pair_candidate_selection": "the model's original distance top-k over valid residue-ligand pairs",
+  "pdb_id": "1aq7",
+  "prediction_normalized_output": 0.6171875,
+  "residue_weight_aggregation": "sum selected residue-atom pair weights by pocket residue, then normalize to sum one",
+  "status": "fixed_checkpoint_pair_pooling_readout_captured",
+  "test_evaluation_summary": {
+    "bytes": 2046,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/summary.json",
+    "sha256": "c05c9fc218381bd1a36c8175a1970dcad25d3ce4430e2fd194b1a18912f881ea"
+  },
+  "test_labels_passed_to_model": false,
+  "test_manifest": {
+    "bytes": 298950,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/test_manifest.json",
+    "sha256": "f8741d40837568c552ca0bd3725e0b079ba855d56d2a663c0bb95c4bc09c95b8"
+  },
+  "test_molecule_cache": {
+    "bytes": 2096990,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/random-molformer-coldstart-gpu7-20261110_085516-83204/molformer_cache/metadata.json",
+    "sha256": "45f968754621ba9febad9df8c05e5ed778bf2a564f55e050798260cfff236752"
+  },
+  "test_molecule_cache_signature": "fde0b3ba067d6cc680eb42df059724d036d05c0baa9a09ed7f843818f0cf6283",
+  "top_five_residues": [
+    {
+      "amino_acid_index": 14,
+      "chain_index": 0,
+      "pdb_id": "1aq7",
+      "pooling_weight": 0.24143588847098654,
+      "residue_index": 50,
+      "selected_pair_count": 13,
+      "sequence_position": 174,
+      "x": 18.944000244140625,
+      "y": 12.657999992370605,
+      "z": 8.395000457763672
+    },
+    {
+      "amino_acid_index": 19,
+      "chain_index": 0,
+      "pdb_id": "1aq7",
+      "pooling_weight": 0.16941427157857553,
+      "residue_index": 60,
+      "selected_pair_count": 12,
+      "sequence_position": 193,
+      "x": 19.1299991607666,
+      "y": 20.674999237060547,
+      "z": 5.9720001220703125
+    },
+    {
+      "amino_acid_index": 16,
+      "chain_index": 0,
+      "pdb_id": "1aq7",
+      "pooling_weight": 0.06458654763742303,
+      "residue_index": 48,
+      "selected_pair_count": 5,
+      "sequence_position": 172,
+      "x": 15.817000389099121,
+      "y": 13.34000015258789,
+      "z": 1.8860000371932983
+    },
+    {
+      "amino_acid_index": 6,
+      "chain_index": 0,
+      "pdb_id": "1aq7",
+      "pooling_weight": 0.062197853832320286,
+      "residue_index": 61,
+      "selected_pair_count": 13,
+      "sequence_position": 194,
+      "x": 15.36400032043457,
+      "y": 21.006000518798828,
+      "z": 6.2779998779296875
+    },
+    {
+      "amino_acid_index": 16,
+      "chain_index": 0,
+      "pdb_id": "1aq7",
+      "pooling_weight": 0.059620420992388394,
+      "residue_index": 59,
+      "selected_pair_count": 6,
+      "sequence_position": 192,
+      "x": 22.226999282836914,
+      "y": 20.038999557495117,
+      "z": 3.822999954223633
+    }
+  ],
+  "training_summary": {
+    "bytes": 7025,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/summary.json",
+    "sha256": "7e445c8a9465557d491cad1e3ed4c4b5028cd94ee832acd6ca6b97c7e9b9069a"
+  },
+  "version": "lp-pdbbind-fullchain-molformer-early-kv-v1",
+  "weight_sum_over_candidates": 1.0000000221189111
+}
