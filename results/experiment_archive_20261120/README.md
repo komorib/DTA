@@ -20,11 +20,20 @@ a branch for future result reports. The model and training code remain on the
 - `reports/LP_PDBBind_external_model_comparison_20261120.md`: external model
   comparison, including native historical scores and common-key validation/test
   recomputation.
+- `reports/LP_PDBBind_case_study_draft_20261204.md`: within-sequence ranking
+  analysis on the common LP-PDBBind test predictions, with the manuscript draft
+  and the pending fixed-checkpoint structure readout stated explicitly.
 - `reports/LP_PDBBind_external_fair_test_plan.md`: sealed external-model
   protocol and provenance boundary.
 - `reports/pdbbind_protein_ligand_experiment_record.md`: earlier PDBbind
   protein-ligand setup and experiment record.
 - `snapshots/`: aggregate JSON/CSV evidence and historical source summaries.
+- `snapshots/case_study_v1/`: case-study table, per-group values, summary hashes,
+  and Fig. 4a from the fixed prediction archives. Fig. 4b is pending the GPU 7
+  readout command documented in the report.
+- Supporting analysis and fixed-checkpoint readout scripts are in
+  `experiments/lp_pdbbind/case_study_v1/` at the repository root. The input
+  datasets, feature stores, and checkpoint remain outside this archive.
 
 The external-model aggregate seal is stored at
 `snapshots/external_models/sealed_seven_test_20261017.json`.
