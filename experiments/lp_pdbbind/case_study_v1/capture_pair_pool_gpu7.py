@@ -80,15 +80,17 @@ def capture_pair_indices(module, arguments):
     }
 
 
-def capture_score_weights(module, _arguments, output):
-    state = getattr(module, "_case_study_pair_state", None)
-    require(state is not None, "pair indices were not captured before the score layer")
-    logits = output.squeeze(-1)
-    token_mask = state["token_mask"].to(device=logits.device)
-    logits = logits.masked_fill(~token_mask, -1.0e4)
-    # Keep the readout in FP32 so the saved values are representable by NumPy
-    # and the normalization check is not limited by autocast BF16 rounding.
-    state["weights"] = torch.softmax(logits, dim=1).float().detach().cpu()
+def capture_score_weights(pair_pool):
+    def hook(_module, _arguments, output):
+        state = getattr(pair_pool, "_case_study_pair_state", None)
+        require(state is not None, "pair indices were not captured before the score layer")
+        logits = output.squeeze(-1)
+        token_mask = state["token_mask"].to(device=logits.device)
+        logits = logits.masked_fill(~token_mask, -1.0e4)
+        # Keep the readout in FP32 so the saved values are representable by NumPy
+        # and the normalization check is not limited by autocast BF16 rounding.
+        state["weights"] = torch.softmax(logits, dim=1).float().detach().cpu()
+    return hook
 
 
 def create_pair_figure(item, residue_rows, output_path):
@@ -199,7 +201,7 @@ def main():
     pair_pool = model.pair_token_pool
     pair_pool._case_study_pair_state = None
     pair_hook = pair_pool.register_forward_pre_hook(capture_pair_indices)
-    score_hook = pair_pool.score.register_forward_hook(capture_score_weights)
+    score_hook = pair_pool.score.register_forward_hook(capture_score_weights(pair_pool))
     try:
         with torch.inference_mode(), torch.autocast(device_type="cuda", dtype=torch.bfloat16):
             output = model(batch)
