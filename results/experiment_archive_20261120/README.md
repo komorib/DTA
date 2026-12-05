@@ -23,6 +23,9 @@ a branch for future result reports. The model and training code remain on the
 - `reports/LP_PDBBind_case_study_draft_20261204.md`: within-sequence ranking
   analysis on the common LP-PDBBind test predictions, with the manuscript draft
   and the completed fixed-checkpoint structure readout.
+- `reports/LP_PDBBind_coldness_case_study_20261205.md`: test-target sequence-coldness
+  analysis, including the protein/ligand overlap measurements, cold/warm target
+  comparison, and PIM1 case.
 - `reports/LP_PDBBind_external_fair_test_plan.md`: sealed external-model
   protocol and provenance boundary.
 - `reports/pdbbind_protein_ligand_experiment_record.md`: earlier PDBbind
@@ -31,18 +34,23 @@ a branch for future result reports. The model and training code remain on the
 - `snapshots/case_study_v1/`: case-study table, per-group values, summary hashes,
   and Figs. 4a and 4b from the fixed prediction archives and the completed
   fixed-checkpoint pair-pooling readout.
+- `snapshots/coldness_case_study_v1/`: fixed seven-model common predictions,
+  44-target table, underlying data, figures, and provenance for the coldness
+  analysis. The user-supplied coldness CSV, model checkpoints, feature caches,
+  and raw structures remain outside the archive.
 - Supporting analysis and fixed-checkpoint readout scripts are in
-  `experiments/lp_pdbbind/case_study_v1/` at the repository root. The input
-  datasets, feature stores, and checkpoint remain outside this archive.
+  `experiments/lp_pdbbind/case_study_v1/` and
+  `experiments/lp_pdbbind/coldness_case_study_v1/` at the repository root. The
+  input datasets, feature stores, raw structures, and checkpoints remain outside
+  this archive.
 
 The external-model aggregate seal is stored at
 `snapshots/external_models/sealed_seven_test_20261017.json`.
 
-The snapshots contain aggregate metrics and protocol metadata only. Model
-checkpoints, feature caches, datasets, logs, and per-example prediction arrays
-are excluded. Some reports refer to original `.codex_runtime` locations as
-provenance; the aggregate result files needed to inspect the reported metrics
-are included here.
+The snapshots contain result-level predictions, aggregate metrics, and protocol
+metadata. Model checkpoints, feature caches, raw datasets, and logs are excluded.
+Some reports refer to original `.codex_runtime` locations as provenance; the
+result files needed to inspect the reported metrics are included here.
 
 ## Future results
 

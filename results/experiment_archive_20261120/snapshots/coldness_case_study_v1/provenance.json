@@ -1,0 +1,442 @@
+{
+  "analysis_type": "retrospective_coldness_stratified_target_ranking",
+  "bootstrap": {
+    "method": "complex-level percentile bootstrap within each target",
+    "repetitions": 1000,
+    "reported_for": "Model",
+    "seed": 20261204
+  },
+  "coldness_reference": "maximum sequence identity to all official new_split=train entries in the supplied coldness CSV",
+  "coldness_reference_note": "The model's fixed train manifest contains 11,037 entries versus 11,513 official train rows; the project did not apply CL1/non-covalent filtering. Supplied identity values were therefore retained as official-split measurements, as specified.",
+  "common_key_sha256": "c4a475c98d08b6c347c8fc0c4298c7d2c4197e7400bc47733b7c98087df0517f",
+  "eligible_common_prediction_complex_counts": {
+    "cold": 115,
+    "intermediate": 35,
+    "warm": 973
+  },
+  "eligible_common_prediction_target_counts": {
+    "cold": 8,
+    "intermediate": 2,
+    "warm": 34
+  },
+  "eligible_target_counts_on_full_official_test": {
+    "cold": 8,
+    "intermediate": 2,
+    "warm": 34
+  },
+  "fixed_baseline": "TANKBind",
+  "fixed_baseline_selection": "TANKBind, selected from prior pooled full-test comparison; verified as the best external model by pooled Spearman on this same 4,291-key common set before subgroup comparison",
+  "inputs": {
+    "coldness_csv": {
+      "path": "/home/user/wangzhiwen/GerNA-Bind/test_complex_coldness (1).csv",
+      "rows": 4860,
+      "sha256": "ccfcdbb161d22fe0197343d3a2e6fd9b32dddeef2ff46e3c335e7e926185408f"
+    },
+    "full_model_test_summary": {
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/summary.json",
+      "sha256": "c05c9fc218381bd1a36c8175a1970dcad25d3ce4430e2fd194b1a18912f881ea"
+    },
+    "model_predictions": {
+      "3DProtDTA": {
+        "checkpoint": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/3dprot_seed42/best_model.pt",
+          "sha256": "f24f1dd311d9d81e9843d64c3793ac2a146a04162a7ea4513724e669ab218c5e"
+        },
+        "prediction_archive": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/3dprot_seed42/test_predictions.npz",
+          "prediction_count": 4730,
+          "sha256": "778a813f3e388fffa6e453e0b0b57b4ff282ee1d776ad8815cc08235664a298a"
+        },
+        "prediction_provenance": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/3dprot_seed42/test_predictions.provenance.json",
+        "prediction_scale": "original -log10 affinity scale; archive values are not z-scored"
+      },
+      "AttentionMGT": {
+        "checkpoint": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/attentionmgt_seed42/best_model.pt",
+          "sha256": "29278893de4488179049b9957593e3ec35fbc3a1f6600bf38e8106b8a9f87111"
+        },
+        "prediction_archive": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/attentionmgt_seed42/test_predictions.npz",
+          "prediction_count": 4310,
+          "sha256": "d0dbdbdd86fb87ecc0f4cff97048c69d7d584b170d13bbcbdf2a49b6d511f781"
+        },
+        "prediction_provenance": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/attentionmgt_seed42/test_predictions.provenance.json",
+        "prediction_scale": "original -log10 affinity scale; archive values are not z-scored"
+      },
+      "CASTER": {
+        "checkpoint": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/caster_seed42/best_model.pt",
+          "sha256": "690509fe91bf8c7e3a97c5a438f4808d298dfcb010dc87895466041ae178d02c"
+        },
+        "prediction_archive": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/caster_seed42/test_predictions.npz",
+          "prediction_count": 4687,
+          "sha256": "c779a3e3a354471416b724fa7ca61092c561baa1ceb2a535bad0d65308d8ea71"
+        },
+        "prediction_provenance": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/caster_seed42/test_predictions.provenance.json",
+        "prediction_scale": "original -log10 affinity scale; archive values are not z-scored"
+      },
+      "DeepDTAGen": {
+        "checkpoint": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/deepdtagen_seed42/best_model.pt",
+          "sha256": "5af5e4b458fc515ed9871c21517344bfeb45285a69172a0bb313ac54ed3aceec"
+        },
+        "prediction_archive": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/deepdtagen_seed42/test_predictions.npz",
+          "prediction_count": 4730,
+          "sha256": "1faaf15fe1cb276c2f234220d6e71cc4f38f79424b7207ff24faa5431db7fafe"
+        },
+        "prediction_provenance": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/deepdtagen_seed42/test_predictions.provenance.json",
+        "prediction_scale": "original -log10 affinity scale; archive values are not z-scored"
+      },
+      "GraphDTA": {
+        "checkpoint": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/graphdta_seed42/best_model.pt",
+          "sha256": "13add9d912d267e010a9f15b66eed73408498661cc313f7a3e555ea0bee606c5"
+        },
+        "prediction_archive": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/graphdta_seed42/test_predictions.npz",
+          "prediction_count": 4730,
+          "sha256": "34a2a9a4a234010de1d633f7a0ce3c3c7dd8cc0c38a1f21b851c408f0c2ad7b6"
+        },
+        "prediction_provenance": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/graphdta_seed42/test_predictions.provenance.json",
+        "prediction_scale": "original -log10 affinity scale; archive values are not z-scored"
+      },
+      "Model": {
+        "checkpoint": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/aligned_msa/best.pt",
+          "sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad"
+        },
+        "prediction_archive": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/test_predictions.npz",
+          "prediction_count": 4751,
+          "sha256": "66136961dca14d5a16b85d0096abd12861206bdfdf2c8e83b7aee98d5cc5ea46"
+        },
+        "prediction_provenance": null,
+        "prediction_scale": "original -log10 affinity scale; archive values are not z-scored"
+      },
+      "TANKBind": {
+        "checkpoint": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/tankbind_seed42/best_model.pt",
+          "sha256": "b86ed13de6ce10cd3df87848f3576e284a4ab7394deb79aca89e1a4e18dd4145"
+        },
+        "prediction_archive": {
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/tankbind_seed42/test_predictions.npz",
+          "prediction_count": 4751,
+          "sha256": "698b85b39b016ce741149a74716b1a89b630d117fbc46783ec6fc348880ca617"
+        },
+        "prediction_provenance": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/tankbind_seed42/test_predictions.provenance.json",
+        "prediction_scale": "original -log10 affinity scale; archive values are not z-scored"
+      }
+    },
+    "model_training_manifest": {
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/train_manifest.json",
+      "sample_count": 11037,
+      "sha256": "def47b0307750099bcd8accc17ac5c6960d4d92ffc789daac2cadb10faf55213"
+    },
+    "official_index": {
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/LP_PDBBind.csv",
+      "sha256": "121ca090fede90ec87b214ddae939f2c37803b2ab7b36be6933819b29216f93a",
+      "test_rows": 4860
+    },
+    "official_test_manifest": {
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/test_manifest.json",
+      "sha256": "f8741d40837568c552ca0bd3725e0b079ba855d56d2a663c0bb95c4bc09c95b8"
+    }
+  },
+  "labels_max_abs_difference_vs_official_index": 0.0,
+  "ligand_similarity_method": "maximum ECFP4 Tanimoto (radius 2, 2048 bits), as specified for the supplied coldness table",
+  "official_test_coldness_distribution": {
+    "complex_weighted": {
+      "fraction_identity_gte_0_90": 0.5806584362139918,
+      "fraction_identity_lt_0_30": 0.14218106995884774,
+      "median_max_train_identity": 0.983739837398374,
+      "n": 4860
+    },
+    "ligand_max_tanimoto": {
+      "fraction_gte_0_80": 0.036585365853658534,
+      "median": 0.36198686371100164,
+      "missing_n": 22,
+      "nonmissing_n": 4838
+    },
+    "unique_exact_sequence_groups": {
+      "fraction_identity_gte_0_90": 0.44780635400907715,
+      "median_max_train_identity": 0.5813148788927336,
+      "n": 2644
+    }
+  },
+  "outputs": {
+    "fig4a": "/home/user/wangzhiwen/GerNA-Bind/experiments/lp_pdbbind/coldness_case_study_v1/results/fig4a.png",
+    "fig4b": "/home/user/wangzhiwen/GerNA-Bind/experiments/lp_pdbbind/coldness_case_study_v1/results/fig4b.png",
+    "per_target_table": "/home/user/wangzhiwen/GerNA-Bind/experiments/lp_pdbbind/coldness_case_study_v1/results/table2_per_target.csv",
+    "predictions": "/home/user/wangzhiwen/GerNA-Bind/experiments/lp_pdbbind/coldness_case_study_v1/results/predictions.csv",
+    "underlying_data": "/home/user/wangzhiwen/GerNA-Bind/experiments/lp_pdbbind/coldness_case_study_v1/results/fig4_underlying_data.csv"
+  },
+  "pim1_case": {
+    "affinity_span_full_test": 7.52,
+    "baseline_c_index": 0.7867647058823529,
+    "baseline_spearman": 0.7230392156862746,
+    "common_n": 17,
+    "full_test_n": 19,
+    "max_train_identity": 0.3443223443223443,
+    "median_max_tanimoto": 0.303030303030303,
+    "model_c_index": 0.8161764705882353,
+    "model_spearman": 0.7941176470588236,
+    "model_spearman_ci95": [
+      0.3959401026951331,
+      0.952736927532987
+    ],
+    "representative_pdb": "1xws",
+    "target_group_id": "1630"
+  },
+  "pooled_common_set_metrics": {
+    "3DProtDTA": {
+      "c_index": 0.6457685958121125,
+      "mae": 1.3530879176443646,
+      "pearson": 0.4190609007658123,
+      "prediction_max": 9.499675750732422,
+      "prediction_min": 2.1745171546936035,
+      "rmse": 1.7778660424543682,
+      "spearman": 0.41614255859446087
+    },
+    "AttentionMGT": {
+      "c_index": 0.5780460483708589,
+      "mae": 1.3727032302348825,
+      "pearson": 0.23991136412775985,
+      "prediction_max": 7.764508247375488,
+      "prediction_min": 3.150669813156128,
+      "rmse": 1.7709954183035936,
+      "spearman": 0.23319214960693982
+    },
+    "CASTER": {
+      "c_index": 0.6606125916421808,
+      "mae": 1.2194456664467437,
+      "pearson": 0.4824806493611644,
+      "prediction_max": 8.922985076904297,
+      "prediction_min": 3.124281167984009,
+      "rmse": 1.524568366013896,
+      "spearman": 0.4661178231693435
+    },
+    "DeepDTAGen": {
+      "c_index": 0.6131921485172075,
+      "mae": 1.3627012538265386,
+      "pearson": 0.35481931424845287,
+      "prediction_max": 10.508580207824707,
+      "prediction_min": 2.8568527698516846,
+      "rmse": 1.7252656677809763,
+      "spearman": 0.32966137742319485
+    },
+    "GraphDTA": {
+      "c_index": 0.6487791901755573,
+      "mae": 1.2709084400122772,
+      "pearson": 0.39619759432172375,
+      "prediction_max": 25.2686767578125,
+      "prediction_min": 3.5569019317626953,
+      "rmse": 1.6115084987340422,
+      "spearman": 0.4382311129318565
+    },
+    "Model": {
+      "c_index": 0.6899439730802319,
+      "mae": 1.1371371811633073,
+      "pearson": 0.5695186864925876,
+      "prediction_max": 8.760458901002156,
+      "prediction_min": 3.568206618938379,
+      "rmse": 1.4397528119971137,
+      "spearman": 0.5412391996321578
+    },
+    "TANKBind": {
+      "c_index": 0.6834562928575102,
+      "mae": 1.2553886650314812,
+      "pearson": 0.5595313545637388,
+      "prediction_max": 9.906805992126465,
+      "prediction_min": 2.068352222442627,
+      "rmse": 1.594228798371676,
+      "spearman": 0.5248461464254538
+    }
+  },
+  "prediction_count_all_official_test": 4860,
+  "prediction_count_common": 4291,
+  "predictions_outside_nominal_0_14_range": {
+    "count": 2,
+    "values_retained_without_clipping": [
+      {
+        "label": 8.38,
+        "model": "GraphDTA",
+        "pdb_id": "6hzx",
+        "prediction": 18.040992736816406
+      },
+      {
+        "label": 7.52,
+        "model": "GraphDTA",
+        "pdb_id": "6q9t",
+        "prediction": 25.2686767578125
+      }
+    ]
+  },
+  "sequence_identity_method": "Smith-Waterman local alignment with BLOSUM62, gap-open 11, gap-extension 1; exact matches divided by query-sequence length, as specified for the supplied coldness table",
+  "split": "LP-PDBBind official test",
+  "status": "complete",
+  "target_grouping": "exact raw sequence string from data/LP_PDBBind.csv; one-to-one correspondence with supplied target_group_id verified",
+  "target_level_group_comparison": {
+    "delta_rho_cold_vs_warm_mann_whitney": {
+      "cold_target_count": 8,
+      "p_value_two_sided": 0.3516149195224933,
+      "rank_biserial_effect_cold_greater_than_warm": 0.22058823529411775,
+      "u_statistic": 166.0,
+      "warm_target_count": 34
+    },
+    "delta_rho_model_minus_baseline": {
+      "cold": {
+        "mean": 0.10053780517364348,
+        "standard_error": 0.07331300164232808,
+        "target_count": 8
+      },
+      "warm": {
+        "mean": 0.05808277249228416,
+        "standard_error": 0.049884924301649876,
+        "target_count": 34
+      }
+    },
+    "fixed_baseline": "TANKBind",
+    "groups": {
+      "cold": {
+        "eligible_target_count": 8,
+        "models": {
+          "3DProtDTA": {
+            "mean_spearman": 0.22409307413675503,
+            "standard_error": 0.1159846362851361,
+            "valid_target_count": 8
+          },
+          "AttentionMGT": {
+            "mean_spearman": 0.19423770033153098,
+            "standard_error": 0.07397050361987957,
+            "valid_target_count": 8
+          },
+          "CASTER": {
+            "mean_spearman": 0.4204051077314479,
+            "standard_error": 0.11088807504234818,
+            "valid_target_count": 8
+          },
+          "DeepDTAGen": {
+            "mean_spearman": 0.5317675992743138,
+            "standard_error": 0.08134612727641427,
+            "valid_target_count": 8
+          },
+          "GraphDTA": {
+            "mean_spearman": 0.5705105580828345,
+            "standard_error": 0.06223902255577701,
+            "valid_target_count": 8
+          },
+          "Model": {
+            "mean_spearman": 0.6195636987970854,
+            "standard_error": 0.08196138102854335,
+            "valid_target_count": 8
+          },
+          "TANKBind": {
+            "mean_spearman": 0.5190258936234419,
+            "standard_error": 0.05005997471234783,
+            "valid_target_count": 8
+          }
+        }
+      },
+      "intermediate": {
+        "eligible_target_count": 2,
+        "models": {
+          "3DProtDTA": {
+            "mean_spearman": 0.44271811947365974,
+            "standard_error": 0.27056859381305354,
+            "valid_target_count": 2
+          },
+          "AttentionMGT": {
+            "mean_spearman": 0.4965823270179287,
+            "standard_error": 0.15376732333172166,
+            "valid_target_count": 2
+          },
+          "CASTER": {
+            "mean_spearman": 0.22237100665565074,
+            "standard_error": 0.11747590176054581,
+            "valid_target_count": 2
+          },
+          "DeepDTAGen": {
+            "mean_spearman": 0.49770677395545565,
+            "standard_error": 0.16429073862428162,
+            "valid_target_count": 2
+          },
+          "GraphDTA": {
+            "mean_spearman": 0.3911249705654516,
+            "standard_error": 0.3431407637002826,
+            "valid_target_count": 2
+          },
+          "Model": {
+            "mean_spearman": 0.6246600601651329,
+            "standard_error": 0.22149378598871333,
+            "valid_target_count": 2
+          },
+          "TANKBind": {
+            "mean_spearman": 0.5193039395818236,
+            "standard_error": 0.2778988576209736,
+            "valid_target_count": 2
+          }
+        }
+      },
+      "warm": {
+        "eligible_target_count": 34,
+        "models": {
+          "3DProtDTA": {
+            "mean_spearman": 0.17064684760540114,
+            "standard_error": 0.06992814430574304,
+            "valid_target_count": 34
+          },
+          "AttentionMGT": {
+            "mean_spearman": 0.12594450360947965,
+            "standard_error": 0.06291169281011694,
+            "valid_target_count": 34
+          },
+          "CASTER": {
+            "mean_spearman": 0.28689760723787333,
+            "standard_error": 0.0718144290068763,
+            "valid_target_count": 34
+          },
+          "DeepDTAGen": {
+            "mean_spearman": 0.24197381692905448,
+            "standard_error": 0.06005197160896987,
+            "valid_target_count": 34
+          },
+          "GraphDTA": {
+            "mean_spearman": 0.17284477541567703,
+            "standard_error": 0.06836365394373216,
+            "valid_target_count": 34
+          },
+          "Model": {
+            "mean_spearman": 0.2870100682923634,
+            "standard_error": 0.06002104452609811,
+            "valid_target_count": 34
+          },
+          "TANKBind": {
+            "mean_spearman": 0.22892729580007926,
+            "standard_error": 0.07091864296711316,
+            "valid_target_count": 34
+          }
+        }
+      }
+    }
+  },
+  "test_labels_passed_to_model": false,
+  "thresholds": {
+    "cold_max_train_identity_lt": 0.4,
+    "intermediate_range": "[0.40, 0.90)",
+    "minimum_full_official_test_affinity_span": 2.0,
+    "minimum_full_official_test_complexes_per_target": 10,
+    "selection_applied_before_prediction_metrics": true,
+    "warm_max_train_identity_gte": 0.9
+  },
+  "training_or_optimizer_steps": 0,
+  "training_set_audit": {
+    "model_train_manifest_rows": 11037,
+    "official_CL1_non_covalent_rows": 7393,
+    "official_train_rows": 11513,
+    "official_train_rows_absent_from_model_manifest": 476,
+    "official_train_rows_in_model_manifest": 11037,
+    "official_train_rows_selected_by_CL1_non_covalent_filter": 7114
+  }
+}
