@@ -41,4 +41,10 @@ For PIM1, the official group has 19 test complexes and the seven-model common se
 
 Task B (pose calibration for PIM1) and Task C (virtual screening) are not part of this offline analysis. Per the supplied protocol, Task C is conditional on Task B's redocking result.
 
-See [`TASK_B_preflight.md`](TASK_B_preflight.md) for the fixed PIM1 docking plan and the missing local inputs/tools identified during preparation.
+See [`TASK_B_preflight.md`](TASK_B_preflight.md) for the fixed PIM1 docking plan, prepared inputs, and exact commands.
+
+## Task B: PIM1 docking pose calibration
+
+The CPU runner creates all 38 redock/crossdock poses from the prepared RCSB structures and writes the scoring manifest automatically. The GPU scorer keeps the ligand graph and atom mapping compatible with the fixed checkpoint, verifies all 18 native predictions against the archived outputs within `1e-4`, and then scores the poses. `4dtk` is docked and included in structural pose analysis; it has no fixed-model cache or archived prediction and is omitted from model-score metrics.
+
+Follow [`TASK_B_preflight.md`](TASK_B_preflight.md) to run the CPU docking command first and the GPU 7 scoring command after it finishes.

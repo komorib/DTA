@@ -1,24 +1,80 @@
-# Task B preflight: PIM1 pose calibration
+# Task B: PIM1 pose calibration
 
-Task A is complete. This file records the next protocol step and the assets needed to implement it.
+Task A is complete. This note records the fixed docking protocol, prepared inputs, and the commands to run Task B.
 
-## Fixed protocol from the supplied specification
+## Fixed protocol
 
 - Target: PIM1, group `1630`, representative structure 1XWS.
-- Test complexes (19): `1xws, 3c4e, 4dtk, 4k1b, 4rpv, 4ty1, 4wrs, 4wsy, 4wt6, 4xh6, 5dgz, 5dhj, 5dia, 5eol, 5ipj, 5kzi, 6bsk, 6mt0, 6no9`.
-- Vina box: center `(-18.46, -37.06, 0.14)`, size `(20, 20, 20.1)` Å.
-- Vina: exhaustiveness 32, 9 modes, seed 20261001, use top-1 pose.
-- Make a redock pose for each ligand with its own crystal receptor and a crossdock pose for each ligand in the 1XWS receptor frame.
+- Complex IDs: `1xws, 3c4e, 4dtk, 4k1b, 4rpv, 4ty1, 4wrs, 4wsy, 4wt6, 4xh6, 5dgz, 5dhj, 5dia, 5eol, 5ipj, 5kzi, 6bsk, 6mt0, 6no9`.
+- Vina box: center `(-18.46, -37.06, 0.14)` Å, size `(20, 20, 20.1)` Å.
+- Vina settings: exhaustiveness 32, 9 modes, seed `20261001`; analyze the top-ranked pose.
+- Generate a redock pose in each complex's own receptor and a crossdock pose in the 1XWS receptor frame for each ligand.
 - Report symmetry-corrected RMSD and the fraction below 2 Å.
-- Before interpreting docking poses, reprocess all 19 crystal poses and compare each main-model prediction with the archived fixed-checkpoint result; every absolute difference must be `<=1e-4`.
-- Only if redock Spearman decreases by less than 0.10 versus crystal does the protocol allow Task C.
+- Before interpreting model scores, rebuild all available native model inputs and require predictions to match the archived fixed-checkpoint predictions within `1e-4` affinity units.
+- Task C is allowed only if redock Spearman decreases by less than 0.10 versus the crystal-pose result.
 
-## Workspace preflight on 2026-12-05
+## Prepared inputs
 
-The original standalone PDB/SDF filenames are absent from the workspace, but the training source LMDB (`data/PDBbind_chain_lmdb_esm_gernabind_v2`) retains the structure-derived input used by the model. For 18 of the 19 listed PIM1 complexes it contains protein heavy-atom coordinates and residue/sequence annotations, plus the ligand RDKit molecule and its crystal coordinates. `export_pim1_native_structures_from_lmdb.py` exports these cached records to `.codex_runtime/pim1_docking/cache_export/` for a first reconstruction pass.
+RCSB mmCIF structures were downloaded for all 19 IDs and reconciled against the fixed-model source cache where available. The ready-to-use manifest is:
 
-The cache does not preserve original PDB residue numbering/insertion codes or non-protein atoms. Its protein atom records contain standard amino-acid atoms with C/N/O/S elements, so any structural metal or other required heteroatom must be checked against the original structure source before docking. The cache export will use sequential residue numbering. `4dtk` is absent from the source LMDB/index and the final test manifest; it has no archived model test prediction. It must be sourced and featurized separately if the fixed 19-complex protocol is to include it, and must be identified as a newly reconstructed input.
+```text
+.codex_runtime/pim1_docking/rcsb_prepared_v5/manifest.csv
+```
 
-An isolated docking environment is installed at `/tmp/pim1_docking_env`; it contains AutoDock Vina 1.2.7, Meeko 0.8.0, RDKit 2026.03.1, and spyrmsd 0.9.0. The `gernabind` environment was not changed. The separate `cold_targets_and_docking_boxes.csv` is absent, but the required PIM1 box values are specified above.
+The manifest contains exactly 19 unique IDs, chain A, receptor PDBs, bound-ligand SDFs, explicit source reconciliation, and a metal review. No structural metals were present in these selected receptor chains. Receptors contain the selected PIM1 chain with waters and other non-protein heteroatoms removed.
 
-No docking or model rescoring has been run. Before interpreting docking results, the reconstructed crystal inputs must reproduce the archived main-model predictions within `1e-4`. Task C remains gated by the redock result.
+For the 18 complexes with a fixed-model cache record, each ligand SDF keeps the cache's molecular graph and atom order and uses the deposited RCSB native coordinates. This allows the docking poses to map back to the fixed model's ligand atoms. The 6BSK cache ligand differs from the RCSB native coordinates by 0.590132 Å RMSD; the docking input therefore uses the RCSB coordinates, and the discrepancy is recorded in `provenance.json`. `4dtk` has an RCSB receptor and ligand but no fixed-model cache record or archived prediction, so it is included in docking and native-pose RMSD reporting but not fixed-model pose scoring. Model-score metrics cover the 18 complexes with archived model inputs.
+
+The docking tools are installed in the isolated environment `/tmp/pim1_docking_env` (Vina 1.2.7, Meeko 0.8.0, PDB2PQR 3.6.1, RDKit, and spyrmsd). The project `gernabind` environment was not modified. Receptor preparation applies PropKa protonation at pH 7.4 with PDB2PQR, then writes receptor PDBQT with Meeko. PDB2PQR may add missing heavy atoms and optimize receptor geometry as part of this preparation.
+
+For this workspace, the RCSB CIF download and ligand/protein reconciliation are already complete, so continue directly with the CPU docking command below. To recreate the prepared manifest on a clean copy, first ensure `data/PDBbind_chain_lmdb_esm_gernabind_v2` is present, then run:
+
+```bash
+/tmp/pim1_docking_env/bin/python \
+  experiments/lp_pdbbind/coldness_case_study_v1/download_pim1_rcsb_cifs.py \
+  --output .codex_runtime/pim1_docking/rcsb_cif
+
+/tmp/pim1_docking_env/bin/python \
+  experiments/lp_pdbbind/coldness_case_study_v1/prepare_pim1_docking_inputs_from_rcsb.py \
+  --cif-dir .codex_runtime/pim1_docking/rcsb_cif \
+  --output .codex_runtime/pim1_docking/rcsb_prepared_v5 \
+  --ligand-cache .codex_runtime/pim1_docking/rcsb_ligand_instances
+```
+
+## Run CPU docking
+
+Run from the repository root. This creates a new output directory, prepares the receptors and ligands, and runs all 38 redock/crossdock jobs:
+
+```bash
+/tmp/pim1_docking_env/bin/python \
+  experiments/lp_pdbbind/coldness_case_study_v1/run_vina_task_b.py \
+  --manifest .codex_runtime/pim1_docking/rcsb_prepared_v5/manifest.csv \
+  --output .codex_runtime/pim1_docking/task_b_vina_v1 \
+  --vina /tmp/pim1_docking_env/bin/vina \
+  --pdb2pqr /tmp/pim1_docking_env/bin/pdb2pqr \
+  --mk-prepare-ligand /tmp/pim1_docking_env/bin/mk_prepare_ligand.py \
+  --mk-prepare-receptor /tmp/pim1_docking_env/bin/mk_prepare_receptor.py \
+  --mk-export /tmp/pim1_docking_env/bin/mk_export.py
+```
+
+Vina uses all available CPU threads. The runner writes `pose_calibration.csv`, pose files, tool/input hashes, alignment details, and `pose_manifest_for_model_scoring.csv` beneath the output directory. It does not train or run the affinity model.
+
+## Run fixed-model scoring on GPU 7
+
+After CPU docking finishes successfully, run:
+
+```bash
+GPU_ID=7 CUDA_VISIBLE_DEVICES=7 \
+  /home/user/wangzhiwen/miniconda3/envs/gernabind/bin/python \
+  experiments/lp_pdbbind/coldness_case_study_v1/score_pose_variants_gpu7.py \
+  --pose-manifest .codex_runtime/pim1_docking/task_b_vina_v1/pose_manifest_for_model_scoring.csv \
+  --output .codex_runtime/pim1_docking/pose_scores_v1
+```
+
+The scorer first reconstructs the 18 native test inputs and enforces the `1e-4` archived-prediction regression gate. It then scores each redock and crossdock pose with the fixed checkpoint. The output includes `regression_preflight.json`, `pose_predictions.csv`, and `summary.json`; `4dtk` remains explicitly unscored by the model.
+
+The output paths above must not already exist. If a run has created a partial output, use a new versioned output directory after reviewing that partial run.
+
+## Current status
+
+Inputs and commands are prepared. CPU docking and GPU pose scoring have not been run.
