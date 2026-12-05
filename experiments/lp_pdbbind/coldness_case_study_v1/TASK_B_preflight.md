@@ -18,14 +18,14 @@ Task A is complete. This note records the fixed docking protocol, prepared input
 RCSB mmCIF structures were downloaded for all 19 IDs and reconciled against the fixed-model source cache where available. The ready-to-use manifest is:
 
 ```text
-.codex_runtime/pim1_docking/rcsb_prepared_v5/manifest.csv
+.codex_runtime/pim1_docking/rcsb_prepared_v6/manifest.csv
 ```
 
 The manifest contains exactly 19 unique IDs, chain A, receptor PDBs, bound-ligand SDFs, explicit source reconciliation, and a metal review. No structural metals were present in these selected receptor chains. Receptors contain the selected PIM1 chain with waters and other non-protein heteroatoms removed.
 
-For the 18 complexes with a fixed-model cache record, each ligand SDF keeps the cache's molecular graph and atom order and uses the deposited RCSB native coordinates. This allows the docking poses to map back to the fixed model's ligand atoms. The 6BSK cache ligand differs from the RCSB native coordinates by 0.590132 Å RMSD; the docking input therefore uses the RCSB coordinates, and the discrepancy is recorded in `provenance.json`. `4dtk` has an RCSB receptor and ligand but no fixed-model cache record or archived prediction, so it is included in docking and native-pose RMSD reporting but not fixed-model pose scoring. Model-score metrics cover the 18 complexes with archived model inputs.
+For the 18 complexes with a fixed-model cache record, each ligand SDF uses the PDBBind source-cache molecule, atom order, and coordinates retained from the native input. The RCSB protein coordinate frame matches the fixed-model protein cache (identity transform for all 18), so the native ligand remains aligned to its receptor. The 6BSK PDBBind ligand differs from the corresponding RCSB ligand instance by 0.590132 Å RMSD; the protocol uses the PDBBind source-cache coordinates and records the RCSB comparison in `provenance.json`. `4dtk` has an RCSB receptor and ligand but no fixed-model cache record or archived prediction, so it is included in docking and native-pose RMSD reporting but not fixed-model pose scoring. Model-score metrics cover the 18 complexes with archived model inputs.
 
-The docking tools are installed in the isolated environment `/tmp/pim1_docking_env` (Vina 1.2.7, Meeko 0.8.0, PDB2PQR 3.6.1, RDKit, and spyrmsd). The project `gernabind` environment was not modified. Receptor preparation applies PropKa protonation at pH 7.4 with PDB2PQR, then writes receptor PDBQT with Meeko. PDB2PQR may add missing heavy atoms and optimize receptor geometry as part of this preparation.
+The docking tools are installed in the isolated environment `/tmp/pim1_docking_env` (Vina 1.2.7, Meeko 0.8.0, PDB2PQR 3.6.1, RDKit, and spyrmsd). The project `gernabind` environment was not modified. Receptor preparation applies PropKa protonation at pH 7.4 with PDB2PQR and then writes receptor PDBQT with Meeko. The runner explicitly disables PDB2PQR debumping and hydrogen optimization. PDB2PQR can still add missing heavy atoms when building residue templates; its logs and prepared outputs are retained for review.
 
 For this workspace, the RCSB CIF download and ligand/protein reconciliation are already complete, so continue directly with the CPU docking command below. To recreate the prepared manifest on a clean copy, first ensure `data/PDBbind_chain_lmdb_esm_gernabind_v2` is present, then run:
 
@@ -37,7 +37,7 @@ For this workspace, the RCSB CIF download and ligand/protein reconciliation are 
 /tmp/pim1_docking_env/bin/python \
   experiments/lp_pdbbind/coldness_case_study_v1/prepare_pim1_docking_inputs_from_rcsb.py \
   --cif-dir .codex_runtime/pim1_docking/rcsb_cif \
-  --output .codex_runtime/pim1_docking/rcsb_prepared_v5 \
+  --output .codex_runtime/pim1_docking/rcsb_prepared_v6 \
   --ligand-cache .codex_runtime/pim1_docking/rcsb_ligand_instances
 ```
 
@@ -48,7 +48,7 @@ Run from the repository root. This creates a new output directory, prepares the 
 ```bash
 /tmp/pim1_docking_env/bin/python \
   experiments/lp_pdbbind/coldness_case_study_v1/run_vina_task_b.py \
-  --manifest .codex_runtime/pim1_docking/rcsb_prepared_v5/manifest.csv \
+  --manifest .codex_runtime/pim1_docking/rcsb_prepared_v6/manifest.csv \
   --output .codex_runtime/pim1_docking/task_b_vina_v1 \
   --vina /tmp/pim1_docking_env/bin/vina \
   --pdb2pqr /tmp/pim1_docking_env/bin/pdb2pqr \

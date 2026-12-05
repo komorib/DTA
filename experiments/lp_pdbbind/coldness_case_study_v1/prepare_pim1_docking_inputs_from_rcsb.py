@@ -301,25 +301,6 @@ def cached_native_ligand(ligand_features):
     return molecule
 
 
-def cached_graph_with_rcsb_coordinates(ligand_features, candidate_mol, match):
-    """Keep the model-cache graph/order while placing it at the deposited pose."""
-    molecule = Chem.Mol(ligand_features["mol"])
-    coordinates = np.asarray(candidate_mol.GetConformer().GetPositions(), dtype=np.float64)
-    atom_map = np.asarray(match["source_to_candidate_atom_index"], dtype=np.int64)
-    require(coordinates.shape == (molecule.GetNumAtoms(), 3)
-            and atom_map.shape == (molecule.GetNumAtoms(),)
-            and sorted(atom_map.tolist()) == list(range(molecule.GetNumAtoms())),
-            "RCSB ligand atom mapping does not cover the cached model ligand")
-    if molecule.GetNumConformers() == 0:
-        molecule.AddConformer(Chem.Conformer(molecule.GetNumAtoms()), assignId=True)
-    conformer = molecule.GetConformer()
-    for source_index, candidate_index in enumerate(atom_map):
-        conformer.SetAtomPosition(
-            source_index, tuple(float(value) for value in coordinates[int(candidate_index)])
-        )
-    return molecule
-
-
 def ligand_match_rmsd(source_mol, source_coords, candidate_mol):
     source_heavy = Chem.RemoveHs(Chem.Mol(source_mol))
     candidate_heavy = Chem.RemoveHs(Chem.Mol(candidate_mol))
@@ -476,13 +457,12 @@ def main():
                 "%s: no bound ligand instance matches the cached molecule graph" % pdb_id)
         if source is not None:
             ligand_rmsd = float(ligand_choice["match"]["rmsd_angstrom"])
-            # Docking and native-pose RMSD use the deposited RCSB coordinates.
-            # Keep the fixed model's molecular graph and atom order so the
-            # resulting poses remain compatible with fixed-checkpoint scoring.
-            write_mol = cached_graph_with_rcsb_coordinates(
-                source["ligand_features"], ligand_choice["mol"], ligand_choice["match"]
-            )
-            ligand_source = "fixed_model_source_lmdb_graph_with_rcsb_native_coordinates"
+            # The fixed protocol specifies the PDBBind native ligand SDF. The
+            # source LMDB retains that molecule, atom order, and coordinates.
+            # The protein backbone comparison confirms its frame matches the
+            # deposited receptor; the RCSB ligand remains an independent check.
+            write_mol = cached_native_ligand(source["ligand_features"])
+            ligand_source = "fixed_model_source_lmdb_native_ligand"
         else:
             require(ligand_choice["match"] is None,
                     "unexpected source-cache ligand match state for cache-missing %s" % pdb_id)
@@ -502,7 +482,7 @@ def main():
         else:
             source_description = (
                 "RCSB mmCIF %s, chain %s; protein reconciled with fixed-model cache; ligand instance %s/%s; "
-                "fixed-model ligand graph/order with RCSB deposited coordinates; cache-to-RCSB ligand RMSD %.6f A"
+                "PDBBind source-cache ligand graph/order/coordinates used; cache-to-RCSB ligand RMSD %.6f A"
                 % (pdb_id.upper(), chain_id, ligand_choice["candidate"]["comp_id"],
                    ligand_choice["candidate"]["label_asym_id"], ligand_rmsd)
             )
@@ -569,7 +549,7 @@ def main():
         "model_cache_ids_reconciled": sorted(source_records),
         "model_cache_missing_ids": sorted(set(PIM1_IDS) - set(source_records)),
         "coordinate_match_tolerance_angstrom": args.require_coordinate_match,
-        "ligand_coordinate_frame": "RCSB PDB mmCIF model coordinates",
+        "ligand_coordinate_frame": "PDBBind source-cache coordinates for fixed-cache IDs; RCSB model coordinates for 4dtk",
         "receptor_content": "selected PIM1 protein chain plus structural metals; water and other heteroatoms removed",
     })
     (output / "provenance.json").write_text(

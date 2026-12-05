@@ -465,7 +465,7 @@ def prepare_receptor(input_row, cleaned_pdb, output_pqr, output_pdbqt, tools, wo
     pqr_log = work_dir / "pdb2pqr.log"
     command = [
         tools["paths"]["pdb2pqr"], "--ff=AMBER", "--titration-state-method=propka",
-        "--with-ph", str(PH), "--drop-water", "--keep-chain",
+        "--with-ph", str(PH), "--drop-water", "--keep-chain", "--nodebump", "--noopt",
         str(cleaned_pdb), str(output_pqr),
     ]
     run_checked(command, pqr_log)
