@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd -- "${SCRIPT_DIR}/../../.." && pwd)"
 ENV_ROOT="${REPO_ROOT}/.codex_runtime/pim1_docking_env_gpu10"
 MANIFEST="${REPO_ROOT}/.codex_runtime/pim1_docking/rcsb_prepared_v6/manifest.csv"
-OUTPUT="${REPO_ROOT}/.codex_runtime/pim1_docking/task_b_vina_v1"
+OUTPUT="${REPO_ROOT}/.codex_runtime/pim1_docking/task_b_vina_v2"
 
 if [[ ! -x "${ENV_ROOT}/bin/python" ]]; then
   echo "Docking environment not found: ${ENV_ROOT}" >&2

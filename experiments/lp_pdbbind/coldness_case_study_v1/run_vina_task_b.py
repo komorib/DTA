@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -476,8 +477,11 @@ def prepare_receptor(input_row, cleaned_pdb, output_pqr, output_pdbqt, tools, wo
         pqr_clean = output_pqr
     meeko_log = work_dir / "mk_prepare_receptor.log"
     command = [
-        tools["paths"]["mk_prepare_receptor.py"], "--read_pqr", str(pqr_clean),
-        "--charge_model", "read", "--write_pdbqt", str(output_pdbqt),
+        sys.executable,
+        str(Path(__file__).with_name("prepare_pqr_receptor_meeko.py")),
+        "--pdb-id", input_row["pdb_id"],
+        "--pqr", str(pqr_clean),
+        "--pdbqt", str(output_pdbqt),
     ]
     run_checked(command, meeko_log)
     require(output_pdbqt.is_file() and output_pdbqt.stat().st_size > 0,
@@ -730,6 +734,10 @@ def run_task(args):
                     "path": str(receptors[pdb_id]["pdbqt"]),
                     "sha256": sha256_file(receptors[pdb_id]["pdbqt"]),
                 },
+                "receptor_preparation_log": {
+                    "path": str(receptors[pdb_id]["pdbqt"].parent / "mk_prepare_receptor.log"),
+                    "sha256": sha256_file(receptors[pdb_id]["pdbqt"].parent / "mk_prepare_receptor.log"),
+                },
                 "redock_ligand_pdbqt": {
                     "path": str(inputs[pdb_id]["_redock_ligand_pdbqt"]),
                     "sha256": sha256_file(inputs[pdb_id]["_redock_ligand_pdbqt"]),
@@ -763,6 +771,12 @@ def run_task(args):
             "seed": SEED,
             "top_pose": 1,
             "receptor_ph": PH,
+            "receptor_topology_note": (
+                "During Meeko topology perception, filter inferred inter-residue edges that include "
+                "a hydrogen; these are noncovalent contacts, such as the 4K1B ARG A:57 HE--ASP A:60 "
+                "OD2 hydrogen bond at 0.981141 A. PQR atoms, coordinates, pH 7.4 protonation, and "
+                "partial charges are retained. Individual filtered edges are recorded in logs."
+            ),
             "redock_box_center": "inverse-transform fixed 1XWS center into each receptor's native frame",
             "crossdock_frame": "1XWS receptor frame",
             "crossdock_alignment": "sequence-mapped identical protein backbone atoms N, CA, C, O",

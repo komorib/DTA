@@ -27,6 +27,8 @@ For the 18 complexes with a fixed-model cache record, each ligand SDF uses the P
 
 The docking tools are packaged in the shared project environment `.codex_runtime/pim1_docking_env_gpu10` (Vina 1.2.7, Meeko 0.8.0, PDB2PQR 3.6.1, RDKit, and spyrmsd). It was built from the already-installed isolated environment and does not require GPU10 to download packages. The project `gernabind` environment was not modified. Receptor preparation applies PropKa protonation at pH 7.4 with PDB2PQR and then writes receptor PDBQT with Meeko. The runner explicitly disables PDB2PQR debumping and hydrogen optimization. PDB2PQR can still add missing heavy atoms when building residue templates; its logs and prepared outputs are retained for review.
 
+Meeko infers inter-residue bonds from short atom distances. In 4K1B this classified the ARG A:57 HE--ASP A:60 OD2 hydrogen bond (0.981141 Å) as covalent; in 5DHJ, short noncovalent contacts between SER98 and ARG105 produced the same failure. `prepare_pqr_receptor_meeko.py` now retains only standard sequential peptide C--N bonds and disulfide SG--SG bonds in Meeko's topology graph. It keeps all PQR atoms, coordinates, pH 7.4 protonation, and partial charges. Every filtered proximity edge is recorded in the receptor preparation log.
+
 For this workspace, the RCSB CIF download and ligand/protein reconciliation are already complete, so continue directly with the CPU docking command below. To recreate the prepared manifest on a clean copy, first ensure `data/PDBbind_chain_lmdb_esm_gernabind_v2` is present, then run:
 
 ```bash
@@ -59,7 +61,7 @@ After CPU docking finishes successfully, run:
 GPU_ID=7 CUDA_VISIBLE_DEVICES=7 \
   /home/user/wangzhiwen/miniconda3/envs/gernabind/bin/python \
   experiments/lp_pdbbind/coldness_case_study_v1/score_pose_variants_gpu7.py \
-  --pose-manifest .codex_runtime/pim1_docking/task_b_vina_v1/pose_manifest_for_model_scoring.csv \
+  --pose-manifest .codex_runtime/pim1_docking/task_b_vina_v2/pose_manifest_for_model_scoring.csv \
   --output .codex_runtime/pim1_docking/pose_scores_v1
 ```
 
@@ -69,4 +71,4 @@ The output paths above must not already exist. If a run has created a partial ou
 
 ## Current status
 
-Inputs and commands are prepared. CPU docking and GPU pose scoring have not been run.
+The first CPU attempt stopped during 4K1B receptor preparation, before Vina started. The Meeko topology filter now passes all 19 receptor PDB2PQR/Meeko preparations; all 38 redock/crossdock ligand PDBQT preparations also pass. Receptor heavy-atom coordinate sets are unchanged through PDBQT preparation (max coordinate-set difference 0.0 Å), and total partial charge agrees exactly with PQR for every receptor. No Vina docking has been run. Re-run CPU docking with the wrapper; it writes to the fresh `task_b_vina_v2` directory. Fixed-model pose scoring remains to be run afterward.
