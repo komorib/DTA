@@ -45,6 +45,6 @@ See [`TASK_B_preflight.md`](TASK_B_preflight.md) for the fixed PIM1 docking plan
 
 ## Task B: PIM1 docking pose calibration
 
-The CPU runner creates all 38 redock/crossdock poses from the prepared receptor structures and writes the scoring manifest automatically. Cached PDBBind native ligand coordinates are used where fixed-model inputs exist; the GPU scorer verifies all 18 native predictions against archived outputs within `1e-4` before scoring poses. `4dtk` is docked and included in structural pose analysis; it has no fixed-model cache or archived prediction and is omitted from model-score metrics.
+The CPU runner creates all 38 redock/crossdock poses from the prepared receptor structures and writes the scoring manifest automatically. Run `bash experiments/lp_pdbbind/coldness_case_study_v1/run_task_b_cpu_gpu10.sh` from the repository root on GPU10; it uses the shared `.codex_runtime/pim1_docking_env_gpu10` environment. Cached PDBBind native ligand coordinates are used where fixed-model inputs exist; the GPU scorer verifies all 18 native predictions against archived outputs within `1e-4` before scoring poses. `4dtk` is docked and included in structural pose analysis; it has no fixed-model cache or archived prediction and is omitted from model-score metrics.
 
 Follow [`TASK_B_preflight.md`](TASK_B_preflight.md) to run the CPU docking command first and the GPU 7 scoring command after it finishes.

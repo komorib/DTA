@@ -3,9 +3,9 @@
 
 For the 18 complexes available in the model's source LMDB, the selected RCSB
 protein chain is reconciled to the cached native structure. Ligand graph and
-coordinate agreement are checked, while prepared ligand SDFs keep the cached
-graph/atom order and use deposited RCSB native coordinates. 4dtk is sourced
-from RCSB but has no fixed-model cache record or prediction.
+coordinate agreement are checked; prepared ligand SDFs use the cached
+PDBBind-native graph, atom order, and coordinates. 4dtk is sourced from RCSB
+but has no fixed-model cache record or prediction.
 """
 
 import argparse
