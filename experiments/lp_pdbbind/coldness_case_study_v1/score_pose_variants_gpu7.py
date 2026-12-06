@@ -244,6 +244,11 @@ def read_sdf_pose(path, source_molecule):
     original = Chem.RemoveHs(Chem.Mol(source_molecule))
     if original.GetNumAtoms() != source_molecule.GetNumAtoms():
         raise ValueError("fixed PIM1 source ligand unexpectedly contains explicit hydrogens")
+    # Cached 3D source molecules can retain chiral tags on atoms that are not
+    # stereogenic. Clean those stale tags while preserving valid stereochemistry
+    # before requiring a stereochemical graph match.
+    Chem.AssignStereochemistry(original, cleanIt=True, force=True)
+    Chem.AssignStereochemistry(pose, cleanIt=True, force=True)
     if pose.GetNumAtoms() != original.GetNumAtoms():
         raise ValueError(
             "pose/source ligand heavy-atom counts differ for %s: %d vs %d"
