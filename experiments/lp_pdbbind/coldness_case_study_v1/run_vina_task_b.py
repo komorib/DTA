@@ -524,9 +524,10 @@ def vina_run(args, tools, receptor_pdbqt, ligand_pdbqt, output_pdbqt, log_path,
         "--seed", str(SEED),
         "--cpu", "0",
         "--out", str(output_pdbqt),
-        "--log", str(log_path),
     ]
-    run_checked(command, cwd / (output_pdbqt.stem + "_stdout.log"))
+    # This Vina build does not implement --log; capture its stdout, which
+    # includes the affinity/mode table, directly to the per-pose log file.
+    run_checked(command, log_path)
     require(output_pdbqt.is_file() and output_pdbqt.stat().st_size > 0,
             "Vina did not create output: %s" % output_pdbqt)
 

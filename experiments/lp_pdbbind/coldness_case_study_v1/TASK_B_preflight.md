@@ -61,7 +61,7 @@ After CPU docking finishes successfully, run:
 GPU_ID=7 CUDA_VISIBLE_DEVICES=7 \
   /home/user/wangzhiwen/miniconda3/envs/gernabind/bin/python \
   experiments/lp_pdbbind/coldness_case_study_v1/score_pose_variants_gpu7.py \
-  --pose-manifest .codex_runtime/pim1_docking/task_b_vina_v2/pose_manifest_for_model_scoring.csv \
+  --pose-manifest .codex_runtime/pim1_docking/task_b_vina_v3/pose_manifest_for_model_scoring.csv \
   --output .codex_runtime/pim1_docking/pose_scores_v1
 ```
 
@@ -71,4 +71,4 @@ The output paths above must not already exist. If a run has created a partial ou
 
 ## Current status
 
-The first CPU attempt stopped during 4K1B receptor preparation, before Vina started. The Meeko topology filter now passes all 19 receptor PDB2PQR/Meeko preparations; all 38 redock/crossdock ligand PDBQT preparations also pass. Receptor heavy-atom coordinate sets are unchanged through PDBQT preparation (max coordinate-set difference 0.0 Å), and total partial charge agrees exactly with PQR for every receptor. No Vina docking has been run. Re-run CPU docking with the wrapper; it writes to the fresh `task_b_vina_v2` directory. Fixed-model pose scoring remains to be run afterward.
+All 19 receptor PDB2PQR/Meeko preparations and all 38 redock/crossdock ligand PDBQT preparations pass. Receptor heavy-atom coordinate sets are unchanged through PDBQT preparation (max coordinate-set difference 0.0 Å), and total partial charge agrees exactly with PQR for every receptor. The first docking attempt reached Vina, which rejected the unsupported `--log` option before starting any pose search. The runner now captures Vina's stdout table to each per-pose log file. Re-run CPU docking with the wrapper; it writes to the fresh `task_b_vina_v3` directory. Fixed-model pose scoring remains to be run afterward.
