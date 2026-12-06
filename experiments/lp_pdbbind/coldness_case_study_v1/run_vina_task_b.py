@@ -66,6 +66,14 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
+def json_default(value):
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, np.generic):
+        return value.item()
+    raise TypeError("Object of type %s is not JSON serializable" % type(value).__name__)
+
+
 def version_of(package):
     try:
         return importlib.metadata.version(package)
@@ -795,7 +803,8 @@ def run_task(args):
         "note": "Model rescoring and the archived <=1e-4 crystal-prediction regression gate are separate steps and are not performed by this runner.",
     }
     (output / "provenance.json").write_text(
-        json.dumps(provenance, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+        json.dumps(provenance, indent=2, ensure_ascii=True, default=json_default) + "\n",
+        encoding="utf-8")
     print(json.dumps({
         "status": "complete",
         "output": str(output),
