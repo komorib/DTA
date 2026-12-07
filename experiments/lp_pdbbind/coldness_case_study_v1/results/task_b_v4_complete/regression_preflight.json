@@ -1,0 +1,192 @@
+{
+  "additional_4dtk_inference": {
+    "labels_passed_to_model": false,
+    "model_state_unchanged": true,
+    "molecule_encoder_identity_matches_training_cache": true,
+    "official_test_manifest_member": false,
+    "optimizer_steps": 0,
+    "pdb_id": "4dtk",
+    "predictions_written": [
+      "crystal",
+      "redock",
+      "crossdock"
+    ],
+    "protein_features": {
+      "chain_id": "A",
+      "esm_sha256": "2facf6768e2cbb6058fd89d0e6d1e87c93f4c84e7844a9d82693962565353f0b",
+      "esm_source": "fixed 1xws test-cache full-chain ESM; identical 273-aa sequence",
+      "ligand_directed_bond_count": 54,
+      "ligand_heavy_atom_count": 25,
+      "ligand_sdf": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/rcsb_prepared_v6/ligands/4dtk_ligand.sdf",
+      "ligand_sdf_sha256": "896de869091b32582fcc231e0f8d62d6a4ba8d25cacc66b83f3a67fe87086bb7",
+      "ligand_smiles": "CC(C)Oc1cccc(C=C2SC(=O)NC2=O)c1N1CCCC(N)C1",
+      "ligand_smiles_sha256": "004723b2d204c732622b2b31d2b44775962e0871d3fc5a554953e9c2f630b1ca",
+      "protein_sequence_sha256": "c354d6b82738fb0c5f203bc92b2cd61cc15f752004380b1f12f34ef0f134d6ec",
+      "receptor_pdb": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/rcsb_prepared_v6/receptors/4dtk_protein.pdb",
+      "receptor_pdb_sha256": "a56999aaada4b41432923b6576d5652ca5bd48230daf4189d1a4afcd8cf077e1",
+      "residue_count": 273
+    },
+    "sequence_matches_1xws_exactly": true,
+    "status": "passed_out_of_manifest_inference_preflight"
+  },
+  "official_test_manifest_archived_regression": {
+    "count": 18,
+    "passed": 18,
+    "rows": [
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 6.190000673794029,
+        "crystal_prediction": 6.190000673794029,
+        "pdb_id": "1xws",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 5.012943482732961,
+        "crystal_prediction": 5.012943482732961,
+        "pdb_id": "3c4e",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": null,
+        "archived_prediction": null,
+        "crystal_prediction": null,
+        "pdb_id": "4dtk",
+        "status": "no_fixed_model_test_cache_or_archived_prediction"
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 8.11509421057615,
+        "crystal_prediction": 8.11509421057615,
+        "pdb_id": "4k1b",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 7.4990642788058715,
+        "crystal_prediction": 7.4990642788058715,
+        "pdb_id": "4rpv",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 7.381725244182961,
+        "crystal_prediction": 7.381725244182961,
+        "pdb_id": "4ty1",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 8.012422555281104,
+        "crystal_prediction": 8.012422555281104,
+        "pdb_id": "4wrs",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 6.798696915900376,
+        "crystal_prediction": 6.798696915900376,
+        "pdb_id": "4wsy",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 7.029708140314231,
+        "crystal_prediction": 7.029708140314231,
+        "pdb_id": "4wt6",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 6.248670191105484,
+        "crystal_prediction": 6.248670191105484,
+        "pdb_id": "4xh6",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 7.367057864855098,
+        "crystal_prediction": 7.367057864855098,
+        "pdb_id": "5dgz",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 5.749979293958116,
+        "crystal_prediction": 5.749979293958116,
+        "pdb_id": "5dhj",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 7.792411865363147,
+        "crystal_prediction": 7.792411865363147,
+        "pdb_id": "5dia",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 6.378843182640275,
+        "crystal_prediction": 6.378843182640275,
+        "pdb_id": "5eol",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 7.521065347797667,
+        "crystal_prediction": 7.521065347797667,
+        "pdb_id": "5ipj",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 7.704407589395965,
+        "crystal_prediction": 7.704407589395965,
+        "pdb_id": "5kzi",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 7.396392623510825,
+        "crystal_prediction": 7.396392623510825,
+        "pdb_id": "6bsk",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 7.682406520404169,
+        "crystal_prediction": 7.682406520404169,
+        "pdb_id": "6mt0",
+        "status": "pass",
+        "tolerance": 0.0001
+      },
+      {
+        "absolute_difference": 0.0,
+        "archived_prediction": 8.056424693264695,
+        "crystal_prediction": 8.056424693264695,
+        "pdb_id": "6no9",
+        "status": "pass",
+        "tolerance": 0.0001
+      }
+    ],
+    "tolerance": 0.0001
+  },
+  "scope_note": "The 4dtk result is fixed-checkpoint out-of-manifest inference. It is included in the 19-structure case-study metrics and is not represented as an archived official-test prediction.",
+  "status": "pass"
+}

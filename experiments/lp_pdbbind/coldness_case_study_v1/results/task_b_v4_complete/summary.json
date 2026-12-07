@@ -1,0 +1,152 @@
+{
+  "4dtk_extension": {
+    "labels_passed_to_model": false,
+    "model_state_unchanged": true,
+    "molecule_encoder_identity_matches_training_cache": true,
+    "official_test_manifest_member": false,
+    "optimizer_steps": 0,
+    "pdb_id": "4dtk",
+    "predictions_written": [
+      "crystal",
+      "redock",
+      "crossdock"
+    ],
+    "protein_features": {
+      "chain_id": "A",
+      "esm_sha256": "2facf6768e2cbb6058fd89d0e6d1e87c93f4c84e7844a9d82693962565353f0b",
+      "esm_source": "fixed 1xws test-cache full-chain ESM; identical 273-aa sequence",
+      "ligand_directed_bond_count": 54,
+      "ligand_heavy_atom_count": 25,
+      "ligand_sdf": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/rcsb_prepared_v6/ligands/4dtk_ligand.sdf",
+      "ligand_sdf_sha256": "896de869091b32582fcc231e0f8d62d6a4ba8d25cacc66b83f3a67fe87086bb7",
+      "ligand_smiles": "CC(C)Oc1cccc(C=C2SC(=O)NC2=O)c1N1CCCC(N)C1",
+      "ligand_smiles_sha256": "004723b2d204c732622b2b31d2b44775962e0871d3fc5a554953e9c2f630b1ca",
+      "protein_sequence_sha256": "c354d6b82738fb0c5f203bc92b2cd61cc15f752004380b1f12f34ef0f134d6ec",
+      "receptor_pdb": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/rcsb_prepared_v6/receptors/4dtk_protein.pdb",
+      "receptor_pdb_sha256": "a56999aaada4b41432923b6576d5652ca5bd48230daf4189d1a4afcd8cf077e1",
+      "residue_count": 273
+    },
+    "sequence_matches_1xws_exactly": true,
+    "status": "passed_out_of_manifest_inference_preflight"
+  },
+  "4dtk_scope": "out_of_manifest_fixed_checkpoint_inference",
+  "base_18_predictions_sha256": "5addacbf1071332b2e1b4cd9ed22f8e34ca4b564cf7515fd70a008a379cd21fe",
+  "cohort_count": 19,
+  "cohort_ids": [
+    "1xws",
+    "3c4e",
+    "4dtk",
+    "4k1b",
+    "4rpv",
+    "4ty1",
+    "4wrs",
+    "4wsy",
+    "4wt6",
+    "4xh6",
+    "5dgz",
+    "5dhj",
+    "5dia",
+    "5eol",
+    "5ipj",
+    "5kzi",
+    "6bsk",
+    "6mt0",
+    "6no9"
+  ],
+  "complete_case_study_metrics_19": {
+    "crossdock": {
+      "count": 19,
+      "metrics": {
+        "CI": 0.8235294117647058,
+        "MAE": 1.6613868523663162,
+        "Pearson": 0.8252066464358814,
+        "RMSE": 1.9319386479238652,
+        "Spearman": 0.807017543859649
+      }
+    },
+    "crystal": {
+      "count": 19,
+      "metrics": {
+        "CI": 0.8294117647058824,
+        "MAE": 1.634753979376248,
+        "Pearson": 0.8244650265128164,
+        "RMSE": 1.8549327040888386,
+        "Spearman": 0.8175438596491227
+      }
+    },
+    "redock": {
+      "count": 19,
+      "metrics": {
+        "CI": 0.8294117647058824,
+        "MAE": 1.6166127470496796,
+        "Pearson": 0.841111907935274,
+        "RMSE": 1.844673175135572,
+        "Spearman": 0.819298245614035
+      }
+    }
+  },
+  "docking_calibration": {
+    "count": 19,
+    "crossdock_rmsd_below_2A": 0,
+    "redock_rmsd_below_2A": 13
+  },
+  "extension_json_sha256": "620b2c333d470066f38ccba05a79cd4165015ba3776d4e0798fd3c7dd9cba62c",
+  "fixed_model_version": "lp-pdbbind-fullchain-molformer-early-kv-v1",
+  "labels_passed_to_model": false,
+  "official_test_archived_regression_count": 18,
+  "official_test_archived_regression_pass_count": 18,
+  "official_test_manifest_metrics_18": {
+    "crossdock": {
+      "count": 18,
+      "metrics": {
+        "CI": 0.8300653594771242,
+        "MAE": 1.6611138768522151,
+        "Pearson": 0.8258601657220707,
+        "RMSE": 1.9456332129173914,
+        "Spearman": 0.8183694530443756
+      }
+    },
+    "crystal": {
+      "count": 18,
+      "metrics": {
+        "CI": 0.8366013071895425,
+        "MAE": 1.6399276622675232,
+        "Pearson": 0.8250306167912226,
+        "RMSE": 1.8708007119786332,
+        "Spearman": 0.8266253869969039
+      }
+    },
+    "redock": {
+      "count": 18,
+      "metrics": {
+        "CI": 0.8366013071895425,
+        "MAE": 1.618741447682831,
+        "Pearson": 0.8417456971474268,
+        "RMSE": 1.8583526851968961,
+        "Spearman": 0.8307533539731681
+      }
+    }
+  },
+  "optimizer_steps": 0,
+  "pose_calibration_csv": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/pose_scores_v2_complete/pose_calibration.csv",
+  "pose_predictions_csv": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/pose_scores_v2_complete/pose_predictions.csv",
+  "pose_variants": [
+    "crystal",
+    "redock",
+    "crossdock"
+  ],
+  "regression_preflight": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/pose_scores_v2_complete/regression_preflight.json",
+  "status": "complete_19_structure_pose_case_study",
+  "task_b_spearman_gate": {
+    "cohort_count": 19,
+    "criterion": "crystal_spearman - redock_spearman < 0.10",
+    "crystal_spearman": 0.8175438596491227,
+    "passed": true,
+    "redock_minus_crystal_spearman": 0.0017543859649122862,
+    "redock_spearman": 0.819298245614035,
+    "spearman_drop_crystal_minus_redock": -0.0017543859649122862,
+    "threshold": 0.1
+  },
+  "test_used_for_selection": false,
+  "version": "lp-pdbbind-pim1-pose-calibration-v4"
+}

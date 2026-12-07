@@ -1,0 +1,360 @@
+{
+  "checkpoint": {
+    "bytes": 105299781,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/aligned_msa/best.pt",
+    "sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad"
+  },
+  "device_name": "NVIDIA A100-SXM4-40GB",
+  "feature_rebuild_provenance": {
+    "crossdock": {
+      "batch_sample_keys_after_replacement": [
+        "1xq0_protein",
+        "1xs7_protein",
+        "4dtk_extension_protein",
+        "1xxh_protein",
+        "1xxi_protein",
+        "1y2h_protein"
+      ],
+      "batch_size": 6,
+      "context_pdb_id": "1xws",
+      "language_context_pdb_id": "1xws",
+      "ligand_atom_count": 25,
+      "ligand_coordinate_sha256": "5cfd957482f54cb0afd2918be6689cd77eebbbc15647e0d0822be65a73e95e11",
+      "msa_profile_ids": [
+        "seq_c354d6b82738fb0c5f203bc92b2cd61cc15f752004380b1f12f34ef0f134d6ec"
+      ],
+      "original_batch_indices": [
+        594,
+        595,
+        596,
+        597,
+        598,
+        599
+      ],
+      "original_batch_sample_keys": [
+        "1xq0_protein",
+        "1xs7_protein",
+        "1xws_protein",
+        "1xxh_protein",
+        "1xxi_protein",
+        "1y2h_protein"
+      ],
+      "pocket_residue_count": 64,
+      "replaced_test_row_key": "1xws_protein",
+      "unchanged_peer_archived_regression": [
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xq0_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xs7_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xxh_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xxi_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1y2h_protein",
+          "status": "pass"
+        }
+      ]
+    },
+    "crystal": {
+      "batch_sample_keys_after_replacement": [
+        "1xq0_protein",
+        "1xs7_protein",
+        "4dtk_extension_protein",
+        "1xxh_protein",
+        "1xxi_protein",
+        "1y2h_protein"
+      ],
+      "batch_size": 6,
+      "context_pdb_id": "4dtk",
+      "language_context_pdb_id": "1xws",
+      "ligand_atom_count": 25,
+      "ligand_coordinate_sha256": "213cf7fa289e0ba74317946dba218269f2094fc87d026f69f3503715f2342dcc",
+      "msa_profile_ids": [
+        "seq_c354d6b82738fb0c5f203bc92b2cd61cc15f752004380b1f12f34ef0f134d6ec"
+      ],
+      "original_batch_indices": [
+        594,
+        595,
+        596,
+        597,
+        598,
+        599
+      ],
+      "original_batch_sample_keys": [
+        "1xq0_protein",
+        "1xs7_protein",
+        "1xws_protein",
+        "1xxh_protein",
+        "1xxi_protein",
+        "1y2h_protein"
+      ],
+      "pocket_residue_count": 65,
+      "replaced_test_row_key": "1xws_protein",
+      "unchanged_peer_archived_regression": [
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xq0_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xs7_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xxh_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xxi_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1y2h_protein",
+          "status": "pass"
+        }
+      ]
+    },
+    "redock": {
+      "batch_sample_keys_after_replacement": [
+        "1xq0_protein",
+        "1xs7_protein",
+        "4dtk_extension_protein",
+        "1xxh_protein",
+        "1xxi_protein",
+        "1y2h_protein"
+      ],
+      "batch_size": 6,
+      "context_pdb_id": "4dtk",
+      "language_context_pdb_id": "1xws",
+      "ligand_atom_count": 25,
+      "ligand_coordinate_sha256": "9e3c5988d169add4c66581b15f4667b7272af39d4c075d1d47f0ec77ead751ac",
+      "msa_profile_ids": [
+        "seq_c354d6b82738fb0c5f203bc92b2cd61cc15f752004380b1f12f34ef0f134d6ec"
+      ],
+      "original_batch_indices": [
+        594,
+        595,
+        596,
+        597,
+        598,
+        599
+      ],
+      "original_batch_sample_keys": [
+        "1xq0_protein",
+        "1xs7_protein",
+        "1xws_protein",
+        "1xxh_protein",
+        "1xxi_protein",
+        "1y2h_protein"
+      ],
+      "pocket_residue_count": 66,
+      "replaced_test_row_key": "1xws_protein",
+      "unchanged_peer_archived_regression": [
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xq0_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xs7_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xxh_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1xxi_protein",
+          "status": "pass"
+        },
+        {
+          "absolute_difference_from_archived": 0.0,
+          "key": "1y2h_protein",
+          "status": "pass"
+        }
+      ]
+    }
+  },
+  "fixed_model_version": "lp-pdbbind-fullchain-molformer-early-kv-v1",
+  "label_used_only_for_reporting": 8.52,
+  "labels_passed_to_model": false,
+  "model_state_unchanged": true,
+  "molecule_encoder_identity": {
+    "deterministic_eval": true,
+    "encoding_policy": "unpadded_single_molecule_fp32_v1",
+    "files": {
+      "README.md": "4e679b138ae5c29c17de907d3e3a03050b3eb2a82462917ad80fb6a5ffe63736",
+      "config.json": "3ef9eaac8c7ca6282fd6256ed038d151bd4ff42a4ff855367e0d7197bbc1c284",
+      "configuration_molformer.py": "d48f6c133b27c3d6d9922acc554c2203aedf1a56d2061bd7aae72c11b7ec7aa5",
+      "model.safetensors": "0795977fe7192c4acdaf052f0e8464af57bc4bb59211271c5e61aaba2637b9c6",
+      "modeling_molformer.py": "a3f6273bb44709e566ee02987c50372db727de21799c3d297f64b2437f9e32a8",
+      "tokenization_molformer.py": "a816f7b6e540f27544e7aa924104d6fc0d5cedcc62117ec9d31d35d0cefbd2e2",
+      "tokenization_molformer_fast.py": "1921cf245ceb613a19e9a30ba4aa33e02b328ac6fdbbf63080b775bd8b4c8bdb",
+      "tokenizer.json": "3df1f2219653c44fac9fa03b7f788b372eb2544ecc176737bb9aca8411b471a5",
+      "tokenizer_config.json": "17e4fb4c6f77f2d9c482cf54fce528d97635e6bb9d0e2ab8b9638cc8a52e6fae",
+      "vocab.json": "8592dced2879cb164332b9ec14e99164ba017949a6c05344cb64163d4839dbb2"
+    },
+    "hf_commit": "7b12d946c181a37f6012b9dc3b002275de070314",
+    "implementation_sha256": {
+      "encoder.py": "9800dddb9cec6739aef82f7ed3cbd212dd96da3f2182a31d62f37c32192c4f54",
+      "policy.py": "8d7fba9bfffec6d724c0f47b03d030f216f361597649dbc1209541a67d3f8652",
+      "prepare.py": "351f6630c73d8496030963c0a14c332a4de49240f8eda65f17995673dff31123"
+    },
+    "model_id": "ibm-research/MoLFormer-XL-both-10pct",
+    "pooling": "official AutoModel.pooler_output",
+    "precision": "float32",
+    "seed": 20261109,
+    "unknown_policy": {
+      "downstream_metric_impact_not_guaranteed": true,
+      "sample_counts": {
+        "train": 4,
+        "valid": 1
+      },
+      "sha256": "64b50e9c377e38a45e8ce9f3b72875f24d10bf0656430cfc06f8d8d060cd6deb",
+      "source_molecules_unchanged": true,
+      "symbol": "[BH2-2]",
+      "version": "five_existing_BH2minus2_official_UNK_v1"
+    }
+  },
+  "molecule_encoder_identity_matches_training_cache": true,
+  "molecule_smiles": "CC(C)Oc1cccc(C=C2SC(=O)NC2=O)c1N1CCCC(N)C1",
+  "molecule_smiles_sha256": "004723b2d204c732622b2b31d2b44775962e0871d3fc5a554953e9c2f630b1ca",
+  "molecule_token_count_including_special": 44,
+  "molecule_unknown_token_count": 0,
+  "molformer_vector_norm": 16.514715134616495,
+  "molformer_vector_sha256": "5f8d4b052f4c19ff26868dfafe1f19259b7e427be0fb4d8cf92a83bb375b2fee",
+  "official_test_manifest_member": false,
+  "official_test_manifest_sha256": "f8741d40837568c552ca0bd3725e0b079ba855d56d2a663c0bb95c4bc09c95b8",
+  "optimizer_steps": 0,
+  "pdb_id": "4dtk",
+  "physical_gpu": "7",
+  "pose_mapping_provenance": {
+    "crossdock": {
+      "atom_mapping_count": 2,
+      "atom_mapping_sha256": "be9f88c0557fa2720d2e0bc7a9a01cb6c0b25dc988ea94338a9fed08eefadc28",
+      "coordinate_frame": "1xws",
+      "pose_heavy_atom_count": 25,
+      "pose_sdf": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/task_b_vina_v3/docking/crossdock/4dtk/4dtk_crossdock_top1.sdf",
+      "pose_sdf_sha256": "e34cea58f27ddebde534ce514ce184b0ef927942a2032dd146263f7576f239c1",
+      "source_heavy_atom_count": 25,
+      "source_to_pose_atom_index": [
+        0,
+        18,
+        3,
+        11,
+        1,
+        23,
+        16,
+        2,
+        14,
+        13,
+        4,
+        5,
+        6,
+        7,
+        8,
+        17,
+        19,
+        20,
+        21,
+        22,
+        24,
+        9,
+        10,
+        15,
+        12
+      ]
+    },
+    "redock": {
+      "atom_mapping_count": 2,
+      "atom_mapping_sha256": "be9f88c0557fa2720d2e0bc7a9a01cb6c0b25dc988ea94338a9fed08eefadc28",
+      "coordinate_frame": "4dtk",
+      "pose_heavy_atom_count": 25,
+      "pose_sdf": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/task_b_vina_v3/docking/redock/4dtk/4dtk_redock_top1.sdf",
+      "pose_sdf_sha256": "1828d54460b4453d5c57a998f1ab3cf580c0208b5afcaeee5fdcd88dc37495e3",
+      "source_heavy_atom_count": 25,
+      "source_to_pose_atom_index": [
+        0,
+        18,
+        3,
+        11,
+        1,
+        23,
+        16,
+        2,
+        14,
+        13,
+        4,
+        5,
+        6,
+        7,
+        8,
+        17,
+        19,
+        20,
+        21,
+        22,
+        24,
+        9,
+        10,
+        15,
+        12
+      ]
+    }
+  },
+  "predictions": {
+    "crossdock": 6.8536995883798655,
+    "crystal": 6.978372312666707,
+    "redock": 6.941703864347048
+  },
+  "protein_features": {
+    "chain_id": "A",
+    "esm_sha256": "2facf6768e2cbb6058fd89d0e6d1e87c93f4c84e7844a9d82693962565353f0b",
+    "esm_source": "fixed 1xws test-cache full-chain ESM; identical 273-aa sequence",
+    "ligand_directed_bond_count": 54,
+    "ligand_heavy_atom_count": 25,
+    "ligand_sdf": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/rcsb_prepared_v6/ligands/4dtk_ligand.sdf",
+    "ligand_sdf_sha256": "896de869091b32582fcc231e0f8d62d6a4ba8d25cacc66b83f3a67fe87086bb7",
+    "ligand_smiles": "CC(C)Oc1cccc(C=C2SC(=O)NC2=O)c1N1CCCC(N)C1",
+    "ligand_smiles_sha256": "004723b2d204c732622b2b31d2b44775962e0871d3fc5a554953e9c2f630b1ca",
+    "protein_sequence_sha256": "c354d6b82738fb0c5f203bc92b2cd61cc15f752004380b1f12f34ef0f134d6ec",
+    "receptor_pdb": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/pim1_docking/rcsb_prepared_v6/receptors/4dtk_protein.pdb",
+    "receptor_pdb_sha256": "a56999aaada4b41432923b6576d5652ca5bd48230daf4189d1a4afcd8cf077e1",
+    "residue_count": 273
+  },
+  "status": "complete_4dtk_fixed_checkpoint_inference",
+  "test_used_for_selection": false,
+  "training_plan": {
+    "bytes": 12841,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/plan.json",
+    "sha256": "a071143d8e598c9f038e8f5bdea3fd21670dcc3e431848142366a0b4780e74c8"
+  },
+  "training_summary": {
+    "bytes": 7025,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/summary.json",
+    "sha256": "7e445c8a9465557d491cad1e3ed4c4b5028cd94ee832acd6ca6b97c7e9b9069a"
+  },
+  "unchanged_peer_predictions_match_archived": true,
+  "version": "lp-pdbbind-pim1-pose-4dtk-extension-v1"
+}

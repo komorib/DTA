@@ -39,12 +39,16 @@ The analysis returned 44 prespecified targets (8 cold, 2 intermediate, 34 warm) 
 
 For PIM1, the official group has 19 test complexes and the seven-model common set has 17. The main model has rho=0.794 (95% bootstrap interval 0.396–0.953; C-index 0.816), versus TANKBind rho=0.723 and C-index 0.787. Two GraphDTA predictions exceed 14 (6HZX: 18.04; 6Q9T: 25.27); the source values remain unchanged in the analysis and are listed in `provenance.json`.
 
-Task B (pose calibration for PIM1) and Task C (virtual screening) are not part of this offline analysis. Per the supplied protocol, Task C is conditional on Task B's redocking result.
+Task B (pose calibration for PIM1) is complete for all 19 PIM1 structures. Task C (virtual screening) remains a separate protocol step and is conditional on Task B's redocking result.
 
 See [`TASK_B_preflight.md`](TASK_B_preflight.md) for the fixed PIM1 docking plan, prepared inputs, and exact commands.
 
 ## Task B: PIM1 docking pose calibration
 
-The CPU runner creates all 38 redock/crossdock poses from the prepared receptor structures and writes the scoring manifest automatically. Run `bash experiments/lp_pdbbind/coldness_case_study_v1/run_task_b_cpu_gpu10.sh` from the repository root on GPU10; it uses the shared `.codex_runtime/pim1_docking_env_gpu10` environment and writes to a fresh `task_b_vina_v4` directory. Its Meeko receptor topology step retains standard peptide and disulfide bonds and excludes other distance-inferred inter-residue proximities, while keeping PQR atoms, coordinates, protonation, and charges. Cached PDBBind native ligand coordinates are used where fixed-model inputs exist; the GPU scorer verifies all 18 native predictions against archived outputs within `1e-4` before scoring poses. `4dtk` is docked and included in structural pose analysis; it has no fixed-model cache or archived prediction and is omitted from model-score metrics.
+The fixed protocol generated 38 Vina poses (19 redock and 19 crossdock) and scored crystal, redock, and crossdock inputs with the final early-KV checkpoint. The original 18 official-test predictions passed the `1e-4` regression check unchanged. The missing `4dtk` test-cache record was scored by a separate label-free fixed-checkpoint inference in the original six-sample test batch, using its exact 273-residue sequence match to 1XWS for the full-chain ESM/MSA context. No labels entered the model and no optimizer steps were taken.
 
-Follow [`TASK_B_preflight.md`](TASK_B_preflight.md) to run the CPU docking command first and the GPU 7 scoring command after it finishes.
+The complete 19-structure metrics are in [`results/task_b_v4_complete/summary.json`](results/task_b_v4_complete/summary.json) and [`results/task_b_v4_complete/pose_calibration.csv`](results/task_b_v4_complete/pose_calibration.csv). Crystal, redock, and crossdock Spearman values are 0.8175, 0.8193, and 0.8070, respectively. The redock change relative to crystal is -0.0018 (crystal minus redock), so the `<0.10` Task B gate passes. Redock RMSD is below 2 Å for 13/19 complexes; crossdock RMSD is below 2 Å for 0/19.
+
+The complete transfer package is [`results/task_b_v4_complete/PIM1_pose_calibration_transfer_20261207_v4.zip`](results/task_b_v4_complete/PIM1_pose_calibration_transfer_20261207_v4.zip). The historical 18-structure-only scoring output is retained inside that package under `model_scoring/pose_scores_v1_historical_incomplete/`; the final result is under `model_scoring/pose_scores_v2_complete/`.
+
+The scripts used for the fixed-test scorer and the 4dtk extension are [`score_pose_variants_gpu7.py`](score_pose_variants_gpu7.py), [`score_4dtk_extension_gpu7.py`](score_4dtk_extension_gpu7.py), and [`run_4dtk_extension_gpu7.sh`](run_4dtk_extension_gpu7.sh). The original docking command and full preflight details remain in [`TASK_B_preflight.md`](TASK_B_preflight.md).

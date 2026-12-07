@@ -1,0 +1,1 @@
+28c74f40fd6c82625adad177b93d39fb55453f6125c49f09edc72ae2dcc55a28  experiments/lp_pdbbind/coldness_case_study_v1/results/task_b_v4_complete/PIM1_pose_calibration_transfer_20261207_v4.zip
