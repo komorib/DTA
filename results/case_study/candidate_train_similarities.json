@@ -1,0 +1,136 @@
+{
+  "ligand_metadata_coverage": {
+    "test": {
+      "fingerprint_count": 4291,
+      "input_invalid_smiles": 0,
+      "input_missing_or_placeholder": 0,
+      "input_valid": 4291,
+      "recovered": 0,
+      "requested": 4291,
+      "sources": {
+        "source_csv": 4291
+      },
+      "unresolved": 0
+    },
+    "train": {
+      "fingerprint_count": 11037,
+      "input_invalid_smiles": 2,
+      "input_missing_or_placeholder": 264,
+      "input_valid": 10771,
+      "recovered": 266,
+      "requested": 11037,
+      "sources": {
+        "model_lmdb_smiles": 266,
+        "source_csv": 10771
+      },
+      "unresolved": 0
+    }
+  },
+  "ligand_method": "Morgan radius=2, 2048 bit Tanimoto",
+  "reference": "actual model train manifest, 11037 IDs",
+  "sequence_method": "local BLOSUM62, gap open 11, extend 1; exact matches in first optimal alignment / query length; identical query sequences reused",
+  "sequence_workers": 5,
+  "training_ligand_reference_count": 11037,
+  "values": {
+    "1ghz": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.46153846153846156
+    },
+    "1gi1": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.5
+    },
+    "1gi6": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.42
+    },
+    "1k1j": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.7333333333333333
+    },
+    "1o2h": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.3898305084745763
+    },
+    "1o2t": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.41379310344827586
+    },
+    "1o32": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.47058823529411764
+    },
+    "1o37": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.46153846153846156
+    },
+    "1o38": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.46153846153846156
+    },
+    "1o3c": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.5263157894736842
+    },
+    "1o3d": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.5263157894736842
+    },
+    "1o3e": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.421875
+    },
+    "1o3f": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.421875
+    },
+    "1o3g": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.421875
+    },
+    "1pph": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.5789473684210527
+    },
+    "1qf0": {
+      "train_max_seq_id": 0.25949367088607594,
+      "train_max_tanimoto": 0.7021276595744681
+    },
+    "1zdp": {
+      "train_max_seq_id": 0.25949367088607594,
+      "train_max_tanimoto": 0.5869565217391305
+    },
+    "2oji": {
+      "train_max_seq_id": 0.9883720930232558,
+      "train_max_tanimoto": 0.3333333333333333
+    },
+    "2ojj": {
+      "train_max_seq_id": 0.9883720930232558,
+      "train_max_tanimoto": 0.3176470588235294
+    },
+    "2osf": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.3793103448275862
+    },
+    "3d3p": {
+      "train_max_seq_id": 0.34523809523809523,
+      "train_max_tanimoto": 0.32954545454545453
+    },
+    "3o57": {
+      "train_max_seq_id": 0.34523809523809523,
+      "train_max_tanimoto": 0.2857142857142857
+    },
+    "4e3d": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.7083333333333334
+    },
+    "4yxi": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.56
+    },
+    "5e2k": {
+      "train_max_seq_id": 1.0,
+      "train_max_tanimoto": 0.47368421052631576
+    }
+  }
+}

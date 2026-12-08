@@ -1,0 +1,42 @@
+{
+  "coverage": {
+    "test": {
+      "fingerprint_count": 4291,
+      "input_invalid_smiles": 0,
+      "input_missing_or_placeholder": 0,
+      "input_valid": 4291,
+      "recovered": 0,
+      "requested": 4291,
+      "sources": {
+        "source_csv": 4291
+      },
+      "unresolved": 0
+    },
+    "train": {
+      "fingerprint_count": 11037,
+      "input_invalid_smiles": 2,
+      "input_missing_or_placeholder": 264,
+      "input_valid": 10771,
+      "recovered": 266,
+      "requested": 11037,
+      "sources": {
+        "model_lmdb_smiles": 266,
+        "source_csv": 10771
+      },
+      "unresolved": 0
+    }
+  },
+  "manifest_sha256": {
+    "test": "f8741d40837568c552ca0bd3725e0b079ba855d56d2a663c0bb95c4bc09c95b8",
+    "train": "def47b0307750099bcd8accc17ac5c6960d4d92ffc789daac2cadb10faf55213"
+  },
+  "model_source_lmdb": {
+    "test": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_lmdb_esm_gernabind_v2",
+    "train": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_lmdb_esm_gernabind_v2"
+  },
+  "resolved_metadata_sha256": "b8dfbeddd6f3df99131369cf026dbda547b11cce36d000864faa7df2f8b9c37a",
+  "scope": "analysis-only ligand metadata; sealed prediction/label/error columns unchanged",
+  "sealed_predictions_sha256": "0f43ef3aca9db382ac28c6f2054e857b53eefe435de77da8b39fcb4d1f34868a",
+  "source_csv": "/home/user/wangzhiwen/GerNA-Bind/data/LP_PDBBind.csv",
+  "source_csv_sha256": "121ca090fede90ec87b214ddae939f2c37803b2ab7b36be6933819b29216f93a"
+}

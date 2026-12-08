@@ -7,8 +7,11 @@ All outputs use `results/case_study/`. The final model and weights are fixed.
 
 CPU audit and real six-sample loader/checkpoint checks have passed for Full,
 1D-only and 3D-only. Archived Full predictions reproduce all five manuscript
-metrics on the sealed 4,291-ID intersection. Fresh GPU inference is pending.
-This archived agreement is not a substitute for the fresh-inference gate.
+metrics on the sealed 4,291-ID intersection. Fresh GPU inference has now passed:
+Full/1D/3D predictions exactly match their archives (maximum difference 0).
+All 4,291 interaction annotations completed. The current Case A list is empty
+because no prediction-qualified complex reaches the prespecified AUROC >=0.75;
+this keeps Stage 1 incomplete even though inference and annotation succeeded.
 
 From the original project workspace, run GPU 7 inference:
 
@@ -46,6 +49,10 @@ This runs gated mechanism statistics, tiered selection, preview plotting and
 `FEEDBACK_FOR_WRITING.md` generation. It never invokes GPU or model inference.
 No formal report is generated from archived predictions alone.
 
+When only ligand metadata or selection/report code changes, reuse the validated
+inference and completed Phase-2 statistics by running `03_select_cases.py`,
+`04_plot_fig4.py`, then `05_build_feedback_report.py` with the same Python.
+
 ## Outputs and interpretation
 
 - `environment_audit.json`: checkpoints, source paths, dependencies, input
@@ -60,12 +67,22 @@ No formal report is generated from archived predictions alone.
   lists, selected layer and actual tier recorded in `case_selection.json`.
 - `candidate_train_similarities.json`: exact candidate sequence identity and
   Morgan similarity against the actual 11,037-entry model-training manifest.
+- `resolved_ligand_metadata.parquet`, `ligand_metadata_coverage.json`: separate
+  analysis metadata, original CSV validity, LMDB recovery sources/record hashes,
+  recovered/unresolved counts and complete training fingerprint coverage.
+  Missing/placeholder values are never parsed as the literal SMILES `nan`.
+  Recovery uses the original cached ligand graph/SMILES, without changing model
+  inputs or rewriting the hashed inference table. An unresolved training ligand
+  stops selection instead of silently reducing the similarity reference.
 - `detailed_npz/`: attention curves, interface attention, exact heavy-atom
   distances, geometric labels and cache chain/sequence/atom mappings.
 - `previews/`: top-ranked preview panels and PyMOL rendering script. PyMOL
   rendering is not claimed performed when PyMOL is unavailable.
 - `FEEDBACK_FOR_WRITING.md`: all six requested sections; `stage1_status.json`
-  states whether work is complete or whether a missing fallback/cohort remains.
+  states whether work is complete and lists unmet selection/processing items.
+  Empty Case A CSVs retain their column headers. Case-A prediction-filter
+  attrition, evaluated AUROCs and the maximum AUROC are recorded; empty results
+  never trigger an unapproved threshold change or an ineligible preview.
 
 RDKit/cache-based geometric detection is used when PLIP is absent. Thresholds,
 cached atom/residue provenance, missing metal-ion scope and annotation failures
@@ -111,6 +128,7 @@ $PYTHON scripts/case_study/check_cpu.py --model full
 $PYTHON scripts/case_study/check_cpu.py --model 1d
 $PYTHON scripts/case_study/check_cpu.py --model 3d
 $PYTHON scripts/case_study/check_postprocessing.py
+$PYTHON scripts/case_study/check_ligand_metadata.py
 ```
 
 Postprocessing checks use clearly isolated synthetic fixtures in `/tmp`, never

@@ -1,0 +1,23 @@
+{
+  "checkpoint_sha256": "35038eaa3516d69b7a27713fb9472fac89926d2dbb9b8b1b7203c4082635baab",
+  "count_common": 4291,
+  "geometry_block_classes": [],
+  "geometry_capture": null,
+  "geometry_head_scales": null,
+  "hooks_prediction_equal": true,
+  "hooks_sha256": "5c84c9d11f322569a0a206d1c523660278aaa5fd581767abd6e0bbefa60639da",
+  "label_mean": 6.237669656609587,
+  "label_std": 1.8774245539665635,
+  "max_abs_difference_vs_archive": 0.0,
+  "metrics": {
+    "CI": 0.6769762394956335,
+    "MAE": 1.176028708874817,
+    "Pearson": 0.5365131114875397,
+    "RMSE": 1.4974881254637806,
+    "Spearman": 0.5051997178899071
+  },
+  "model_state_unchanged": true,
+  "prediction_sha256": "02720dd2205a6f4f71f8289de4f6838d2df0c27a9cfcae39aa9133adbebbd2a0",
+  "status": "passed",
+  "wall_seconds": 66.37069816188887
+}

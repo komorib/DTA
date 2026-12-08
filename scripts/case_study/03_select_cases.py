@@ -8,6 +8,7 @@ import pickle
 import sys
 
 from common import *
+from ligand_metadata import fingerprint, resolve_ligands
 
 
 def init_alignment_worker(train_sequences):
@@ -34,13 +35,6 @@ def query_identity(query):
     return query,maximum
 
 
-def fingerprint(smiles):
-    from rdkit import Chem
-    from rdkit.Chem import AllChem
-    mol = Chem.MolFromSmiles(str(smiles))
-    return AllChem.GetMorganFingerprintAsBitVect(mol, 2, nBits=2048) if mol is not None else None
-
-
 def main():
     require_inference()
     import lmdb
@@ -51,6 +45,28 @@ def main():
     statistics = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(statistics)
     table = pd.read_parquet(OUT/'all_test_predictions.parquet').set_index('pdb_id', drop=False)
+    # Analysis metadata has its own provenance; the hashed inference table,
+    # labels and final model predictions remain byte-for-byte unchanged.
+    index_path = ROOT/'data/LP_PDBBind.csv'
+    index = pd.read_csv(index_path).set_index('Unnamed: 0')
+    train_manifest = read(MANIFEST.with_name('train_manifest.json'))
+    train_ids = {pdb(s['lmdb_key']) for s in train_manifest['samples']}
+    resolved, metadata, coverage = {}, [], {}
+    for split, ids, manifest in [('train',train_ids,train_manifest), ('test',set(table.index),read(MANIFEST))]:
+        resolved[split], rows, coverage[split] = resolve_ligands(index, ids, manifest, split)
+        metadata.append(rows)
+    metadata_path = OUT/'resolved_ligand_metadata.parquet'
+    pd.concat(metadata, ignore_index=True).to_parquet(metadata_path, index=False)
+    write(OUT/'ligand_metadata_coverage.json', {'coverage':coverage,
+          'source_csv':str(index_path), 'source_csv_sha256':sha(index_path),
+          'manifest_sha256':{split:sha(MANIFEST.with_name(split+'_manifest.json')) for split in ('train','test')},
+          'model_source_lmdb':{split:read(MANIFEST.with_name(split+'_manifest.json'))['lmdb_path'] for split in ('train','test')},
+          'resolved_metadata_sha256':sha(metadata_path),
+          'sealed_predictions_sha256':sha(OUT/'all_test_predictions.parquet'),
+          'scope':'analysis-only ligand metadata; sealed prediction/label/error columns unchanged'})
+    require(all(v['unresolved']==0 for v in coverage.values()),
+            'unresolved ligands; see ligand_metadata_coverage.json; training reference must not be silently shortened')
+    table['smiles'] = pd.Series(resolved['test'])
     frame = pd.read_parquet(OUT/'interaction_per_complex.parquet')
     # The layer is selected once on the Phase-2 analysis cohort, not separately
     # for each case. This is exploratory selection, recorded in the output.
@@ -116,11 +132,19 @@ def main():
         peaks = sorted(valid, key=lambda j: -curve[j])[:5]
         return [int(v)+1 for v in peaks]
 
+    attrition = {}
     def prediction_filter(tier):
         e = .35 if tier==1 else .50
         b = 1.0 if tier==1 else .80
-        return table[(table.abs_err_full<=e) & (table.abs_err_1d>=b) & (table.abs_err_3d>=b)
-                     & (table.abs_err_TANKBind>=b) & (table.abs_err_CASTER>=b)]
+        remaining = table
+        stages = []
+        for model, limit, comparison in [('full',e,'le'),('1d',b,'ge'),('3d',b,'ge'),('TANKBind',b,'ge'),('CASTER',b,'ge')]:
+            remaining = remaining[getattr(remaining['abs_err_'+model], comparison)(limit)]
+            stages.append({'model':model, 'absolute_error_comparison':comparison,
+                           'threshold':limit, 'remaining':len(remaining)})
+        attrition['tier'+str(tier)] = {'prediction_filters':stages, 'prediction_eligible':len(remaining),
+                                      'auroc_threshold':.75, 'evaluated':[]}
+        return remaining
     arows = []
     counts = {}
     tier_a = 1
@@ -130,16 +154,25 @@ def main():
             for pid, row in prediction_filter(tier).iterrows():
                 try:
                     values = aucs(pid)
+                    attrition['tier'+str(tier)]['evaluated'].append({'pdb_id':pid,
+                        'pair_auroc_full':float(values['pair_auroc_full']) if np.isfinite(values['pair_auroc_full']) else None})
                     if values['pair_auroc_full']>=.75:
                         rows.append(dict(row.to_dict(), **values))
                 except Exception as e:
                     errors.append({'pdb_id': pid, 'stage': 'case_a', 'reason': str(e)})
             counts['A_tier'+str(tier)] = len(rows)
+            diagnostic = attrition['tier'+str(tier)]
+            valid = [v['pair_auroc_full'] for v in diagnostic['evaluated'] if v['pair_auroc_full'] is not None]
+            diagnostic.update(valid_auroc_count=len(valid), mechanism_eligible=len(rows),
+                              max_pair_auroc_full=max(valid) if valid else None)
             arows = rows
             tier_a = tier
             if len(rows)>=5:
                 break
-        a = pd.DataFrame(arows)
+        a_fields = list(table.columns)+['pair_auroc_full','pair_auroc_3d','pair_auroc_dist',
+            'res_auroc_full','res_auroc_3d','res_auroc_dist','train_max_seq_id','train_max_tanimoto',
+            'distal_attn_frac','tmol_attn_frac','top5_distal_residue_ranges','top8_attended_contacts_with_plip_type']
+        a = pd.DataFrame(arows) if arows else pd.DataFrame(columns=a_fields)
         if len(a):
             a['auroc_gain_vs_3d'] = a.pair_auroc_full-a.pair_auroc_3d
             a['preferred_attention_gain'] = a.auroc_gain_vs_3d>=.08
@@ -182,10 +215,8 @@ def main():
             candidate_ids.update(b.pdb_B)
         # Compute actual model-train ligand similarities; the supplied table
         # references the larger official train split and is labeled separately.
-        train_ids = {pdb(s['lmdb_key']) for s in read(MANIFEST.with_name('train_manifest.json'))['samples']}
-        index = pd.read_csv(ROOT/'data/LP_PDBBind.csv').set_index('Unnamed: 0')
-        train_fps = [fingerprint(v) for v in index.loc[sorted(train_ids),'smiles']]
-        train_fps = [v for v in train_fps if v is not None]
+        train_fps = [fingerprint(resolved['train'][pid]) for pid in sorted(train_ids)]
+        require(len(train_fps)==len(train_ids) and all(fp is not None for fp in train_fps), 'incomplete training fingerprints')
         similarities = {}
         for pid in sorted(candidate_ids):
             fp = fps[pid]
@@ -210,6 +241,7 @@ def main():
             similarities[pid]['train_max_seq_id'] = identities[normalize(table.loc[pid,'sequence'])]
         write(OUT/'candidate_train_similarities.json', {'reference': 'actual model train manifest, 11037 IDs',
               'ligand_method': 'Morgan radius=2, 2048 bit Tanimoto',
+              'training_ligand_reference_count':len(train_fps), 'ligand_metadata_coverage':coverage,
               'sequence_method': 'local BLOSUM62, gap open 11, extend 1; exact matches in first optimal alignment / query length; identical query sequences reused',
               'sequence_workers': workers,
               'values': similarities})
@@ -259,6 +291,7 @@ def main():
         b.to_csv(OUT/'case_b_candidates.csv',index=False)
         fallback = len(selected)<5
         write(OUT/'case_selection.json', {'selected_geometry_scorer': best,'tier_a':tier_a,'tier_b':tier_b,'hit_counts':counts,
+              'case_a_attrition':attrition, 'ligand_metadata_coverage':coverage,
               'tier_trigger': 'specific Case A/B rule: Tier 2 when Tier 1 has fewer than 5',
               'cold_ligand_fallback_required': fallback,
               'cold_ligand_fallback_status': 'requires verifying matched Full/1D/3D checkpoints and split before adding a different benchmark' if fallback else 'not triggered',

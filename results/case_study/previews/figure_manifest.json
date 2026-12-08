@@ -1,0 +1,14 @@
+{
+  "case_a": null,
+  "case_b": "1o3d,1gi1",
+  "note": "No Case A selected; no PyMOL script generated. Explicit PDB arguments are used only after manual case selection.",
+  "outputs": [
+    "fig4a_mechanistic_stats.pdf",
+    "previews/fig4d_caseB_cliff.pdf"
+  ],
+  "preview": true,
+  "pymol_rendered": false,
+  "skipped": [
+    "Case A profile and PyMOL preview: no eligible Case A"
+  ]
+}

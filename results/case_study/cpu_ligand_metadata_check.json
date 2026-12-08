@@ -1,0 +1,52 @@
+{
+  "candidate_similarities_unchanged": true,
+  "case_b_table_unchanged": true,
+  "code_sha256": {
+    "03_select_cases.py": "58eebfa0283a1b1f00a90c09ca3e1cf7d3879e5de3946f193d4d37614cd05038",
+    "04_plot_fig4.py": "1afdc12492dba1f5d4fc505c3b43e84b073fa38489c28a8752bae878f1724b06",
+    "05_build_feedback_report.py": "fd7e9027528903c71c42012a2c978a5a0987857973d90c8b42db04fe20858511",
+    "check_ligand_metadata.py": "49d349624e0f49cb124ab6ed996bb3c50154b64ea3c65b28890c29963abb67f3",
+    "ligand_metadata.py": "ec672fc9e25fc714cae15531f022bfe98b7721315bfb0490ce2221150e1519ec"
+  },
+  "completion_blockers_explicit": true,
+  "coverage": {
+    "test": {
+      "fingerprint_count": 4291,
+      "input_invalid_smiles": 0,
+      "input_missing_or_placeholder": 0,
+      "input_valid": 4291,
+      "recovered": 0,
+      "requested": 4291,
+      "sources": {
+        "source_csv": 4291
+      },
+      "unresolved": 0
+    },
+    "train": {
+      "fingerprint_count": 11037,
+      "input_invalid_smiles": 2,
+      "input_missing_or_placeholder": 264,
+      "input_valid": 10771,
+      "recovered": 266,
+      "requested": 11037,
+      "sources": {
+        "model_lmdb_smiles": 266,
+        "source_csv": 10771
+      },
+      "unresolved": 0
+    }
+  },
+  "eligible_previews_generated": true,
+  "empty_case_a_headers_present": true,
+  "labels_predictions_errors_unchanged": true,
+  "postprocessing_command": "python scripts/case_study/check_postprocessing.py",
+  "postprocessing_fixture": "/tmp/case-study-output-check-rrwz6kfu",
+  "prediction_file_sha256": "0f43ef3aca9db382ac28c6f2054e857b53eefe435de77da8b39fcb4d1f34868a",
+  "prediction_file_unchanged": true,
+  "recovered_ligands": 266,
+  "recovered_smiles_match_cached_graph": true,
+  "regression_command": "python scripts/case_study/check_ligand_metadata.py",
+  "sealed_inference_gate": "passed",
+  "six_report_sections_present": true,
+  "status": "passed"
+}

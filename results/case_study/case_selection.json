@@ -1,0 +1,311 @@
+{
+  "attention_contact_tool": "RDKit geometric candidates; CSV legacy field name retained",
+  "case_a_attrition": {
+    "tier1": {
+      "auroc_threshold": 0.75,
+      "evaluated": [
+        {
+          "pair_auroc_full": 0.45535714285714285,
+          "pdb_id": "1ejn"
+        },
+        {
+          "pair_auroc_full": 0.5755152807391614,
+          "pdb_id": "3amb"
+        },
+        {
+          "pair_auroc_full": 0.35727272727272724,
+          "pdb_id": "4gkh"
+        },
+        {
+          "pair_auroc_full": 0.30507936507936506,
+          "pdb_id": "5f32"
+        },
+        {
+          "pair_auroc_full": 0.596185064935065,
+          "pdb_id": "5ylv"
+        },
+        {
+          "pair_auroc_full": 0.3186077643908969,
+          "pdb_id": "6h29"
+        }
+      ],
+      "max_pair_auroc_full": 0.596185064935065,
+      "mechanism_eligible": 0,
+      "prediction_eligible": 6,
+      "prediction_filters": [
+        {
+          "absolute_error_comparison": "le",
+          "model": "full",
+          "remaining": 849,
+          "threshold": 0.35
+        },
+        {
+          "absolute_error_comparison": "ge",
+          "model": "1d",
+          "remaining": 76,
+          "threshold": 1.0
+        },
+        {
+          "absolute_error_comparison": "ge",
+          "model": "3d",
+          "remaining": 38,
+          "threshold": 1.0
+        },
+        {
+          "absolute_error_comparison": "ge",
+          "model": "TANKBind",
+          "remaining": 15,
+          "threshold": 1.0
+        },
+        {
+          "absolute_error_comparison": "ge",
+          "model": "CASTER",
+          "remaining": 6,
+          "threshold": 1.0
+        }
+      ],
+      "valid_auroc_count": 6
+    },
+    "tier2": {
+      "auroc_threshold": 0.75,
+      "evaluated": [
+        {
+          "pair_auroc_full": 0.45535714285714285,
+          "pdb_id": "1ejn"
+        },
+        {
+          "pair_auroc_full": 0.5261437908496731,
+          "pdb_id": "1gi7"
+        },
+        {
+          "pair_auroc_full": 0.559768299104792,
+          "pdb_id": "1k1n"
+        },
+        {
+          "pair_auroc_full": 0.5289401956068622,
+          "pdb_id": "1m9n"
+        },
+        {
+          "pair_auroc_full": 0.5167241379310346,
+          "pdb_id": "1pkx"
+        },
+        {
+          "pair_auroc_full": 0.4277306967984934,
+          "pdb_id": "1pph"
+        },
+        {
+          "pair_auroc_full": 0.32251908396946566,
+          "pdb_id": "1uyk"
+        },
+        {
+          "pair_auroc_full": 0.4939965694682676,
+          "pdb_id": "1y3y"
+        },
+        {
+          "pair_auroc_full": 0.39933046389287424,
+          "pdb_id": "1zdp"
+        },
+        {
+          "pair_auroc_full": 0.3874269005847953,
+          "pdb_id": "2ai8"
+        },
+        {
+          "pair_auroc_full": 0.4543547989143844,
+          "pdb_id": "2c6l"
+        },
+        {
+          "pair_auroc_full": 0.5866168478260869,
+          "pdb_id": "2va6"
+        },
+        {
+          "pair_auroc_full": 0.5755152807391614,
+          "pdb_id": "3amb"
+        },
+        {
+          "pair_auroc_full": 0.5809948979591837,
+          "pdb_id": "3h2a"
+        },
+        {
+          "pair_auroc_full": 0.5592326139088729,
+          "pdb_id": "3hkt"
+        },
+        {
+          "pair_auroc_full": 0.6517241379310345,
+          "pdb_id": "3msl"
+        },
+        {
+          "pair_auroc_full": 0.4292490118577075,
+          "pdb_id": "3np7"
+        },
+        {
+          "pair_auroc_full": 0.4610694183864916,
+          "pdb_id": "3qts"
+        },
+        {
+          "pair_auroc_full": 0.43543046357615894,
+          "pdb_id": "3r8u"
+        },
+        {
+          "pair_auroc_full": 0.3775100401606426,
+          "pdb_id": "3rk5"
+        },
+        {
+          "pair_auroc_full": 0.5179428571428571,
+          "pdb_id": "3u6a"
+        },
+        {
+          "pair_auroc_full": 0.6119281045751634,
+          "pdb_id": "3zm6"
+        },
+        {
+          "pair_auroc_full": 0.421875,
+          "pdb_id": "4abh"
+        },
+        {
+          "pair_auroc_full": 0.383227787372865,
+          "pdb_id": "4acm"
+        },
+        {
+          "pair_auroc_full": 0.4235294117647059,
+          "pdb_id": "4dfu"
+        },
+        {
+          "pair_auroc_full": 0.47229064039408863,
+          "pdb_id": "4e0x"
+        },
+        {
+          "pair_auroc_full": 0.35727272727272724,
+          "pdb_id": "4gkh"
+        },
+        {
+          "pair_auroc_full": 0.46406727828746175,
+          "pdb_id": "4gki"
+        },
+        {
+          "pair_auroc_full": 0.3674884437596302,
+          "pdb_id": "4ie0"
+        },
+        {
+          "pair_auroc_full": 0.5167795566502462,
+          "pdb_id": "4ly1"
+        },
+        {
+          "pair_auroc_full": 0.5204081632653061,
+          "pdb_id": "4mq6"
+        },
+        {
+          "pair_auroc_full": 0.4454449152542373,
+          "pdb_id": "4uj1"
+        },
+        {
+          "pair_auroc_full": 0.30507936507936506,
+          "pdb_id": "5f32"
+        },
+        {
+          "pair_auroc_full": 0.36450798990748523,
+          "pdb_id": "5vcy"
+        },
+        {
+          "pair_auroc_full": 0.445,
+          "pdb_id": "5y94"
+        },
+        {
+          "pair_auroc_full": 0.596185064935065,
+          "pdb_id": "5ylv"
+        },
+        {
+          "pair_auroc_full": 0.5233333333333333,
+          "pdb_id": "5za8"
+        },
+        {
+          "pair_auroc_full": 0.3186077643908969,
+          "pdb_id": "6h29"
+        },
+        {
+          "pair_auroc_full": 0.38472742405326676,
+          "pdb_id": "6hd6"
+        }
+      ],
+      "max_pair_auroc_full": 0.6517241379310345,
+      "mechanism_eligible": 0,
+      "prediction_eligible": 39,
+      "prediction_filters": [
+        {
+          "absolute_error_comparison": "le",
+          "model": "full",
+          "remaining": 1210,
+          "threshold": 0.5
+        },
+        {
+          "absolute_error_comparison": "ge",
+          "model": "1d",
+          "remaining": 219,
+          "threshold": 0.8
+        },
+        {
+          "absolute_error_comparison": "ge",
+          "model": "3d",
+          "remaining": 125,
+          "threshold": 0.8
+        },
+        {
+          "absolute_error_comparison": "ge",
+          "model": "TANKBind",
+          "remaining": 65,
+          "threshold": 0.8
+        },
+        {
+          "absolute_error_comparison": "ge",
+          "model": "CASTER",
+          "remaining": 39,
+          "threshold": 0.8
+        }
+      ],
+      "valid_auroc_count": 39
+    }
+  },
+  "case_a_saved": 0,
+  "case_b_saved": 15,
+  "cold_ligand_fallback_required": false,
+  "cold_ligand_fallback_status": "not triggered",
+  "distal_index_convention": "concatenated chain sequence, 1-based; separate chain indices are in detailed NPZ",
+  "errors": [],
+  "hit_counts": {
+    "A_tier1": 0,
+    "A_tier2": 0,
+    "B_tier1": 2,
+    "B_tier2": 27
+  },
+  "ligand_metadata_coverage": {
+    "test": {
+      "fingerprint_count": 4291,
+      "input_invalid_smiles": 0,
+      "input_missing_or_placeholder": 0,
+      "input_valid": 4291,
+      "recovered": 0,
+      "requested": 4291,
+      "sources": {
+        "source_csv": 4291
+      },
+      "unresolved": 0
+    },
+    "train": {
+      "fingerprint_count": 11037,
+      "input_invalid_smiles": 2,
+      "input_missing_or_placeholder": 264,
+      "input_valid": 10771,
+      "recovered": 266,
+      "requested": 11037,
+      "sources": {
+        "model_lmdb_smiles": 266,
+        "source_csv": 10771
+      },
+      "unresolved": 0
+    }
+  },
+  "selected_geometry_scorer": "full_layer3",
+  "similarity_candidate_count": 25,
+  "tier_a": 2,
+  "tier_b": 2,
+  "tier_trigger": "specific Case A/B rule: Tier 2 when Tier 1 has fewer than 5"
+}

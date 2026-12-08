@@ -1,0 +1,12 @@
+{
+  "case_a_saved": 0,
+  "case_b_saved": 15,
+  "completion_blockers": [
+    "Case A: no eligible complexes. Tier 2 prediction filters retain 39; 39 have valid AUROC; maximum Full pair AUROC=0.651724, required >=0.75. Case A profile/PyMOL preview cannot be produced under the specified criteria."
+  ],
+  "feedback_sha256": "1e71e9538eb7919b9be3deac1bc530d10eae72867843cbd7507d7e1fc2a5368e",
+  "inference": "passed",
+  "interaction_annotations": 4291,
+  "stage2": "awaiting human-selected PDB IDs",
+  "status": "incomplete"
+}

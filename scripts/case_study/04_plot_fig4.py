@@ -4,6 +4,7 @@ import pickle
 import sys
 
 from common import *
+from ligand_metadata import apply_resolved_smiles
 
 BLUE, RED, GREY = '#2B5B84', '#B84A49', '#9DAAB4'
 
@@ -60,6 +61,7 @@ def main():
     case_a = args.case_a or (str(ca.iloc[0].pdb_id) if len(ca) else None)
     case_b = args.case_b or (str(cb.iloc[0].pdb_A)+','+str(cb.iloc[0].pdb_B) if len(cb) else None)
     table = pd.read_parquet(OUT/'all_test_predictions.parquet').set_index('pdb_id')
+    table = apply_resolved_smiles(table, OUT)
     generated = ['fig4a_mechanistic_stats.pdf']
     if case_a:
         row = table.loc[case_a]
@@ -168,7 +170,11 @@ def main():
         plt.close(fig)
         generated.append(str(directory.relative_to(OUT)/'fig4d_caseB_cliff.pdf'))
     write(directory/'figure_manifest.json',{'preview':preview,'case_a':case_a,'case_b':case_b,'outputs':generated,
-          'pymol_rendered':False,'note':'PyMOL script generated; rendering requires PyMOL. Explicit PDB arguments are used only after manual case selection.'})
+          'skipped':(['Case A profile and PyMOL preview: no eligible Case A'] if case_a is None else [])+
+                    (['Case B preview: no eligible Case B'] if case_b is None else []),
+          'pymol_rendered':False,
+          'note':('PyMOL script generated; rendering requires PyMOL. ' if case_a else 'No Case A selected; no PyMOL script generated. ')+
+                 'Explicit PDB arguments are used only after manual case selection.'})
 
 
 if __name__=='__main__':

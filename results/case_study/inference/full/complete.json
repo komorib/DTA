@@ -1,0 +1,69 @@
+{
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "count_common": 4291,
+  "geometry_block_classes": [
+    "dta.msa_pair_expert_v11.model.GeometryAttentionBlock",
+    "dta.msa_pair_expert_v11.model.GeometryAttentionBlock",
+    "dta.msa_pair_expert_v11.model.GeometryAttentionBlock",
+    "dta.msa_pair_expert_v11.model.GeometryAttentionBlock"
+  ],
+  "geometry_capture": "executed softmax tensor at attention dropout input",
+  "geometry_head_scales": [
+    [
+      1.0017842054367065,
+      1.0011377334594727,
+      1.0013614892959595,
+      1.0044337511062622,
+      1.0012149810791016,
+      1.0015028715133667,
+      0.9986677765846252,
+      1.0016916990280151
+    ],
+    [
+      1.002648115158081,
+      1.0018901824951172,
+      1.0020402669906616,
+      1.0014500617980957,
+      1.002744436264038,
+      0.9991400241851807,
+      0.9983198046684265,
+      0.9993925094604492
+    ],
+    [
+      1.0023820400238037,
+      1.0016876459121704,
+      1.0022729635238647,
+      1.0029220581054688,
+      1.0035755634307861,
+      0.9985993504524231,
+      0.9995026588439941,
+      1.0015088319778442
+    ],
+    [
+      1.0042308568954468,
+      1.001611590385437,
+      1.0013240575790405,
+      0.9992647171020508,
+      1.0020731687545776,
+      1.0012966394424438,
+      0.9996841549873352,
+      1.001634120941162
+    ]
+  ],
+  "hooks_prediction_equal": true,
+  "hooks_sha256": "5c84c9d11f322569a0a206d1c523660278aaa5fd581767abd6e0bbefa60639da",
+  "label_mean": 6.237669656609587,
+  "label_std": 1.8774245539665635,
+  "max_abs_difference_vs_archive": 0.0,
+  "metrics": {
+    "CI": 0.6899439730802319,
+    "MAE": 1.1371371811633073,
+    "Pearson": 0.5695186864925876,
+    "RMSE": 1.4397528119971137,
+    "Spearman": 0.5412391996321578
+  },
+  "model_state_unchanged": true,
+  "prediction_sha256": "66136961dca14d5a16b85d0096abd12861206bdfdf2c8e83b7aee98d5cc5ea46",
+  "status": "passed",
+  "wall_seconds": 257.94942216202617
+}

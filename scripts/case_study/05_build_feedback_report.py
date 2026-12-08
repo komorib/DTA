@@ -27,13 +27,35 @@ def load_csv(name):
         return pd.DataFrame()
 
 
+def completion_blockers(selection, ca, cb):
+    blockers = []
+    if not len(ca):
+        d = selection.get('case_a_attrition',{}).get('tier'+str(selection['tier_a']),{})
+        blockers.append('Case A: no eligible complexes. Tier %d prediction filters retain %s; '
+                        '%s have valid AUROC; maximum Full pair AUROC=%s, required >=0.75. '
+                        'Case A profile/PyMOL preview cannot be produced under the specified criteria.' %
+                        (selection['tier_a'],d.get('prediction_eligible','NA'),d.get('valid_auroc_count','NA'),
+                         display(d.get('max_pair_auroc_full'))))
+    if not len(cb):
+        blockers.append('Case B: no eligible pairs; Case B preview unavailable.')
+    if selection['cold_ligand_fallback_required']:
+        blockers.append('Cold-ligand fallback: '+selection['cold_ligand_fallback_status'])
+    if selection['errors']:
+        blockers.append('Candidate processing errors: '+json.dumps(selection['errors'],ensure_ascii=False))
+    return blockers
+
+
 def main():
     inference = require_inference()
     stats,selection,audit = [read(OUT/p) for p in ('mechanistic_stats.json','case_selection.json','environment_audit.json')]
     ca,cb = load_csv('case_a_candidates.csv'),load_csv('case_b_candidates.csv')
-    complete = not selection['cold_ligand_fallback_required'] and not selection['errors'] and len(ca)>0 and len(cb)>0
+    blockers = completion_blockers(selection, ca, cb)
+    complete = not blockers
     text = ['# Section 3.4 experiment feedback',
             'Stage 1 status: '+('complete; final case IDs await human selection.' if complete else 'incomplete; outstanding items are listed in Section F.'),
+            'Fresh inference passed. Interaction annotations: %d / %d requested. Case A: %d saved; Case B: %d saved. '
+            'An empty Case A is a selection result, not an inference crash. Thresholds have not been changed.' %
+            (stats['N_evaluated'],stats['N_requested'],len(ca),len(cb)),
             '## Section A: 环境与校验摘要',
             md(pd.DataFrame([{'model':n,'checkpoint':v['checkpoint'],'sha256':v['sha256'],
                              'four_geometry_layers':v['has_four_geometry_layers']} for n,v in audit['models'].items()])),
@@ -67,6 +89,17 @@ def main():
                      'Mean AUROC':values['AUROC']['mean'],'Mean AUPRC':values['AUPRC']['mean'],
                      'Mean EF@'+('10' if gran=='pair' else '5'):values['EF']['mean']})
         text += ['### '+gran,md(pd.DataFrame(rows))]
+    chosen = selection['selected_geometry_scorer']
+    matched_3d = chosen.replace('full','3d')
+    means = {name:stats['interaction'].get('pair/'+name,{}).get('AUROC',{}).get('mean')
+             for name in (chosen,matched_3d,'distance')}
+    if all(v is not None for v in means.values()):
+        text += ['Pair-level mean AUROC: %s=%.6f; %s=%.6f; distance=%.6f.' %
+                 (chosen,means[chosen],matched_3d,means[matched_3d],means['distance'])]
+        if means[chosen]<=min(means[matched_3d],means['distance']):
+            text += ['Under these geometric interaction labels, the current results do not support more accurate '
+                     'interaction identification by Full attention than the matched 3D-only layer or distance baseline. '
+                     'The geometric labels themselves include distance thresholds.']
     text += [md(pd.DataFrame(stats['wilcoxon'])),
              'P values are two-sided paired Wilcoxon tests, unadjusted across the prespecified layer/metric comparisons.',
              'Layer used for exploratory case selection: '+selection['selected_geometry_scorer']+'.',
@@ -75,6 +108,17 @@ def main():
              'Tier %d. Hit counts: %s.' % (selection['tier_a'],json.dumps(selection['hit_counts'])),
              'Training similarities in train_max_seq_id / train_max_tanimoto use the actual 11,037 model-training samples; columns ending in _official use the supplied larger official training reference.',
              md(ca.head(10))]
+    diagnostic_rows = []
+    for tier, data in selection.get('case_a_attrition',{}).items():
+        for stage in data['prediction_filters']:
+            diagnostic_rows.append(dict(tier=tier, criterion='abs_err_%s %s %s' %
+                (stage['model'],'<=' if stage['absolute_error_comparison']=='le' else '>=',stage['threshold']),
+                cumulative_remaining=stage['remaining']))
+        diagnostic_rows.append(dict(tier=tier,criterion='Full pair AUROC >=0.75',
+                                    cumulative_remaining=data['mechanism_eligible']))
+    text += [md(pd.DataFrame(diagnostic_rows))]
+    if not len(ca):
+        text += [blockers[0]]
     for _,row in ca.head(3).iterrows():
         text += ['### '+row.pdb_id.upper()+' top eight contacts',md(pd.DataFrame(json.loads(row.top8_attended_contacts_with_plip_type)))]
     text += ['## Section E: Case B 候选清单（Top-10 配对）',
@@ -85,6 +129,16 @@ def main():
                  'A-only interaction types/residue positions: '+str(row.diff_interactions_A_only),
                  'Five greatest residue-attention increases: '+str(row.top_diff_attended_residues_A_minus_B)]
     text += ['## Section F: 异常与风险自查']
+    text += ['Stage 1 completion blockers: '+json.dumps(blockers,ensure_ascii=False)]
+    metadata = selection.get('ligand_metadata_coverage',{})
+    if metadata:
+        text += ['### Ligand metadata and similarity-reference coverage',
+                 md(pd.DataFrame([dict(split=k,**v) for k,v in metadata.items()])),
+                 'Missing/placeholder CSV values are rejected before RDKit parsing and recovered from the original '
+                 'model-input LMDB molecule/SMILES. Recovered molecule atomic numbers are checked against cached '
+                 'atom features. The resolved table is separate from the sealed predictions. Sources, recovered/unresolved '
+                 'counts and source-record hashes are saved in resolved_ligand_metadata.parquet / ligand_metadata_coverage.json. '
+                 'Training maximum Tanimoto uses every fingerprint in the actual model-training manifest.']
     anomalies=[]
     for result in stats['wilcoxon']:
         if result['mean_difference'] is not None and result['mean_difference']<0:
@@ -100,8 +154,12 @@ def main():
              'Stage 2 remains pending human confirmation of final Case A / Case B PDB IDs.']
     (OUT/'FEEDBACK_FOR_WRITING.md').write_text('\n\n'.join(text)+'\n')
     write(OUT/'stage1_status.json',{'status':'complete' if complete else 'incomplete',
+          'completion_blockers':blockers,'inference':'passed','interaction_annotations':stats['N_evaluated'],
+          'case_a_saved':len(ca),'case_b_saved':len(cb),
           'feedback_sha256':sha(OUT/'FEEDBACK_FOR_WRITING.md'),'stage2':'awaiting human-selected PDB IDs'})
     print('Stage 1 '+('complete' if complete else 'incomplete')+': '+str(OUT/'FEEDBACK_FOR_WRITING.md'))
+    for blocker in blockers:
+        print(blocker)
 
 
 if __name__=='__main__':
