@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checks": [
+    "Metric changes use perturbed minus intact",
+    "Prediction shift threshold is strictly >0.25",
+    "OOD thresholds are strictly <0.40",
+    "Singleton and empty strata remain explicit",
+    "All-zero paired-error change has Wilcoxon p=1"
+  ],
+  "causal_common_sha256": "1b893a0e44152cfdbd75e9bbba3e33b8eaaa9a0a836ce74cb91907207a7fe750"
+}

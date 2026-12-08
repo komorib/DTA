@@ -1,0 +1,86 @@
+{
+  "checked_residue_index": 0,
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "checks": [
+    {
+      "condition": "mask_distal_protein_memory",
+      "exact_memory_mask": true,
+      "finite_final_predictions": true,
+      "max_pair_bias_difference_vs_independent_subtraction": 0.0,
+      "retained_bias_outputs_equal": true
+    },
+    {
+      "condition": "mask_in_pocket_protein_memory",
+      "exact_memory_mask": true,
+      "finite_final_predictions": true,
+      "max_pair_bias_difference_vs_independent_subtraction": 0.0,
+      "retained_bias_outputs_equal": true
+    },
+    {
+      "condition": "mask_tmol_memory",
+      "exact_memory_mask": true,
+      "finite_final_predictions": true,
+      "max_pair_bias_difference_vs_independent_subtraction": 0.0,
+      "retained_bias_outputs_equal": true
+    },
+    {
+      "condition": "zero_B_cross",
+      "exact_memory_mask": true,
+      "finite_final_predictions": true,
+      "max_pair_bias_difference_vs_independent_subtraction": 2.384185791015625e-07,
+      "retained_bias_outputs_equal": true
+    },
+    {
+      "condition": "zero_all_3d_bias",
+      "exact_memory_mask": true,
+      "finite_final_predictions": true,
+      "max_pair_bias_difference_vs_independent_subtraction": 7.152557373046875e-07,
+      "retained_bias_outputs_equal": true
+    },
+    {
+      "all_four_geometry_masks_correct": true,
+      "condition": "transformer_token_occlusion",
+      "exact_mpn_mask": true,
+      "fullchain_memory_mask_unchanged": true,
+      "original_batch_unchanged": true
+    },
+    {
+      "all_four_geometry_masks_correct": true,
+      "condition": "mpn_plus_transformer_occlusion",
+      "exact_mpn_mask": true,
+      "fullchain_memory_mask_unchanged": true,
+      "original_batch_unchanged": true
+    }
+  ],
+  "code_sha256": {
+    "causal_common.py": "1b893a0e44152cfdbd75e9bbba3e33b8eaaa9a0a836ce74cb91907207a7fe750",
+    "check_stage1b_cpu.py": "9665e325a18e2af5c7ffb1075f11e7950b8e9aaa22a508a9f95c552f9381c006"
+  },
+  "model_state_unchanged": true,
+  "native_batch_keys": [
+    "4gid_protein",
+    "4gih_protein",
+    "4gkh_protein",
+    "4gki_protein",
+    "4gly_protein",
+    "4gmy_protein"
+  ],
+  "observation_hooks_prediction_equal": true,
+  "occlusion_scope": {
+    "mpn_plus_transformer_occlusion": "Set batch[pocket_mask][b,i]=False before forward. The MPN same-chain/pair/interface masks, complex validity mask and local pooling masks all inherit it; fullchain_mask and fullchain_nonpocket_mask remain intact.",
+    "transformer_token_occlusion": "Set mask[b,1+i]=False at entry to each of model.blocks[0:4]. Original batch pocket_mask, MPN, cross-modal retrieval, final pooling masks and full-chain memory remain intact. The original final_norm can introduce a constant at a zeroed token before original pooling."
+  },
+  "precision": "CPU FP32 integration diagnostic only; formal inference must pass the separate GPU baseline gate.",
+  "restored_prediction_equal": true,
+  "scope": {
+    "baseline_intact": "Original forward, original batches, GPU BF16 autocast.",
+    "mask_distal_protein_memory": "fullchain_attention.key_padding_mask: remove valid non-pocket protein keys only.",
+    "mask_in_pocket_protein_memory": "fullchain_attention.key_padding_mask: remove valid in-pocket protein keys only.",
+    "mask_tmol_memory": "fullchain_attention.key_padding_mask: remove the final molecule key at the padded protein length.",
+    "zero_B_cross": "Zero outputs of evolutionary_summary_bias and interface_pair_bias; remove their symmetric P-L additions in all four geometry blocks. Preserve distance_bias, pair_type_bias, bond_bias, sequence_bias and evolutionary_pair_bias.",
+    "zero_all_3d_bias": "As zero_B_cross, also zero distance_bias output over the full complex token-pair matrix. Preserve all other bias modules and upstream MPN geometry features."
+  },
+  "stage1_seal_unchanged": true,
+  "status": "passed",
+  "test_complex": "4gkh"
+}

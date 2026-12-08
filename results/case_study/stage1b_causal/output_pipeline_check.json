@@ -1,0 +1,22 @@
+{
+  "case_prediction_rows": 42,
+  "code_sha256": {
+    "06_causal_pathway_ablation.py": "723abe1bcf11b80e1ffdef87790e71d848b744b8ec4c2b1cdad6bf97a3ffce2a",
+    "07_case_causal_occlusion.py": "0ffda77f76951836c7698556b53854bc5e07023b53295dd1c78d212779ea8df5",
+    "08_build_causal_feedback.py": "dcf98dceb7a0b557aefd0e2e3473970a0895a08babe23fea844fb578c6377f6d",
+    "causal_common.py": "1b893a0e44152cfdbd75e9bbba3e33b8eaaa9a0a836ce74cb91907207a7fe750",
+    "check_stage1b_cpu.py": "9665e325a18e2af5c7ffb1075f11e7950b8e9aaa22a508a9f95c552f9381c006",
+    "check_stage1b_outputs.py": "1183f5786f3d97dbcfaa33b0a5fe8d030ede62918c4e83f4a5e1d0eb8db5bbc8",
+    "package_stage1b.py": "4adba94336e6ecdf7b0346bf487f916398409cb6878bca4edd157d32148ee726",
+    "prepare_stage1b_cpu.py": "634308e46c1c7d163ab0af8d9508679ba4effe5d230de9ee71563c353f73857f"
+  },
+  "empty_subset_and_null_effect_handling": true,
+  "five_report_sections": true,
+  "merged_archive_crc_hash_inventory_and_root_report": true,
+  "paired_gap_rows": 12,
+  "scope": "Software fixtures only, isolated under /tmp; no GPU inference and no fixture numerical table published as an experiment result.",
+  "sealed_stage1_unchanged": true,
+  "statistics_rows": 24,
+  "status": "passed",
+  "workspace": "/tmp/stage1b-output-check-n0k92bnj"
+}

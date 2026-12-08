@@ -1,0 +1,85 @@
+pocket_index,cache_chain_index,chain_sequence_position,pdb_id,chain_id,fullchain_position,amino_acid,pdb_author_chain,pdb_author_resseq,pdb_author_icode,pdb_residue_name,mapping_status,matching_atoms,cached_atoms,residue_name,min_ligand_distance_A,has_geometric_interaction,interaction_types,interaction_details
+0,0,29,3zm6,A,29,E,A,30,,GLU,coordinate_and_atom_name_match,9,9,GLU,7.78815221786499,False,,[]
+1,0,30,3zm6,A,30,F,A,31,,PHE,coordinate_and_atom_name_match,11,11,PHE,3.409447193145752,True,hydrophobic,"[{""ligand_atom_index"": 1, ""ligand_atomic_number"": 17, ""min_residue_heavy_atom_distance_A"": 3.6939587593078613, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 30, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.775624990463257, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 32, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.678750991821289, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 36, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.7135910987854004, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 41, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.409447193145752, ""types"": [""hydrophobic""]}]"
+2,0,31,3zm6,A,31,D,A,32,,ASP,coordinate_and_atom_name_match,8,8,ASP,3.234062671661377,True,hydrophobic,"[{""ligand_atom_index"": 22, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.234062671661377, ""types"": [""hydrophobic""]}]"
+3,0,32,3zm6,A,32,S,A,33,,SER,coordinate_and_atom_name_match,6,6,SER,3.4167282581329346,False,,[]
+4,0,33,3zm6,A,33,R,A,34,,ARG,coordinate_and_atom_name_match,11,11,ARG,3.2533938884735107,True,hydrophobic,"[{""ligand_atom_index"": 22, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.2533938884735107, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 23, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.3780436515808105, ""types"": [""hydrophobic""]}]"
+5,0,34,3zm6,A,34,L,A,35,,LEU,coordinate_and_atom_name_match,8,8,LEU,7.024155616760254,False,,[]
+6,0,35,3zm6,A,35,I,A,36,,ILE,coordinate_and_atom_name_match,8,8,ILE,9.15371036529541,False,,[]
+7,0,41,3zm6,A,41,F,A,42,,PHE,coordinate_and_atom_name_match,11,11,PHE,7.781330108642578,False,,[]
+8,0,42,3zm6,A,42,V,A,43,,VAL,coordinate_and_atom_name_match,7,7,VAL,6.042445659637451,False,,[]
+9,0,43,3zm6,A,43,P,A,44,,PRO,coordinate_and_atom_name_match,7,7,PRO,6.430156230926514,False,,[]
+10,0,44,3zm6,A,44,L,A,45,,LEU,coordinate_and_atom_name_match,8,8,LEU,4.166441440582275,False,,[]
+11,0,45,3zm6,A,45,K,A,46,,LYS,coordinate_and_atom_name_match,9,9,LYS,5.0483784675598145,False,,[]
+12,0,46,3zm6,A,46,G,A,47,,GLY,coordinate_and_atom_name_match,4,4,GLY,3.8285341262817383,False,,[]
+13,0,47,3zm6,A,47,A,A,48,,ALA,coordinate_and_atom_name_match,5,5,ALA,3.123992443084717,False,,[]
+14,0,48,3zm6,A,48,R,A,49,,ARG,coordinate_and_atom_name_match,11,11,ARG,3.03023099899292,False,,[]
+15,0,49,3zm6,A,49,D,A,50,,ASP,coordinate_and_atom_name_match,8,8,ASP,5.39607048034668,False,,[]
+16,0,50,3zm6,A,50,G,A,51,,GLY,coordinate_and_atom_name_match,4,4,GLY,5.9114532470703125,False,,[]
+17,0,51,3zm6,A,51,H,A,52,,HIS,coordinate_and_atom_name_match,10,10,HIS,8.359103202819824,False,,[]
+18,0,52,3zm6,A,52,D,A,53,,ASP,coordinate_and_atom_name_match,8,8,ASP,6.060390472412109,False,,[]
+19,0,53,3zm6,A,53,F,A,54,,PHE,coordinate_and_atom_name_match,11,11,PHE,3.5682477951049805,True,hydrophobic,"[{""ligand_atom_index"": 24, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.686037063598633, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 25, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.842372417449951, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 27, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.5682477951049805, ""types"": [""hydrophobic""]}]"
+20,0,54,3zm6,A,54,I,A,55,,ILE,coordinate_and_atom_name_match,8,8,ILE,7.660052299499512,False,,[]
+21,0,55,3zm6,A,55,E,A,56,,GLU,coordinate_and_atom_name_match,9,9,GLU,7.537374019622803,False,,[]
+22,0,56,3zm6,A,56,T,A,57,,THR,coordinate_and_atom_name_match,7,7,THR,3.659325361251831,True,hydrophobic,"[{""ligand_atom_index"": 27, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.972454071044922, ""types"": [""hydrophobic""]}]"
+23,0,57,3zm6,A,57,A,A,58,,ALA,coordinate_and_atom_name_match,5,5,ALA,6.99321174621582,False,,[]
+24,0,58,3zm6,A,58,F,A,59,,PHE,coordinate_and_atom_name_match,11,11,PHE,9.739527702331543,False,,[]
+25,0,59,3zm6,A,59,E,A,60,,GLU,coordinate_and_atom_name_match,9,9,GLU,5.482061386108398,False,,[]
+26,0,60,3zm6,A,60,N,A,61,,ASN,coordinate_and_atom_name_match,8,8,ASN,6.820220470428467,False,,[]
+27,0,82,3zm6,A,82,V,A,83,,VAL,coordinate_and_atom_name_match,7,7,VAL,9.498958587646484,False,,[]
+28,0,83,3zm6,A,83,L,A,84,,LEU,coordinate_and_atom_name_match,8,8,LEU,8.01530647277832,False,,[]
+29,0,86,3zm6,A,86,F,A,87,,PHE,coordinate_and_atom_name_match,11,11,PHE,7.760738849639893,False,,[]
+30,0,87,3zm6,A,87,Q,A,88,,GLN,coordinate_and_atom_name_match,9,9,GLN,9.997787475585938,False,,[]
+31,0,130,3zm6,A,130,T,A,131,,THR,coordinate_and_atom_name_match,7,7,THR,7.41323184967041,False,,[]
+32,0,131,3zm6,A,131,Q,A,132,,GLN,coordinate_and_atom_name_match,9,9,GLN,6.832006454467773,False,,[]
+33,0,132,3zm6,A,132,G,A,133,,GLY,coordinate_and_atom_name_match,4,4,GLY,7.480737686157227,False,,[]
+34,0,133,3zm6,A,133,N,A,134,,ASN,coordinate_and_atom_name_match,8,8,ASN,3.904919147491455,False,,[]
+35,0,134,3zm6,A,134,Y,A,135,,TYR,coordinate_and_atom_name_match,12,12,TYR,3.3513667583465576,True,hydrophobic,"[{""ligand_atom_index"": 17, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.6241233348846436, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 20, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.3513667583465576, ""types"": [""hydrophobic""]}]"
+36,0,135,3zm6,A,135,N,A,136,,ASN,coordinate_and_atom_name_match,8,8,ASN,4.452335834503174,False,,[]
+37,0,136,3zm6,A,136,N,A,137,,ASN,coordinate_and_atom_name_match,8,8,ASN,3.132249116897583,True,hydrophobic,"[{""ligand_atom_index"": 16, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.132249116897583, ""types"": [""hydrophobic""]}]"
+38,0,137,3zm6,A,137,E,A,138,,GLU,coordinate_and_atom_name_match,9,9,GLU,5.878048419952393,False,,[]
+39,0,138,3zm6,A,138,I,A,139,,ILE,coordinate_and_atom_name_match,8,8,ILE,3.5393519401550293,True,hydrophobic,"[{""ligand_atom_index"": 0, ""ligand_atomic_number"": 17, ""min_residue_heavy_atom_distance_A"": 3.5393519401550293, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 29, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.9846999645233154, ""types"": [""hydrophobic""]}]"
+40,0,139,3zm6,A,139,G,A,140,,GLY,coordinate_and_atom_name_match,4,4,GLY,3.4604101181030273,True,hydrophobic,"[{""ligand_atom_index"": 17, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.6132161617279053, ""types"": [""hydrophobic""]}]"
+41,0,140,3zm6,A,140,L,A,141,,LEU,coordinate_and_atom_name_match,8,8,LEU,5.616708755493164,False,,[]
+42,0,141,3zm6,A,141,P,A,142,,PRO,coordinate_and_atom_name_match,7,7,PRO,7.962658405303955,False,,[]
+43,0,142,3zm6,A,142,Y,A,143,,TYR,coordinate_and_atom_name_match,12,12,TYR,5.947628974914551,False,,[]
+44,0,143,3zm6,A,143,T,A,144,,THR,coordinate_and_atom_name_match,7,7,THR,7.280971050262451,False,,[]
+45,0,146,3zm6,A,146,H,A,147,,HIS,coordinate_and_atom_name_match,10,10,HIS,9.97520923614502,False,,[]
+46,0,157,3zm6,A,157,E,A,158,,GLU,coordinate_and_atom_name_match,9,9,GLU,9.005188941955566,False,,[]
+47,0,159,3zm6,A,159,G,A,160,,GLY,coordinate_and_atom_name_match,4,4,GLY,9.2544527053833,False,,[]
+48,0,161,3zm6,A,161,D,A,162,,ASP,coordinate_and_atom_name_match,8,8,ASP,7.930780410766602,False,,[]
+49,0,169,3zm6,A,169,L,A,170,,LEU,coordinate_and_atom_name_match,8,8,LEU,9.524384498596191,False,,[]
+50,0,305,3zm6,A,305,R,A,306,,ARG,coordinate_and_atom_name_match,11,11,ARG,9.810989379882812,False,,[]
+51,0,307,3zm6,A,307,R,A,308,,ARG,coordinate_and_atom_name_match,11,11,ARG,8.173821449279785,False,,[]
+52,0,308,3zm6,A,308,T,A,309,,THR,coordinate_and_atom_name_match,7,7,THR,9.525276184082031,False,,[]
+53,0,322,3zm6,A,322,D,A,323,,ASP,coordinate_and_atom_name_match,8,8,ASP,7.296703815460205,False,,[]
+54,0,323,3zm6,A,323,V,A,324,,VAL,coordinate_and_atom_name_match,7,7,VAL,9.277341842651367,False,,[]
+55,0,324,3zm6,A,324,Y,A,325,,TYR,coordinate_and_atom_name_match,12,12,TYR,6.145040035247803,False,,[]
+56,0,325,3zm6,A,325,N,A,326,,ASN,coordinate_and_atom_name_match,8,8,ASN,3.5203518867492676,False,,[]
+57,0,326,3zm6,A,326,A,A,327,,ALA,coordinate_and_atom_name_match,5,5,ALA,6.40818977355957,False,,[]
+58,0,327,3zm6,A,327,N,A,328,,ASN,coordinate_and_atom_name_match,8,8,ASN,3.1210522651672363,True,hbond;hydrophobic,"[{""ligand_atom_index"": 4, ""ligand_atomic_number"": 8, ""min_residue_heavy_atom_distance_A"": 3.1210522651672363, ""types"": [""hbond""]}, {""ligand_atom_index"": 30, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.275876760482788, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 36, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.5294272899627686, ""types"": [""hydrophobic""]}]"
+59,0,328,3zm6,A,328,P,A,329,,PRO,coordinate_and_atom_name_match,7,7,PRO,4.130964279174805,False,,[]
+60,0,329,3zm6,A,329,T,A,330,,THR,coordinate_and_atom_name_match,7,7,THR,2.734283208847046,True,hbond;hydrophobic,"[{""ligand_atom_index"": 13, ""ligand_atomic_number"": 7, ""min_residue_heavy_atom_distance_A"": 2.734283208847046, ""types"": [""hbond""]}, {""ligand_atom_index"": 29, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.4312872886657715, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 30, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.62579345703125, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 31, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.496509313583374, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 32, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.5228819847106934, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 35, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.7827296257019043, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 36, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.572143793106079, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 41, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.48396372795105, ""types"": [""hydrophobic""]}]"
+61,0,330,3zm6,A,330,A,A,331,,ALA,coordinate_and_atom_name_match,5,5,ALA,3.5911123752593994,False,,[]
+62,0,331,3zm6,A,331,M,A,332,,MET,coordinate_and_atom_name_match,8,8,MET,6.017698764801025,False,,[]
+63,0,332,3zm6,A,332,K,A,333,,LYS,coordinate_and_atom_name_match,9,9,LYS,7.324560165405273,False,,[]
+64,0,333,3zm6,A,333,L,A,334,,LEU,coordinate_and_atom_name_match,8,8,LEU,3.4711687564849854,True,hydrophobic,"[{""ligand_atom_index"": 0, ""ligand_atomic_number"": 17, ""min_residue_heavy_atom_distance_A"": 3.7063212394714355, ""types"": [""hydrophobic""]}]"
+65,0,334,3zm6,A,334,I,A,335,,ILE,coordinate_and_atom_name_match,8,8,ILE,6.917862892150879,False,,[]
+66,0,335,3zm6,A,335,L,A,336,,LEU,coordinate_and_atom_name_match,8,8,LEU,9.473621368408203,False,,[]
+67,0,336,3zm6,A,336,E,A,337,,GLU,coordinate_and_atom_name_match,9,9,GLU,9.145014762878418,False,,[]
+68,0,337,3zm6,A,337,T,A,338,,THR,coordinate_and_atom_name_match,7,7,THR,9.269004821777344,False,,[]
+69,0,356,3zm6,A,356,M,A,357,,MET,coordinate_and_atom_name_match,8,8,MET,8.241842269897461,False,,[]
+70,0,357,3zm6,A,357,K,A,358,,LYS,coordinate_and_atom_name_match,9,9,LYS,7.304269790649414,False,,[]
+71,0,358,3zm6,A,358,E,A,359,,GLU,coordinate_and_atom_name_match,9,9,GLU,4.772336483001709,False,,[]
+72,0,359,3zm6,A,359,L,A,360,,LEU,coordinate_and_atom_name_match,8,8,LEU,3.392895460128784,True,hydrophobic,"[{""ligand_atom_index"": 26, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.392895460128784, ""types"": [""hydrophobic""]}]"
+73,0,360,3zm6,A,360,G,A,361,,GLY,coordinate_and_atom_name_match,4,4,GLY,4.774636268615723,False,,[]
+74,0,361,3zm6,A,361,D,A,362,,ASP,coordinate_and_atom_name_match,8,8,ASP,4.9110541343688965,False,,[]
+75,0,362,3zm6,A,362,Q,A,363,,GLN,coordinate_and_atom_name_match,9,9,GLN,3.33019757270813,True,hydrophobic,"[{""ligand_atom_index"": 28, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.631960391998291, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 37, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.395740270614624, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 39, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.540170907974243, ""types"": [""hydrophobic""]}]"
+76,0,363,3zm6,A,363,S,A,364,,SER,coordinate_and_atom_name_match,6,6,SER,6.370306491851807,False,,[]
+77,0,364,3zm6,A,364,V,A,365,,VAL,coordinate_and_atom_name_match,7,7,VAL,9.176861763000488,False,,[]
+78,0,365,3zm6,A,365,Q,A,366,,GLN,coordinate_and_atom_name_match,9,9,GLN,8.747843742370605,False,,[]
+79,0,366,3zm6,A,366,L,A,367,,LEU,coordinate_and_atom_name_match,8,8,LEU,3.929690361022949,True,hydrophobic,"[{""ligand_atom_index"": 21, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.929690361022949, ""types"": [""hydrophobic""]}, {""ligand_atom_index"": 24, ""ligand_atomic_number"": 6, ""min_residue_heavy_atom_distance_A"": 3.968390703201294, ""types"": [""hydrophobic""]}]"
+80,0,367,3zm6,A,367,H,A,368,,HIS,coordinate_and_atom_name_match,10,10,HIS,8.785161972045898,False,,[]
+81,0,369,3zm6,A,369,Q,A,370,,GLN,coordinate_and_atom_name_match,9,9,GLN,7.102017402648926,False,,[]
+82,0,370,3zm6,A,370,M,A,371,,MET,coordinate_and_atom_name_match,8,8,MET,7.004579544067383,False,,[]
+83,0,437,3zm6,A,437,K,A,438,,LYS,coordinate_and_atom_name_match,9,9,LYS,7.224606990814209,False,,[]

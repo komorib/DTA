@@ -1,0 +1,156 @@
+{
+  "author_mapping_method": "Raw PDB heavy-atom coordinates within 0.025 A; same atom name and amino acid; unambiguous author residue with >=80% cached atoms matched. No sequence-only author-number inference.",
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "interaction_distance": "Reported per-atom distances are minimum distances over all cached heavy atoms of that residue; geometric labels remain the sealed Stage 1 rule-based candidates.",
+  "ligands": [
+    {
+      "heavy_atom_count": 43,
+      "is_1_na_pp1": null,
+      "model_input_smiles": "N#Cc1c(NC(=O)c2cc(S(=O)(=O)N3CCOCC3)c(Cl)cc2Cl)sc2c1CC[NH+](Cc1ccc(-c3nn[nH]n3)cc1)C2",
+      "molecular_formula": "C27H25Cl2N8O4S2+",
+      "pdb_id": "3zm6",
+      "raw_sdf": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2011-2019/3zm6/3zm6_ligand.sdf",
+      "raw_sdf_same_isomeric_graph": true,
+      "raw_sdf_sha256": "7c81588064b39fef51866f06222e4a125f2f4686ee24a9ac48932e363a739c78"
+    },
+    {
+      "heavy_atom_count": 24,
+      "is_1_na_pp1": true,
+      "model_input_smiles": "CC(C)(C)n1nc(-c2cccc3ccccc23)c2c(N)ncnc21",
+      "molecular_formula": "C19H19N5",
+      "pdb_id": "4gkh",
+      "raw_sdf": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2011-2019/4gkh/4gkh_ligand.sdf",
+      "raw_sdf_same_isomeric_graph": true,
+      "raw_sdf_sha256": "f3a61c934bdcb3aeeb58f3c80827c4b495aebfec8b829a94ed2bb72547d53d71"
+    },
+    {
+      "heavy_atom_count": 28,
+      "is_1_na_pp1": null,
+      "model_input_smiles": "COc1ccc2c(c1)cc(C(=O)NS(=O)(=O)c1ccc(C)cc1)n2CC(=O)[O-]",
+      "molecular_formula": "C19H17N2O6S-",
+      "pdb_id": "4mq6",
+      "raw_sdf": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2011-2019/4mq6/4mq6_ligand.sdf",
+      "raw_sdf_same_isomeric_graph": true,
+      "raw_sdf_sha256": "ed57effb46d05bfad196813ab16036e69e9c95249de487b3738c35db0614a14b"
+    },
+    {
+      "heavy_atom_count": 28,
+      "is_1_na_pp1": null,
+      "model_input_smiles": "NC(=[NH2+])c1ccc2[nH]c(-c3cc(CC[NH3+])cc(-c4ccccc4)c3O)[nH+]c2c1",
+      "molecular_formula": "C22H24N5O+3",
+      "pdb_id": "1o37",
+      "raw_sdf": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2001-2010/1o37/1o37_ligand.sdf",
+      "raw_sdf_same_isomeric_graph": true,
+      "raw_sdf_sha256": "25b5f674b54950460da5467d85754a9ba0dd1dfe95f2ba111e5eac2bfaa23433"
+    },
+    {
+      "heavy_atom_count": 19,
+      "is_1_na_pp1": null,
+      "model_input_smiles": "NC(=[NH2+])c1ccc2[nH]c(-c3ccc[nH]c3=O)nc2c1",
+      "molecular_formula": "C13H12N5O+",
+      "pdb_id": "1ghz",
+      "raw_sdf": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2001-2010/1ghz/1ghz_ligand.sdf",
+      "raw_sdf_same_isomeric_graph": true,
+      "raw_sdf_sha256": "c18b317b2268f8a60cafba9814d494b5c28dfd75c5b02f60ab874207f21e3a9a"
+    },
+    {
+      "heavy_atom_count": 37,
+      "is_1_na_pp1": null,
+      "model_input_smiles": "COC(=O)C1CCN(C(=O)[C@H](Cc2cccc(C(N)=[NH2+])c2)NS(=O)(=O)c2ccc3ccccc3c2)CC1",
+      "molecular_formula": "C27H31N4O5S+",
+      "pdb_id": "1k1j",
+      "raw_sdf": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2001-2010/1k1j/1k1j_ligand.sdf",
+      "raw_sdf_same_isomeric_graph": true,
+      "raw_sdf_sha256": "9e56221c73c44997f762da25a0e7a4215f24e86a555ec36adff872306b47ddc8"
+    },
+    {
+      "heavy_atom_count": 30,
+      "is_1_na_pp1": null,
+      "model_input_smiles": "Cc1ccc(S(=O)(=O)N[C@@H](Cc2cccc(C(N)=[NH2+])c2)C(=O)N2CCCCC2)cc1",
+      "molecular_formula": "C22H29N4O3S+",
+      "pdb_id": "1pph",
+      "raw_sdf": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/1981-2000/1pph/1pph_ligand.sdf",
+      "raw_sdf_same_isomeric_graph": true,
+      "raw_sdf_sha256": "5f7830145e9c7de4769e8e68b962ef1254768abc9a7a8bc205a557915d72e7ee"
+    }
+  ],
+  "occlusion_scope": {
+    "mpn_plus_transformer_occlusion": "Set batch[pocket_mask][b,i]=False before forward. The MPN same-chain/pair/interface masks, complex validity mask and local pooling masks all inherit it; fullchain_mask and fullchain_nonpocket_mask remain intact.",
+    "transformer_token_occlusion": "Set mask[b,1+i]=False at entry to each of model.blocks[0:4]. Original batch pocket_mask, MPN, cross-modal retrieval, final pooling masks and full-chain memory remain intact. The original final_norm can introduce a constant at a zeroed token before original pooling."
+  },
+  "pathway_scope": {
+    "baseline_intact": "Original forward, original batches, GPU BF16 autocast.",
+    "mask_distal_protein_memory": "fullchain_attention.key_padding_mask: remove valid non-pocket protein keys only.",
+    "mask_in_pocket_protein_memory": "fullchain_attention.key_padding_mask: remove valid in-pocket protein keys only.",
+    "mask_tmol_memory": "fullchain_attention.key_padding_mask: remove the final molecule key at the padded protein length.",
+    "zero_B_cross": "Zero outputs of evolutionary_summary_bias and interface_pair_bias; remove their symmetric P-L additions in all four geometry blocks. Preserve distance_bias, pair_type_bias, bond_bias, sequence_bias and evolutionary_pair_bias.",
+    "zero_all_3d_bias": "As zero_B_cross, also zero distance_bias output over the full complex token-pair matrix. Preserve all other bias modules and upstream MPN geometry features."
+  },
+  "status": "passed",
+  "structures": [
+    {
+      "fullchain_mapped": 454,
+      "fullchain_residues": 454,
+      "pdb_id": "3zm6",
+      "pocket_mapped": 84,
+      "pocket_residues": 84,
+      "raw_protein_pdb": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2011-2019/3zm6/3zm6_protein.pdb",
+      "raw_protein_sha256": "c6c4be87156ac4f96353abe93952198a6813327d248ac4d2f8e834ec03fbdebd"
+    },
+    {
+      "fullchain_mapped": 248,
+      "fullchain_residues": 248,
+      "pdb_id": "4gkh",
+      "pocket_mapped": 58,
+      "pocket_residues": 58,
+      "raw_protein_pdb": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2011-2019/4gkh/4gkh_protein.pdb",
+      "raw_protein_sha256": "112c0ce77e9e95c7261597b574278caaeadfe322750853041ab355a0ff335e4c"
+    },
+    {
+      "fullchain_mapped": 289,
+      "fullchain_residues": 289,
+      "pdb_id": "4mq6",
+      "pocket_mapped": 81,
+      "pocket_residues": 81,
+      "raw_protein_pdb": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2011-2019/4mq6/4mq6_protein.pdb",
+      "raw_protein_sha256": "3b3d7f0d69e54987ac1aa89308b7c0c97fcaac93f51eaf8739f895fc7eec0efa"
+    },
+    {
+      "fullchain_mapped": 223,
+      "fullchain_residues": 223,
+      "pdb_id": "1o37",
+      "pocket_mapped": 69,
+      "pocket_residues": 69,
+      "raw_protein_pdb": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2001-2010/1o37/1o37_protein.pdb",
+      "raw_protein_sha256": "8b0adcb14f8d8740d6123a7f84453b1d9a9a7d4d01ae814240c0182aca835d7d"
+    },
+    {
+      "fullchain_mapped": 223,
+      "fullchain_residues": 223,
+      "pdb_id": "1ghz",
+      "pocket_mapped": 59,
+      "pocket_residues": 59,
+      "raw_protein_pdb": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2001-2010/1ghz/1ghz_protein.pdb",
+      "raw_protein_sha256": "1659549b4a81f6035e78fda853cd68cda62b5e155c19ba64d95ba93bb9ad1c0d"
+    },
+    {
+      "fullchain_mapped": 223,
+      "fullchain_residues": 223,
+      "pdb_id": "1k1j",
+      "pocket_mapped": 67,
+      "pocket_residues": 67,
+      "raw_protein_pdb": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/2001-2010/1k1j/1k1j_protein.pdb",
+      "raw_protein_sha256": "b2cd20b6102dda21c28a240a561e93e74673b44bf491178d633b5657016de47a"
+    },
+    {
+      "fullchain_mapped": 223,
+      "fullchain_residues": 223,
+      "pdb_id": "1pph",
+      "pocket_mapped": 65,
+      "pocket_residues": 65,
+      "raw_protein_pdb": "/home/user/wangzhiwen/GerNA-Bind/PDBbind/P-L/1981-2000/1pph/1pph_protein.pdb",
+      "raw_protein_sha256": "11e21505d697f5f2493c04deed505c3229bb3e4c10c730d03714a23d1f042aec"
+    }
+  ],
+  "window_method": "Fixed width 8, all residues outside pocket, no chain boundary crossing; descending summed value-weighted information flow, greedy nonoverlap, at most five windows per P/L query."
+}

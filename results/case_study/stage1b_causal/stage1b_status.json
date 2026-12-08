@@ -1,0 +1,11 @@
+{
+  "status": "awaiting_complete_gpu_outputs",
+  "cpu_structure_mapping": "passed",
+  "cpu_real_model_intervention_check": "passed",
+  "statistics_unit_check": "passed",
+  "required_common_test_count": 4291,
+  "required_conditions": 6,
+  "required_complexes": 7,
+  "required_single_residue_interventions": 966,
+  "note": "This is not a completed experiment report. The full V2 report and full archive are emitted only after formal GPU outputs and actual-train similarities complete."
+}
