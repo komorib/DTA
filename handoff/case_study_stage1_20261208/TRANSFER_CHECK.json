@@ -1,0 +1,43 @@
+{
+  "archives": {
+    "LP_PDBBind_case_study_20261208.zip": {
+      "bytes": 12752071,
+      "sha256": "6d3c454dacbc76bc1031f3f73cbe42f54f16560bacdcce146558158275db5ea8",
+      "status": "passed",
+      "verified_files": 88
+    },
+    "LP_PDBBind_case_study_20261208_captures.zip": {
+      "bytes": 244971991,
+      "sha256": "b7386917dc5ae7cf7a06865a3299d7b8852ea2f0d09c8ff017447bcbcfe9c0cd",
+      "status": "passed",
+      "verified_files": 8582
+    },
+    "LP_PDBBind_case_study_20261208_details.zip": {
+      "bytes": 292792350,
+      "sha256": "e74723e5f270e8687422c646485977ac20339a3fb42d3fee18f71f99215bfe7e",
+      "status": "passed",
+      "verified_files": 4291
+    }
+  },
+  "capture_npz_count": 8582,
+  "case_a_saved": 0,
+  "case_b_saved": 15,
+  "checksum_file": "handoff/LP_PDBBind_case_study_20261208_SHA256SUMS.txt",
+  "detail_npz_count": 4291,
+  "portable_cpu_regeneration": {
+    "commands": [
+      "05_build_feedback_report.py",
+      "04_plot_fig4.py"
+    ],
+    "existing_preview_cases_preserved": true,
+    "isolated_directory": "/tmp/case-study-transfer-check-19d8ryb4/LP_PDBBind_case_study_20261208",
+    "original_stage_status_preserved": true,
+    "regenerated_report_byte_identical": true,
+    "scope": "Only the unpacked main package and installed Python dependencies were used; no GPU inference or feature LMDB was opened.",
+    "status": "passed"
+  },
+  "source_inference_gate": "passed",
+  "source_predictions_sha256": "0f43ef3aca9db382ac28c6f2054e857b53eefe435de77da8b39fcb4d1f34868a",
+  "status": "passed",
+  "verification": "Every archive entry was read to completion (ZIP CRC) and matched to its source SHA-256 and byte length."
+}
