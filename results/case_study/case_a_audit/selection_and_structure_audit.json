@@ -1,0 +1,67 @@
+{
+  "all_39_source_annotations_atom_mappings_and_independent_auroc_equal": true,
+  "gate_attrition": {
+    "tier1": [
+      {
+        "criterion": "abs_err_full <= 0.35",
+        "remaining": 849
+      },
+      {
+        "criterion": "abs_err_1d >= 1.00",
+        "remaining": 76
+      },
+      {
+        "criterion": "abs_err_3d >= 1.00",
+        "remaining": 38
+      },
+      {
+        "criterion": "abs_err_TANKBind >= 1.00",
+        "remaining": 15
+      },
+      {
+        "criterion": "abs_err_CASTER >= 1.00",
+        "remaining": 6
+      },
+      {
+        "criterion": "full_layer3 pair AUROC >=0.75",
+        "remaining": 0
+      }
+    ],
+    "tier2": [
+      {
+        "criterion": "abs_err_full <= 0.50",
+        "remaining": 1210
+      },
+      {
+        "criterion": "abs_err_1d >= 0.80",
+        "remaining": 219
+      },
+      {
+        "criterion": "abs_err_3d >= 0.80",
+        "remaining": 125
+      },
+      {
+        "criterion": "abs_err_TANKBind >= 0.80",
+        "remaining": 65
+      },
+      {
+        "criterion": "abs_err_CASTER >= 0.80",
+        "remaining": 39
+      },
+      {
+        "criterion": "full_layer3 pair AUROC >=0.75",
+        "remaining": 0
+      }
+    ]
+  },
+  "intersection_count": 0,
+  "max_any_prespecified_full_scorer_auroc": 0.7043103448275863,
+  "max_chosen_scorer_auroc": 0.6517241379310345,
+  "scope": "Existing protocol, predictions, masks, labels and scorers only. No thresholds, predictions or formal selection outputs were changed.",
+  "selected_scorer": "full_layer3",
+  "source_interaction_table_sha256": "1d3340acedb9bf1898f4b5668dfec82f81f49398d8eda16b3244cfda5fd418ab",
+  "source_predictions_sha256": "0f43ef3aca9db382ac28c6f2054e857b53eefe435de77da8b39fcb4d1f34868a",
+  "status": "passed",
+  "tier2_prediction_qualified": 39,
+  "whole_test_chosen_scorer_auroc_ge075": 15
+}

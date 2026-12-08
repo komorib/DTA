@@ -1,0 +1,57 @@
+{
+  "actual_model_residue_chain_sequence_atom_and_distance_mapping": "passed",
+  "archived_gpu_final_prediction": 5.540969138536057,
+  "batch_keys": [
+    "3msj_protein",
+    "3msk_protein",
+    "3msl_protein",
+    "3mss_protein",
+    "3mt7_protein",
+    "3mt8_protein"
+  ],
+  "cpu_final_prediction": 5.538551917002387,
+  "cpu_threads": 1,
+  "geometry_layers": [
+    {
+      "cpu_fp32_pair_auroc": 0.5310344827586206,
+      "cpu_vs_saved_gpu_attention_max_abs_difference": 4.776567220687866e-05,
+      "cpu_vs_saved_gpu_pair_score_spearman": 0.9996745401954104,
+      "layer": 1,
+      "manual_qk_softmax_max_abs_difference_vs_executed": 0.0,
+      "node_type_derived_slice_equal": true,
+      "saved_gpu_bf16_pair_auroc": 0.5310344827586206
+    },
+    {
+      "cpu_fp32_pair_auroc": 0.6405172413793103,
+      "cpu_vs_saved_gpu_attention_max_abs_difference": 8.843839168548584e-05,
+      "cpu_vs_saved_gpu_pair_score_spearman": 0.9999145105590708,
+      "layer": 2,
+      "manual_qk_softmax_max_abs_difference_vs_executed": 0.0,
+      "node_type_derived_slice_equal": true,
+      "saved_gpu_bf16_pair_auroc": 0.6413793103448275
+    },
+    {
+      "cpu_fp32_pair_auroc": 0.6517241379310345,
+      "cpu_vs_saved_gpu_attention_max_abs_difference": 4.8277899622917175e-05,
+      "cpu_vs_saved_gpu_pair_score_spearman": 0.9997900262467192,
+      "layer": 3,
+      "manual_qk_softmax_max_abs_difference_vs_executed": 0.0,
+      "node_type_derived_slice_equal": true,
+      "saved_gpu_bf16_pair_auroc": 0.6517241379310345
+    },
+    {
+      "cpu_fp32_pair_auroc": 0.7043103448275863,
+      "cpu_vs_saved_gpu_attention_max_abs_difference": 0.00011356547474861145,
+      "cpu_vs_saved_gpu_pair_score_spearman": 0.9998035242658778,
+      "layer": 4,
+      "manual_qk_softmax_max_abs_difference_vs_executed": 0.0,
+      "node_type_derived_slice_equal": true,
+      "saved_gpu_bf16_pair_auroc": 0.7043103448275863
+    }
+  ],
+  "pdb_id": "3msl",
+  "precision": "CPU FP32 diagnostic; formal GPU BF16 results were not overwritten",
+  "scope": "Real original batch and fixed checkpoint; independent QK/geometry Softmax and node-type slicing only.",
+  "source_checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "status": "passed"
+}
