@@ -1,0 +1,17 @@
+{
+  "capture_npz_count": 8582,
+  "case_a_audits_included": true,
+  "case_b_pairs_saved": 15,
+  "core_sections_B_C_lambda_E_present": true,
+  "current_result_directory_fully_included": true,
+  "detail_npz_count": 4291,
+  "final_archive_entries": 12957,
+  "previous_three_package_payloads_all_present_and_byte_identical": true,
+  "root_core_copies_byte_identical": true,
+  "source_inference_gate": "passed",
+  "source_payload_files": 12955,
+  "source_predictions_sha256": "0f43ef3aca9db382ac28c6f2054e857b53eefe435de77da8b39fcb4d1f34868a",
+  "status": "passed",
+  "verification": "Every payload entry and the manifest was read to EOF, validated by ZIP CRC, source byte length and SHA256. The subsequently appended check record was read back and matched byte for byte.",
+  "verified_files_before_check_record": 12956
+}
