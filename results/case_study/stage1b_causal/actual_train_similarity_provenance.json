@@ -1,0 +1,18 @@
+{
+  "ligand_method": "Morgan radius 2, 2048-bit Tanimoto; all 11037 repaired training molecules.",
+  "note": "The SIMD local-alignment traceback tie convention is the documented Stage 1B convention; Stage 1 candidate-only BioPython first-optimal identities are preserved separately. No official-reference similarity is substituted.",
+  "output_sha256": "c213e4dac4b42eca907b7fb91489e2b707082a8e128aaa215b6ff36fcd1c5917",
+  "query_count": 4291,
+  "signature": {
+    "engine": "parasail SW stats striped, BLOSUM62, open=11, extend=1; exact character matches in selected optimal local alignment / query length; 16-bit saturation falls back to 32-bit",
+    "ligand_metadata_sha256": "b8dfbeddd6f3df99131369cf026dbda547b11cce36d000864faa7df2f8b9c37a",
+    "parasail_version": "1.3.4",
+    "source_csv_sha256": "121ca090fede90ec87b214ddae939f2c37803b2ab7b36be6933819b29216f93a",
+    "training_manifest_sha256": "def47b0307750099bcd8accc17ac5c6960d4d92ffc789daac2cadb10faf55213",
+    "training_reference_count": 11037,
+    "unique_normalized_train_sequences": 7494
+  },
+  "source_prediction_sha256": "0f43ef3aca9db382ac28c6f2054e857b53eefe435de77da8b39fcb4d1f34868a",
+  "status": "passed",
+  "unique_query_sequences": 2329
+}

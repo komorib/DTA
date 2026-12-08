@@ -7,5 +7,14 @@
   "required_conditions": 6,
   "required_complexes": 7,
   "required_single_residue_interventions": 966,
-  "note": "This is not a completed experiment report. The full V2 report and full archive are emitted only after formal GPU outputs and actual-train similarities complete."
+  "note": "This is not a completed experiment report. The full V2 report and full archive are emitted only after formal GPU outputs and actual-train similarities complete.",
+  "cpu_actual_train_similarities": "passed",
+  "actual_train_reference": 11037,
+  "ood_subset_counts": {
+    "all_common_test": 4291,
+    "protein_lt040": 1234,
+    "ligand_lt040": 2590,
+    "both_lt040": 723
+  },
+  "output_pipeline_check": "passed"
 }

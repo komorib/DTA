@@ -36,6 +36,17 @@ Passed: delta signs, strict >0.25 shift, strict <0.40 OOD membership, singleton/
 
 Passed: all five report sections, 42 single-case prediction rows, 12 paired-gap rows, 24 statistics rows, empty-subset/null-effect handling, and merged ZIP CRC/SHA/inventory checks. Test tables were generated only in an isolated `/tmp` directory; they are not experimental results. Evidence: `output_pipeline_check.json`.
 
+## Actual-train OOD similarity preparation
+
+Completed all 4,291 common-test samples against the actual 11,037 training samples. Output SHA256, full test membership, finite [0,1] ranges, and both witness IDs belonging to the actual training set were checked. Exact alignment and fingerprint conventions are recorded in `actual_train_similarity_provenance.json`.
+
+| Subset | N |
+| --- | --- |
+| all_common_test | 4291 |
+| protein_lt040 | 1234 |
+| ligand_lt040 | 2590 |
+| both_lt040 | 723 |
+
 ## GPU command
 
 ```bash
