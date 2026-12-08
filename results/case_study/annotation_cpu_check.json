@@ -1,0 +1,44 @@
+{
+  "checks": [
+    {
+      "pdb_id": "1aq7",
+      "positive_pairs": 31,
+      "seconds": 8.963831530883908,
+      "shape": [
+        75,
+        45
+      ]
+    },
+    {
+      "pdb_id": "1xws",
+      "positive_pairs": 24,
+      "seconds": 0.04927524831146002,
+      "shape": [
+        63,
+        31
+      ]
+    },
+    {
+      "pdb_id": "3a4o",
+      "positive_pairs": 24,
+      "seconds": 0.05539366789162159,
+      "shape": [
+        63,
+        35
+      ]
+    }
+  ],
+  "rules": {
+    "distance": "minimum protein residue heavy-atom to ligand atom distance; atom order unchanged",
+    "halogen_bond": "ligand C-X to protein acceptor; X...acceptor <=3.5 A and C-X...acceptor >=150 degrees",
+    "hbond": "cached donor/acceptor flags on N/O/F; donor-acceptor <=3.5 A; H angle >=120 degrees when explicit donor H coordinates are present",
+    "hydrophobic": "cached nonpolar protein carbon vs ligand hydrophobic carbon/halogen; <=4.0 A",
+    "interpretation": "rule-based geometric interaction candidates, not experimentally validated bonds",
+    "metal_coordination": "not annotated: standard-protein cache omits external metal ions",
+    "numbering": "chain IDs and zero-based sequence positions from cache; original PDB author numbering is unavailable",
+    "pi_stacking": "aromatic ring centroids <=5.5 A; acute normal angle <=30 or >=60 degrees",
+    "salt_bridge": "Arg/Lys/His positive sidechain N vs negative ligand; Asp/Glu sidechain O vs positive ligand; <=4.0 A",
+    "tool": "RDKit/BioPython-compatible heavy-atom geometry on original model-input coordinates"
+  },
+  "status": "passed"
+}

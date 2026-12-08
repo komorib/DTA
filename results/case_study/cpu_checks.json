@@ -1,0 +1,20 @@
+{
+  "status": "cpu_checks_passed_gpu_inference_pending",
+  "real_checkpoint_and_six_sample_batch": {
+    "full": "passed",
+    "1d": "passed",
+    "3d": "passed"
+  },
+  "hook_reconstruction_and_padding": "passed",
+  "forward_unchanged_on_synthetic_fixture": "passed",
+  "real_structure_mapping": [
+    "1aq7",
+    "1xws",
+    "3a4o"
+  ],
+  "enrichment_ties_and_degenerate_labels": "passed",
+  "figure_and_six_section_report_synthetic_fixture": "passed",
+  "fresh_gpu_inference": "not_run",
+  "formal_mechanistic_statistics": "not_run",
+  "formal_case_selection": "not_run"
+}

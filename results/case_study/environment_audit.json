@@ -1,0 +1,162 @@
+{
+  "ablation_model_source": "/home/user/wangzhiwen/GerNA-Bind/dta/lp_pdbbind_modality_ablation_lp_v1",
+  "count_common": 4291,
+  "dependencies": {
+    "Bio": true,
+    "matplotlib": true,
+    "plip": false,
+    "pyarrow": true,
+    "pymol": false,
+    "rdkit": true,
+    "scipy": true,
+    "seaborn": false
+  },
+  "full_label_mean": 6.237669656609587,
+  "full_label_std": 1.8774245539665635,
+  "full_model_source": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/fullchain-molformer-early-kv-v1-20261112",
+  "input_sha256": {
+    "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/test_predictions.npz": "66136961dca14d5a16b85d0096abd12861206bdfdf2c8e83b7aee98d5cc5ea46",
+    "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/modality-ablation-lp-v1-cpu-ready/readiness.json": "69ab891bf1dc25aa52f29556272001de6b02abe68767e7f4d4a08020c0283058",
+    "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/modality-ablation-lp-v1-test-gpu7/1d_only/test_predictions.npz": "02720dd2205a6f4f71f8289de4f6838d2df0c27a9cfcae39aa9133adbebbd2a0",
+    "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/modality-ablation-lp-v1-test-gpu7/3d_only/test_predictions.npz": "b315642f100ee93de35f4ba4113ea7a8f1cc60dca0727a0f914c9c96acc42a34",
+    "/home/user/wangzhiwen/GerNA-Bind/CASE_STUDY_PLAN.md": "c7b7b48e31125e1c02cf3796303d30bb5e03a5496d1b25a911853a0eaa970572",
+    "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/3dprot_seed42/test_predictions.npz": "778a813f3e388fffa6e453e0b0b57b4ff282ee1d776ad8815cc08235664a298a",
+    "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/attentionmgt_seed42/test_predictions.npz": "d0dbdbdd86fb87ecc0f4cff97048c69d7d584b170d13bbcbdf2a49b6d511f781",
+    "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/caster_seed42/test_predictions.npz": "c779a3e3a354471416b724fa7ca61092c561baa1ceb2a535bad0d65308d8ea71",
+    "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/deepdtagen_seed42/test_predictions.npz": "1faaf15fe1cb276c2f234220d6e71cc4f38f79424b7207ff24faa5431db7fafe",
+    "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/graphdta_seed42/test_predictions.npz": "34a2a9a4a234010de1d633f7a0ce3c3c7dd8cc0c38a1f21b851c408f0c2ad7b6",
+    "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/tankbind_seed42/test_predictions.npz": "698b85b39b016ce741149a74716b1a89b630d117fbc46783ec6fc348880ca617",
+    "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/test_manifest.json": "f8741d40837568c552ca0bd3725e0b079ba855d56d2a663c0bb95c4bc09c95b8"
+  },
+  "interaction_source": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_lmdb_esm_gernabind_v2",
+  "metrics_archived": {
+    "1d": {
+      "CI": 0.6769762394956335,
+      "MAE": 1.1760287011021826,
+      "Pearson": 0.5365131117998172,
+      "RMSE": 1.4974881161789644,
+      "Spearman": 0.5051997178899071
+    },
+    "3d": {
+      "CI": 0.6708566642638423,
+      "MAE": 1.1646715048518193,
+      "Pearson": 0.5339601898964923,
+      "RMSE": 1.4838599073230572,
+      "Spearman": 0.48846712429028627
+    },
+    "full": {
+      "CI": 0.6899439730802319,
+      "MAE": 1.1371371811633073,
+      "Pearson": 0.5695186864925876,
+      "RMSE": 1.4397528119971137,
+      "Spearman": 0.5412391996321578
+    }
+  },
+  "models": {
+    "1d": {
+      "checkpoint": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/modality-ablation-lp-v1-gpu7/1d_only/best.pt",
+      "geometry_scales": {},
+      "has_four_geometry_layers": false,
+      "sha256": "35038eaa3516d69b7a27713fb9472fac89926d2dbb9b8b1b7203c4082635baab"
+    },
+    "3d": {
+      "checkpoint": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/modality-ablation-lp-v1-gpu7/3d_only/best.pt",
+      "geometry_scales": {
+        "geometry_trunk.0.pair_scale": [
+          1.0166317224502563,
+          1.0117427110671997,
+          1.0028893947601318,
+          0.999221682548523,
+          1.0148534774780273,
+          0.9825483560562134,
+          1.0001792907714844,
+          0.9970764517784119
+        ],
+        "geometry_trunk.1.pair_scale": [
+          1.004660964012146,
+          1.0089863538742065,
+          0.999051570892334,
+          1.0002973079681396,
+          1.0109306573867798,
+          0.9953451156616211,
+          1.0000114440917969,
+          1.0003676414489746
+        ],
+        "geometry_trunk.2.pair_scale": [
+          1.0028709173202515,
+          1.0105887651443481,
+          0.9959401488304138,
+          1.0007846355438232,
+          1.0124751329421997,
+          0.9995455145835876,
+          1.0028802156448364,
+          1.0045524835586548
+        ],
+        "geometry_trunk.3.pair_scale": [
+          1.0037841796875,
+          1.0120530128479004,
+          1.003334641456604,
+          1.001623272895813,
+          1.0081442594528198,
+          0.9933949112892151,
+          1.0024120807647705,
+          1.010163426399231
+        ]
+      },
+      "has_four_geometry_layers": true,
+      "sha256": "2286e5b9139132a913d4c6dda82d3af999e375dc1e1b7b1d49382b59a3d757f3"
+    },
+    "full": {
+      "checkpoint": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/aligned_msa/best.pt",
+      "geometry_scales": {
+        "blocks.0.pair_scale": [
+          1.0017842054367065,
+          1.0011377334594727,
+          1.0013614892959595,
+          1.0044337511062622,
+          1.0012149810791016,
+          1.0015028715133667,
+          0.9986677765846252,
+          1.0016916990280151
+        ],
+        "blocks.1.pair_scale": [
+          1.002648115158081,
+          1.0018901824951172,
+          1.0020402669906616,
+          1.0014500617980957,
+          1.002744436264038,
+          0.9991400241851807,
+          0.9983198046684265,
+          0.9993925094604492
+        ],
+        "blocks.2.pair_scale": [
+          1.0023820400238037,
+          1.0016876459121704,
+          1.0022729635238647,
+          1.0029220581054688,
+          1.0035755634307861,
+          0.9985993504524231,
+          0.9995026588439941,
+          1.0015088319778442
+        ],
+        "blocks.3.pair_scale": [
+          1.0042308568954468,
+          1.001611590385437,
+          1.0013240575790405,
+          0.9992647171020508,
+          1.0020731687545776,
+          1.0012966394424438,
+          0.9996841549873352,
+          1.001634120941162
+        ]
+      },
+      "has_four_geometry_layers": true,
+      "sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad"
+    }
+  },
+  "native_test_count": 4751,
+  "normalization_policy": "Use exact checkpoint values; manuscript decimals are rounded.",
+  "python": "/home/user/wangzhiwen/miniconda3/envs/gernabind/bin/python",
+  "similarity_metadata_reference": "Supplied coldness CSV uses all official training rows; model-train similarities must be computed separately.",
+  "status": "cpu_audit_passed_fresh_inference_pending"
+}
