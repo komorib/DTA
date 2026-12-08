@@ -1,4 +1,4 @@
-"""Read-only reconstruction of attention; the original forward runs unchanged."""
+"""Capture executed geometry weights and reconstruct cross-modal attention."""
 import math
 import torch
 from torch.nn import functional as F
@@ -12,10 +12,23 @@ class AttentionCapture:
         self.blocks = getattr(model, geometry_name)
         if len(self.blocks) != 4:
             raise ValueError('expected four geometry layers')
-        for i, block in enumerate(self.blocks):
-            self.handles.append(block.register_forward_pre_hook(self.geometry_hook(i)))
+        # Full wraps AttentionUpdate in block.attention; 3D-only keeps the
+        # attention operators directly on its block. Read the tensor actually
+        # passed to attention dropout in either implementation.
+        targets = []
+        for block in self.blocks:
+            attention = getattr(block, 'attention', block)
+            dropout = getattr(attention, 'dropout', None)
+            heads = getattr(attention, 'heads', None)
+            if (not isinstance(dropout, torch.nn.Dropout) or heads != 8
+                    or block.training or dropout.training):
+                raise ValueError('unsupported or non-eval geometry attention: %s' % type(block))
+            targets.append(dropout)
+        for i, dropout in enumerate(targets):
+            self.handles.append(dropout.register_forward_pre_hook(self.geometry_hook(i)))
         if cross:
             self.handles.append(model.fullchain_attention.register_forward_pre_hook(self.cross_hook))
+        self.clear()
 
     def clear(self):
         self.geometry = [None]*len(self.blocks)
@@ -27,15 +40,15 @@ class AttentionCapture:
 
     def geometry_hook(self, i):
         def capture(module, arguments):
-            states, bias, mask = arguments
-            b, n, _ = states.shape
-            qkv = module.qkv(module.norm1(states)).reshape(b, n, 3, module.heads, module.head_width)
-            q, k, _ = qkv.unbind(2)
-            scores = torch.matmul(q.transpose(1, 2), k.transpose(1, 2).transpose(-1, -2))/math.sqrt(module.head_width)
-            scores = scores + bias*module.pair_scale[None, :, None, None]
-            scores = scores.masked_fill(~mask[:, None, None, :], -1e4)
-            # Exact pre-dropout expression in the fixed block; dropout is disabled.
-            self.geometry[i] = torch.softmax(scores.float(), -1).detach().cpu()
+            attention = arguments[0]
+            # The same dropout is also used on 3-D state updates. Only its
+            # [batch, heads, query, key] input is an attention distribution.
+            if attention.ndim == 4:
+                if attention.shape[1] != 8 or attention.shape[2] != attention.shape[3]:
+                    raise ValueError('unexpected geometry attention shape')
+                if self.geometry[i] is not None:
+                    raise ValueError('geometry layer attention executed more than once; call clear() before another forward')
+                self.geometry[i] = attention.detach().float().cpu()
         return capture
 
     def cross_hook(self, module, arguments):

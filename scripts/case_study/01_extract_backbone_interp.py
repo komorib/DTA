@@ -180,7 +180,11 @@ def main():
               'prediction_sha256': sha(target/'predictions.npz'), 'checkpoint_sha256': audit['models'][name]['sha256'],
               'max_abs_difference_vs_archive': float(max_difference), 'hooks_prediction_equal': True,
               'model_state_unchanged': True, 'label_mean': mean, 'label_std': std,
-              'geometry_head_scales': scales, 'wall_seconds': time.monotonic()-started})
+              'geometry_head_scales': scales,
+              'geometry_capture': 'executed softmax tensor at attention dropout input' if scales is not None else None,
+              'geometry_block_classes': [type(b).__module__+'.'+type(b).__name__ for b in blocks] if scales is not None else [],
+              'hooks_sha256': sha(Path(__file__).with_name('hooks.py')),
+              'wall_seconds': time.monotonic()-started})
         print(json.dumps(read(target/'complete.json'), indent=2), flush=True)
     finally:
         if getattr(loader, '_iterator', None) is not None:

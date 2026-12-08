@@ -14,7 +14,12 @@
   ],
   "enrichment_ties_and_degenerate_labels": "passed",
   "figure_and_six_section_report_synthetic_fixture": "passed",
-  "fresh_gpu_inference": "not_run",
+  "fresh_gpu_inference": "failed_in_old_hook_before_first_batch_output; rerun_pending",
   "formal_mechanistic_statistics": "not_run",
-  "formal_case_selection": "not_run"
+  "formal_case_selection": "not_run",
+  "geometry_capture_method": "executed attention dropout input, nested Full and direct 3D-only supported",
+  "real_full_and_3d_fp32_final_prediction_and_attention": "passed",
+  "real_full_and_3d_bf16_geometry_blocks": "passed",
+  "whole_model_gpu_bf16": "rerun_pending",
+  "hooks_sha256": "5c84c9d11f322569a0a206d1c523660278aaa5fd581767abd6e0bbefa60639da"
 }

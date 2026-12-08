@@ -23,10 +23,12 @@ EMA-selected state. Attention is collected for the common 4,291 IDs.
 
 The Full and 3D-only forwards are executed both without and with read-only
 hooks, with bitwise equality required for final predictions. Hooks reconstruct
-per-head attention from the module inputs and weights; the original forward
+cross-modal attention from the module inputs and weights; the original forward
 and its optimized attention path remain untouched. Cross-modal softmax scores
-use float intermediates for low precision Q/K. Geometry softmax follows the
-original block expression. Per-sample padding is removed explicitly; the
+use float intermediates for low precision Q/K. Geometry attention is read
+directly from the executed Softmax tensor passed to attention dropout, supporting
+both Full's nested AttentionUpdate and 3D-only's direct block implementation.
+Per-sample padding is removed explicitly; the
 molecule token is at the *batch-padded* full-chain length.
 
 Each model must reproduce its archived predictions within 1e-5, and Full must
@@ -115,3 +117,14 @@ Postprocessing checks use clearly isolated synthetic fixtures in `/tmp`, never
 formal experiment outputs. Runtime dependencies are numpy, pandas, scipy,
 scikit-learn, torch, rdkit, biopython, lmdb, matplotlib, Pillow and pyarrow.
 All GPU commands remain user-operated.
+
+`check_cpu.py` checks actual six-sample Full/3D-only model forwards in FP32,
+plus all four actual geometry blocks in BF16 using real layer inputs. The
+installed PyTorch's CPU MHA/encoder dtype handling does not support whole-model
+BF16 evaluation; whole-model BF16 prediction equality is checked on GPU by the
+unchanged production extraction checks. CPU checks require bitwise-equal final
+FP32 predictions and BF16 block outputs with/without hooks, exact agreement
+with executed attention tensors, correct padding and output slicing, and
+unchanged model state. The small Full fixture uses the actual
+instantiated block class. The resulting `cpu_hook_check_full.json` and
+`cpu_hook_check_3d.json` record the concrete implementation and hook-code hash.

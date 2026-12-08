@@ -1,0 +1,44 @@
+{
+  "checkpoint_and_real_six_sample_batch": "passed",
+  "geometry_block_checks": [
+    {
+      "block_output_bitwise_equal": true,
+      "dtype": "torch.bfloat16",
+      "executed_attention_equal": true,
+      "layer": 1
+    },
+    {
+      "block_output_bitwise_equal": true,
+      "dtype": "torch.bfloat16",
+      "executed_attention_equal": true,
+      "layer": 2
+    },
+    {
+      "block_output_bitwise_equal": true,
+      "dtype": "torch.bfloat16",
+      "executed_attention_equal": true,
+      "layer": 3
+    },
+    {
+      "block_output_bitwise_equal": true,
+      "dtype": "torch.bfloat16",
+      "executed_attention_equal": true,
+      "layer": 4
+    }
+  ],
+  "geometry_class": "dta.msa_pocket_expert_v9.model.GeometryAttentionBlock",
+  "geometry_source": "/home/user/wangzhiwen/GerNA-Bind/dta/msa_pocket_expert_v9/model.py",
+  "hooks_sha256": "5c84c9d11f322569a0a206d1c523660278aaa5fd581767abd6e0bbefa60639da",
+  "model": "3d",
+  "model_state_unchanged": true,
+  "real_forward_checks": [
+    {
+      "dtype": "torch.float32",
+      "four_executed_attention_tensors_equal": true,
+      "padding_and_slicing": "passed",
+      "prediction_bitwise_equal": true
+    }
+  ],
+  "status": "passed",
+  "whole_model_cpu_bf16": "unsupported by installed CPU MHA/encoder dtype handling; whole-model GPU BF16 equality check remains enabled"
+}
