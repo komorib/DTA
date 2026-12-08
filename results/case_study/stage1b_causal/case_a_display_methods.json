@@ -1,0 +1,8 @@
+{
+  "rule": "AUROC, Top-10 fraction, Top-5 fraction; final tie transformer_token_occlusion",
+  "values": {
+    "3zm6": "mpn_plus_transformer_occlusion",
+    "4gkh": "mpn_plus_transformer_occlusion",
+    "4mq6": "mpn_plus_transformer_occlusion"
+  }
+}

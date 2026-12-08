@@ -1,0 +1,15 @@
+pdb_id,method,pocket_residues,interaction_residues,random_expected_fraction,AUROC,top5_n,top5_hits,top5_hit_fraction,top5_boundary_abs_delta_tied,top10_n,top10_hits,top10_hit_fraction,top10_boundary_abs_delta_tied
+3zm6,transformer_token_occlusion,84,15,0.17857142857142858,0.4893719806763285,5,1,0.2,True,10,3,0.3,False
+3zm6,mpn_plus_transformer_occlusion,84,15,0.17857142857142858,0.7657004830917874,5,4,0.8,False,10,6,0.6,False
+4gkh,transformer_token_occlusion,58,9,0.15517241379310345,0.40589569160997735,5,0,0.0,True,10,0,0.0,True
+4gkh,mpn_plus_transformer_occlusion,58,9,0.15517241379310345,0.9580498866213152,5,4,0.8,True,10,7,0.7,True
+4mq6,transformer_token_occlusion,81,17,0.20987654320987653,0.49402573529411764,5,1,0.2,True,10,3,0.3,True
+4mq6,mpn_plus_transformer_occlusion,81,17,0.20987654320987653,0.7500000000000001,5,3,0.6,False,10,7,0.7,False
+1o37,transformer_token_occlusion,69,11,0.15942028985507245,0.6794670846394985,5,0,0.0,False,10,3,0.3,True
+1o37,mpn_plus_transformer_occlusion,69,11,0.15942028985507245,0.7656739811912227,5,5,1.0,False,10,6,0.6,False
+1ghz,transformer_token_occlusion,59,9,0.15254237288135594,0.6366666666666666,5,0,0.0,True,10,3,0.3,True
+1ghz,mpn_plus_transformer_occlusion,59,9,0.15254237288135594,0.9755555555555555,5,4,0.8,False,10,8,0.8,False
+1k1j,transformer_token_occlusion,67,10,0.14925373134328357,0.7087719298245614,5,1,0.2,True,10,4,0.4,True
+1k1j,mpn_plus_transformer_occlusion,67,10,0.14925373134328357,0.8456140350877193,5,5,1.0,False,10,7,0.7,True
+1pph,transformer_token_occlusion,65,9,0.13846153846153847,0.5972222222222222,5,0,0.0,True,10,0,0.0,True
+1pph,mpn_plus_transformer_occlusion,65,9,0.13846153846153847,0.9791666666666666,5,5,1.0,False,10,7,0.7,False

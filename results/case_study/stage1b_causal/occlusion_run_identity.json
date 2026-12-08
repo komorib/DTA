@@ -1,0 +1,11 @@
+{
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "code_sha256": {
+    "07_case_causal_occlusion.py": "0ffda77f76951836c7698556b53854bc5e07023b53295dd1c78d212779ea8df5",
+    "causal_common.py": "1b893a0e44152cfdbd75e9bbba3e33b8eaaa9a0a836ce74cb91907207a7fe750"
+  },
+  "label_mean": 6.237669656609587,
+  "label_std": 1.8774245539665635,
+  "pathway_sha256": "222f15d2afccd229ef81a87b41af1cb7731c8e49e646dd89828a54dcaa1e8b95",
+  "precision": "Original native batch composition and CUDA BF16 autocast for every single-residue forward."
+}

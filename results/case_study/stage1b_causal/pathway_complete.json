@@ -1,0 +1,33 @@
+{
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "code_sha256": {
+    "06_causal_pathway_ablation.py": "723abe1bcf11b80e1ffdef87790e71d848b744b8ec4c2b1cdad6bf97a3ffce2a",
+    "causal_common.py": "1b893a0e44152cfdbd75e9bbba3e33b8eaaa9a0a836ce74cb91907207a7fe750"
+  },
+  "conditions": [
+    "baseline_intact",
+    "mask_distal_protein_memory",
+    "mask_in_pocket_protein_memory",
+    "mask_tmol_memory",
+    "zero_B_cross",
+    "zero_all_3d_bias"
+  ],
+  "count_common": 4291,
+  "label_mean": 6.237669656609587,
+  "label_std": 1.8774245539665635,
+  "model_state_unchanged": true,
+  "precision": "Original native-test batches; CUDA BF16 autocast; final output converted to FP64 before denormalization.",
+  "predictions_sha256": "222f15d2afccd229ef81a87b41af1cb7731c8e49e646dd89828a54dcaa1e8b95",
+  "scope": {
+    "baseline_intact": "Original forward, original batches, GPU BF16 autocast.",
+    "mask_distal_protein_memory": "fullchain_attention.key_padding_mask: remove valid non-pocket protein keys only.",
+    "mask_in_pocket_protein_memory": "fullchain_attention.key_padding_mask: remove valid in-pocket protein keys only.",
+    "mask_tmol_memory": "fullchain_attention.key_padding_mask: remove the final molecule key at the padded protein length.",
+    "zero_B_cross": "Zero outputs of evolutionary_summary_bias and interface_pair_bias; remove their symmetric P-L additions in all four geometry blocks. Preserve distance_bias, pair_type_bias, bond_bias, sequence_bias and evolutionary_pair_bias.",
+    "zero_all_3d_bias": "As zero_B_cross, also zero distance_bias output over the full complex token-pair matrix. Preserve all other bias modules and upstream MPN geometry features."
+  },
+  "source_predictions_sha256": "0f43ef3aca9db382ac28c6f2054e857b53eefe435de77da8b39fcb4d1f34868a",
+  "stage1_seal_unchanged": true,
+  "status": "passed",
+  "wall_seconds": 449.44900260074064
+}

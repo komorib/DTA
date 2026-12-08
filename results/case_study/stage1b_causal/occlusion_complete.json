@@ -1,0 +1,43 @@
+{
+  "cases": [
+    "3zm6",
+    "4gkh",
+    "4mq6",
+    "1o37",
+    "1ghz",
+    "1k1j",
+    "1pph"
+  ],
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "code_sha256": {
+    "07_case_causal_occlusion.py": "0ffda77f76951836c7698556b53854bc5e07023b53295dd1c78d212779ea8df5",
+    "causal_common.py": "1b893a0e44152cfdbd75e9bbba3e33b8eaaa9a0a836ce74cb91907207a7fe750"
+  },
+  "label_mean": 6.237669656609587,
+  "label_std": 1.8774245539665635,
+  "methods": [
+    "transformer_token_occlusion",
+    "mpn_plus_transformer_occlusion"
+  ],
+  "model_state_unchanged": true,
+  "output_sha256": {
+    "1ghz": "044e5514bdc46597327dac8f043f40dd90e001ae425c6d50d3873646c674f4fa",
+    "1k1j": "c2e0c8f41a99ae3cf6262cf4f8a0c64e4e635eb21d3b95773dddb708283b3daa",
+    "1o37": "e69ac7f807771092c38c4e1908e0be95aea6db18eed954b09ba07bfa7e596809",
+    "1pph": "a5cc8913b1cfb70114c7ddedf2742551e19b17720961f2315a4241cba1beaefa",
+    "3zm6": "442ef33833444dc9a914b32ba0ecc9ab52e0697e62e3bef5f68d2d9b11051b0e",
+    "4gkh": "13b4a7925c2ba46f67359d2593e62a092bb243f771b564ba9b89a7538806231c",
+    "4mq6": "3d61a711537f75e6e994a720479e18c2d27d7c23e7ca09f531be0a6aa64e4d14"
+  },
+  "pathway_sha256": "222f15d2afccd229ef81a87b41af1cb7731c8e49e646dd89828a54dcaa1e8b95",
+  "precision": "Original native batch composition and CUDA BF16 autocast for every single-residue forward.",
+  "scope": {
+    "mpn_plus_transformer_occlusion": "Set batch[pocket_mask][b,i]=False before forward. The MPN same-chain/pair/interface masks, complex validity mask and local pooling masks all inherit it; fullchain_mask and fullchain_nonpocket_mask remain intact.",
+    "transformer_token_occlusion": "Set mask[b,1+i]=False at entry to each of model.blocks[0:4]. Original batch pocket_mask, MPN, cross-modal retrieval, final pooling masks and full-chain memory remain intact. The original final_norm can introduce a constant at a zeroed token before original pooling."
+  },
+  "stage1_seal_unchanged": true,
+  "status": "passed",
+  "summary_sha256": "9fda6fb702927ebfd157657490bb3878c4e6b5068dbdf13cea3e852c91f7cc83",
+  "top_k_method": "Descending absolute final-prediction change; pocket index ascending breaks ties; boundary ties are flagged.",
+  "wall_seconds": 79.47068096278235
+}

@@ -1,0 +1,9 @@
+{
+  "all_prior_stage1_entries_preserved": true,
+  "all_stage1b_outputs_included": true,
+  "final_archive_entries": 17923,
+  "root_v2_report_present": true,
+  "status": "passed",
+  "verification": "All payload files and manifest read to EOF; ZIP CRC, source byte lengths and SHA256 validated. Appended check record separately read back.",
+  "verified_payload_and_manifest_entries": 17922
+}

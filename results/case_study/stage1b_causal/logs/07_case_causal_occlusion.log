@@ -1,0 +1,17 @@
+/home/user/wangzhiwen/miniconda3/envs/gernabind/lib/python3.8/site-packages/torch/nn/modules/transformer.py:282: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+{"pdb_id": "3zm6", "method": "transformer_token_occlusion", "residues": 84}
+{"pdb_id": "3zm6", "method": "mpn_plus_transformer_occlusion", "residues": 84}
+{"pdb_id": "4gkh", "method": "transformer_token_occlusion", "residues": 58}
+{"pdb_id": "4gkh", "method": "mpn_plus_transformer_occlusion", "residues": 58}
+{"pdb_id": "4mq6", "method": "transformer_token_occlusion", "residues": 81}
+{"pdb_id": "4mq6", "method": "mpn_plus_transformer_occlusion", "residues": 81}
+{"pdb_id": "1o37", "method": "transformer_token_occlusion", "residues": 69}
+{"pdb_id": "1o37", "method": "mpn_plus_transformer_occlusion", "residues": 69}
+{"pdb_id": "1ghz", "method": "transformer_token_occlusion", "residues": 59}
+{"pdb_id": "1ghz", "method": "mpn_plus_transformer_occlusion", "residues": 59}
+{"pdb_id": "1k1j", "method": "transformer_token_occlusion", "residues": 67}
+{"pdb_id": "1k1j", "method": "mpn_plus_transformer_occlusion", "residues": 67}
+{"pdb_id": "1pph", "method": "transformer_token_occlusion", "residues": 65}
+{"pdb_id": "1pph", "method": "mpn_plus_transformer_occlusion", "residues": 65}
+All seven complexes and both occlusion definitions complete

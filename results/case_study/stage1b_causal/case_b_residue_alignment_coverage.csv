@@ -1,0 +1,5 @@
+pdb_A,pdb_B,method,alignment_method,pocket_residues_A,pocket_residues_B,jointly_occluded_aligned_residues,A_unmatched,B_unmatched
+1o37,1ghz,transformer_token_occlusion,identical full-chain sequence; direct zero-based positions,69,59,59,10,0
+1o37,1ghz,mpn_plus_transformer_occlusion,identical full-chain sequence; direct zero-based positions,69,59,59,10,0
+1k1j,1pph,transformer_token_occlusion,identical full-chain sequence; direct zero-based positions,67,65,65,2,0
+1k1j,1pph,mpn_plus_transformer_occlusion,identical full-chain sequence; direct zero-based positions,67,65,65,2,0

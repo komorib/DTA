@@ -1,0 +1,11 @@
+{
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "code_sha256": {
+    "06_causal_pathway_ablation.py": "723abe1bcf11b80e1ffdef87790e71d848b744b8ec4c2b1cdad6bf97a3ffce2a",
+    "causal_common.py": "1b893a0e44152cfdbd75e9bbba3e33b8eaaa9a0a836ce74cb91907207a7fe750"
+  },
+  "label_mean": 6.237669656609587,
+  "label_std": 1.8774245539665635,
+  "precision": "Original native-test batches; CUDA BF16 autocast; final output converted to FP64 before denormalization.",
+  "source_predictions_sha256": "0f43ef3aca9db382ac28c6f2054e857b53eefe435de77da8b39fcb4d1f34868a"
+}
