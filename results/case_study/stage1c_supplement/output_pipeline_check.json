@@ -1,0 +1,17 @@
+{
+  "ZIP_CRC_and_per_file_SHA256": "passed",
+  "case_previews_visual_review": "passed",
+  "case_rows": 14,
+  "code_sha256": {
+    "10_plot_candidate_previews.py": "ce5269a55be0738ecba7a4a435c2ea4bf76c00255384a916e008ead572a37d32",
+    "11_build_supplement_feedback.py": "b1c585fdd2b0f8e5effeee9e339a1b24b6388a0d7e7c971c16bb11b4515b6f4c",
+    "package_stage1c_results.py": "3a0faa2690d18ce1636dd00481ec80677484f8a921f327c77653ded1488d7b2e"
+  },
+  "fig4a_fixture_visual_review": "passed",
+  "figure_count": 5,
+  "official_experimental_outputs_written": false,
+  "report_sections": 3,
+  "scope": "Software integration fixture under /tmp only; not experimental validation or final scientific outputs.",
+  "statistics_rows": 32,
+  "status": "passed"
+}

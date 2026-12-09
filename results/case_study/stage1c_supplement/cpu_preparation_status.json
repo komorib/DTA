@@ -1,0 +1,18 @@
+{
+  "status": "awaiting_gpu",
+  "cpu_intervention_check": "passed",
+  "cohort_N": 100,
+  "planned_residue_interventions": 7036,
+  "affinity_decile_seed": 20261001,
+  "case_previews_completed": 4,
+  "expected_total_previews": 5,
+  "pymol_scripts_generated": 2,
+  "pending": [
+    "two_new_pathway_conditions_N4291",
+    "cohort_occlusion_N100",
+    "fig4a",
+    "FEEDBACK_FOR_WRITING_V3.md",
+    "combined_results_only_zip"
+  ],
+  "gpu_command": "bash scripts/case_study/run_stage1c_gpu7.sh"
+}

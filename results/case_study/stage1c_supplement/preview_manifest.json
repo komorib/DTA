@@ -1,0 +1,65 @@
+{
+  "expected_total": 5,
+  "figures": [
+    {
+      "dpi": 300,
+      "pdf": "results/case_study/stage1c_supplement/previews/preview_caseA_4gkh.pdf",
+      "pdf_sha256": "a2b83789a4f88289c9c2e8eca9c072ad24df354a18fcc18b9487a59eba37d322",
+      "png": "results/case_study/stage1c_supplement/previews/preview_caseA_4gkh.png",
+      "png_pixels": [
+        4500,
+        2400
+      ],
+      "png_sha256": "4faae50f430c674f54445e9588c17d7598922fee6f4acdf7a94de7a7d3ef9416",
+      "stem": "preview_caseA_4gkh",
+      "vector_pdf": true
+    },
+    {
+      "dpi": 300,
+      "pdf": "results/case_study/stage1c_supplement/previews/preview_caseA_3zm6.pdf",
+      "pdf_sha256": "61b8aaaa5d94aaf961f00263a0c2188b5b4956981e55e811c0d6f304b3bc4209",
+      "png": "results/case_study/stage1c_supplement/previews/preview_caseA_3zm6.png",
+      "png_pixels": [
+        4500,
+        2400
+      ],
+      "png_sha256": "f509113d24163a022935083d138723c2b67279079fa623855ba29ae575bea912",
+      "stem": "preview_caseA_3zm6",
+      "vector_pdf": true
+    },
+    {
+      "dpi": 300,
+      "pdf": "results/case_study/stage1c_supplement/previews/preview_caseB_1o37_1ghz.pdf",
+      "pdf_sha256": "99bbd4f7099edaf231f183c009c544e9a6b428e4ceeb6564d89cf1757a1692bf",
+      "png": "results/case_study/stage1c_supplement/previews/preview_caseB_1o37_1ghz.png",
+      "png_pixels": [
+        4800,
+        2100
+      ],
+      "png_sha256": "50ce61c80cd80bce07ac3861c23a02ddeab63e7ed1da942cafa54c86600d2674",
+      "stem": "preview_caseB_1o37_1ghz",
+      "vector_pdf": true
+    },
+    {
+      "dpi": 300,
+      "pdf": "results/case_study/stage1c_supplement/previews/preview_caseB_1k1j_1pph.pdf",
+      "pdf_sha256": "67e18e151d2957bd8a19a628b0251a379a1ec2d55f9579cd850adb7cc6e41639",
+      "png": "results/case_study/stage1c_supplement/previews/preview_caseB_1k1j_1pph.png",
+      "png_pixels": [
+        4800,
+        2100
+      ],
+      "png_sha256": "697e15731d7943b27e44c238719c3cde5babb14ad1cd414fd1eda73f28ec587c",
+      "stem": "preview_caseB_1k1j_1pph",
+      "vector_pdf": true
+    }
+  ],
+  "plot_code_sha256": "ce5269a55be0738ecba7a4a435c2ea4bf76c00255384a916e008ead572a37d32",
+  "pymol_note": "Self-contained original structure strings and validated author selections; scripts generated, PyMOL rendering not part of this task.",
+  "pymol_scripts": [
+    "previews/pymol_4gkh.pml",
+    "previews/pymol_3zm6.pml"
+  ],
+  "rendering": "300-DPI PNG rendered from the same vector PDF; RDKit molecular SVGs embedded as vector PDF paths; no raster images in PDFs.",
+  "status": "cases_complete"
+}

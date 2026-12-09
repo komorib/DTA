@@ -1,0 +1,33 @@
+{
+  "base_node_and_protein_pair_features_unchanged": true,
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "code_sha256": {
+    "check_stage1c_cpu.py": "516ec254c935123554beb98bca5de39cc12d0111b3415c582a85e243252b3cb8",
+    "supplement_common.py": "06d6bafe8760c4ecd5f8ded982f2875f709cb3ffc31f8cb295d7f06819a73e64"
+  },
+  "full_memory_unchanged_for_mpn_intervention": true,
+  "hook_restoration_exact": true,
+  "local_mpn_unchanged_for_memory_intervention": true,
+  "model_state_unchanged": true,
+  "mpn_interface_features_zero": true,
+  "no_empty_softmax": true,
+  "no_memory_K_V_and_context_zero": true,
+  "observation_prediction_equal": true,
+  "original_batch_keys": [
+    "4gid_protein",
+    "4gih_protein",
+    "4gkh_protein",
+    "4gki_protein",
+    "4gly_protein",
+    "4gmy_protein"
+  ],
+  "precision": "CPU FP32 scope diagnostic; not a formal intervention result.",
+  "scope": {
+    "mask_all_cross_modal_memory": "fullchain_attention receives zero K/V with all original keys unavailable; one zero dummy key avoids an empty-softmax NaN. Its returned context (including output-projection bias) is forced to zero before the original residual addition/nonpocket_norm. Local MPN inputs and geometry are retained.",
+    "zero_mpn_interface": "Forward hooks on every msa_pair_encoder.interface_layers block return its unchanged residue/ligand inputs and a zero interface_pair. Thus every MPN interface update, interface_pair, interface_summary and ligand_summary is zero. Base single/pair/pair_summary, full-chain memory and all input masks are retained. Downstream affine biases and direct distance/chemical features remain; this does not remove all 3D information."
+  },
+  "stage1b_prediction_sha256": "222f15d2afccd229ef81a87b41af1cb7731c8e49e646dd89828a54dcaa1e8b95",
+  "statistical_boundary_checks": true,
+  "status": "passed",
+  "test_complex": "4gkh"
+}
