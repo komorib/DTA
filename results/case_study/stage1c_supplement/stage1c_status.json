@@ -1,0 +1,17 @@
+{
+  "PNG_DPI": 300,
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "cohort_N": 100,
+  "cohort_residue_interventions": 7036,
+  "common_test": 4291,
+  "feedback_sha256": "7eedda9db5cfe7f494fb29fe9f27a14b6c6b48e39013677f34fc49105aea8579",
+  "new_conditions": [
+    "zero_mpn_interface",
+    "mask_all_cross_modal_memory"
+  ],
+  "preview_figures": 5,
+  "pymol_scripts": 2,
+  "sealed_inputs_unchanged": true,
+  "status": "complete",
+  "vector_PDF": true
+}

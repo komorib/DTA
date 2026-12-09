@@ -1,0 +1,23 @@
+{
+  "N": 4291,
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "code_sha256": {
+    "08_mpn_3d_pathway_ablation.py": "2987dba82dcb27646bff4bf51675fb7d8db44c7c0e2606666d3e9e41abafe976",
+    "supplement_common.py": "06d6bafe8760c4ecd5f8ded982f2875f709cb3ffc31f8cb295d7f06819a73e64"
+  },
+  "model_state_unchanged": true,
+  "new_conditions": [
+    "zero_mpn_interface",
+    "mask_all_cross_modal_memory"
+  ],
+  "prediction_sha256": "c8800af5a33979c51627fafd7690cc754fe7907336d27defaa59f40acabb6381",
+  "scope": {
+    "mask_all_cross_modal_memory": "fullchain_attention receives zero K/V with all original keys unavailable; one zero dummy key avoids an empty-softmax NaN. Its returned context (including output-projection bias) is forced to zero before the original residual addition/nonpocket_norm. Local MPN inputs and geometry are retained.",
+    "zero_mpn_interface": "Forward hooks on every msa_pair_encoder.interface_layers block return its unchanged residue/ligand inputs and a zero interface_pair. Thus every MPN interface update, interface_pair, interface_summary and ligand_summary is zero. Base single/pair/pair_summary, full-chain memory and all input masks are retained. Downstream affine biases and direct distance/chemical features remain; this does not remove all 3D information."
+  },
+  "sealed_inputs_unchanged": true,
+  "stage1b_prediction_sha256": "222f15d2afccd229ef81a87b41af1cb7731c8e49e646dd89828a54dcaa1e8b95",
+  "statistics_sha256": "d01c5f0dd71e95e13d27fb31be5bf721dc5d60fe438124ee0a128eca78bb432f",
+  "status": "passed",
+  "wall_seconds": 286.9270578622818
+}

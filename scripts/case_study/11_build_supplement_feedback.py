@@ -51,7 +51,7 @@ def main():
         'PyMOL 脚本：`previews/pymol_4gkh.pml`、`previews/pymol_3zm6.pml`。脚本内嵌原始蛋白与配体结构，可直接在本地运行；Top-6 选择使用原始 PDB 作者链、编号和插入码。这里只生成脚本，未声称执行 PyMOL 渲染。',
         '多模型亲和力差值按实际数值展示，未强制所有基线呈现压缩/反转；完整绘图数值：',table(pd.read_csv(SUPPLEMENT/'preview_model_gaps.csv'))]
     feedback=SUPPLEMENT/'FEEDBACK_FOR_WRITING_V3.md'
-    feedback.write_text('\n\n'.join(report)+'\n',encoding='utf-8')
+    feedback.write_text('\n\n'.join(report).rstrip()+'\n',encoding='utf-8')
     verify_inputs()
     write(SUPPLEMENT/'stage1c_status.json',dict(status='complete',common_test=4291,new_conditions=list(NEW_ARMS),
         cohort_N=100,cohort_residue_interventions=cohort['residue_interventions'],preview_figures=5,PNG_DPI=300,vector_PDF=True,

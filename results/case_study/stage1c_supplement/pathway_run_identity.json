@@ -1,0 +1,8 @@
+{
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "code_sha256": {
+    "08_mpn_3d_pathway_ablation.py": "2987dba82dcb27646bff4bf51675fb7d8db44c7c0e2606666d3e9e41abafe976",
+    "supplement_common.py": "06d6bafe8760c4ecd5f8ded982f2875f709cb3ffc31f8cb295d7f06819a73e64"
+  },
+  "stage1b_prediction_sha256": "222f15d2afccd229ef81a87b41af1cb7731c8e49e646dd89828a54dcaa1e8b95"
+}

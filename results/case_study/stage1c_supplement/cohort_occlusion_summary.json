@@ -1,0 +1,39 @@
+{
+  "AUROC": {
+    "N": 100,
+    "mean": 0.8621574406013507,
+    "median": 0.8802463345146272,
+    "sd": 0.09649026634592409
+  },
+  "EF_at5": {
+    "N": 100,
+    "mean": 5.318071982154413,
+    "median": 5.323809523809524,
+    "sd": 1.487268673643672
+  },
+  "N": 100,
+  "SD": "Sample SD (ddof=1); each complex has equal weight.",
+  "method": "mpn_plus_transformer_occlusion",
+  "p_AUROC_vs_050": 3.896559845095909e-18,
+  "p_top10_vs_own_random": 3.895900458013434e-18,
+  "p_top5_vs_own_random": 3.895680685825538e-18,
+  "random_expected_fraction": {
+    "N": 100,
+    "mean": 0.1567271196107959,
+    "median": 0.158312447786132,
+    "sd": 0.03648493130826345
+  },
+  "top10_hit_fraction": {
+    "N": 100,
+    "mean": 0.6589999999999999,
+    "median": 0.7,
+    "sd": 0.1544589775881472
+  },
+  "top5_hit_fraction": {
+    "N": 100,
+    "mean": 0.8019999999999997,
+    "median": 0.8,
+    "sd": 0.18747659786617304
+  },
+  "wilcoxon": "Two-sided signed-rank, zero_method=wilcox; no multiple-comparison correction; p=1 for all-zero differences."
+}

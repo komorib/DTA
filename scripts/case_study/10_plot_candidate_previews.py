@@ -245,7 +245,7 @@ def mechanistic():
         rmse.bar(x+offset,f.delta_RMSE,.33,color=color,label=label)
         shift.bar(x+offset,f.fraction_shift_gt025,.33,color=color)
         for i,value in enumerate(f.delta_RMSE):rmse.annotate('%+.3f'%value,(i+offset,value),xytext=(0,3 if value>=0 else -10),textcoords='offset points',ha='center',fontsize=7)
-    rmse.axhline(0,color=GREY,lw=.8);rmse.set_ylabel('ΔRMSE');rmse.set_xticks([]);rmse.legend(frameon=False,fontsize=7)
+    rmse.axhline(0,color=GREY,lw=.8);rmse.set_ylabel('ΔRMSE');rmse.set_xticks([]);rmse.legend(frameon=False,fontsize=7,ncol=2,loc='upper center')
     rmse.margins(y=.3);rmse.set_title('b  Pathway interventions',loc='left')
     shift.set(xticks=x,xticklabels=labels,ylabel='Fraction |prediction shift| > 0.25');shift.yaxis.set_major_formatter(PercentFormatter(1));shift.set_ylim(0,min(1,max(shift.get_ylim()[1],.1)*1.15))
     violins=auc.violinplot(cohort.AUROC,positions=[1],showmedians=True,showextrema=False)

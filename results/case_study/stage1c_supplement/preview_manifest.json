@@ -3,6 +3,19 @@
   "figures": [
     {
       "dpi": 300,
+      "pdf": "results/case_study/stage1c_supplement/previews/preview_fig4a_mechanistic.pdf",
+      "pdf_sha256": "efaa4880edc982a8141bb0edd01828edd3dbf22a82c8d8e816b3f4f16144d9ef",
+      "png": "results/case_study/stage1c_supplement/previews/preview_fig4a_mechanistic.png",
+      "png_pixels": [
+        4800,
+        1950
+      ],
+      "png_sha256": "bc814a12f20cbd4f0df42a0ab342748d8998397b134bcc63bd2383914bdff933",
+      "stem": "preview_fig4a_mechanistic",
+      "vector_pdf": true
+    },
+    {
+      "dpi": 300,
       "pdf": "results/case_study/stage1c_supplement/previews/preview_caseA_4gkh.pdf",
       "pdf_sha256": "a2b83789a4f88289c9c2e8eca9c072ad24df354a18fcc18b9487a59eba37d322",
       "png": "results/case_study/stage1c_supplement/previews/preview_caseA_4gkh.png",
@@ -54,12 +67,12 @@
       "vector_pdf": true
     }
   ],
-  "plot_code_sha256": "ce5269a55be0738ecba7a4a435c2ea4bf76c00255384a916e008ead572a37d32",
+  "plot_code_sha256": "bdcc206c6a8d339fe5955f52636728013554e38937e00d786bd0c9912af7df71",
   "pymol_note": "Self-contained original structure strings and validated author selections; scripts generated, PyMOL rendering not part of this task.",
   "pymol_scripts": [
     "previews/pymol_4gkh.pml",
     "previews/pymol_3zm6.pml"
   ],
   "rendering": "300-DPI PNG rendered from the same vector PDF; RDKit molecular SVGs embedded as vector PDF paths; no raster images in PDFs.",
-  "status": "cases_complete"
+  "status": "complete"
 }

@@ -1,0 +1,9 @@
+{
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "code_sha256": {
+    "09_cohort_occlusion_100.py": "0cc6c141926acbe7d5e5a24441fe32400a2dc5a32ac183d5e663a57a999f5037",
+    "supplement_common.py": "06d6bafe8760c4ecd5f8ded982f2875f709cb3ffc31f8cb295d7f06819a73e64"
+  },
+  "sample_sha256": "482753d176ea5837fccda9a56d49d6644dfba8b72303f87a86dfaf5bb7908e25",
+  "stage1b_prediction_sha256": "222f15d2afccd229ef81a87b41af1cb7731c8e49e646dd89828a54dcaa1e8b95"
+}

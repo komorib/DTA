@@ -1,0 +1,19 @@
+{
+  "PNG_DPI": 300,
+  "ZIP_CRC_and_all_payload_checksums": true,
+  "archive_bytes": 6853109,
+  "archive_sha256": "fa6bf240308e350a4a8909383a6377a294daebe549cbef2d12fe3bf8bb443571",
+  "cohort_N": 100,
+  "common_test": 4291,
+  "new_case_predictions": 14,
+  "pathway_statistics_rows": 32,
+  "preview_figures": 5,
+  "pymol_scripts_syntax_checked": 2,
+  "recomputed_statistics": true,
+  "report_sections": 3,
+  "residue_interventions": 7036,
+  "sealed_inputs_unchanged": true,
+  "source_geometry_hashes_checked": 100,
+  "status": "passed",
+  "vector_PDF": true
+}
