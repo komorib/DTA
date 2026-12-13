@@ -1,0 +1,20 @@
+{
+  "archive": "LP_PDBBind_similarity_EXTERNAL_AND_FULL_RESULTS_ONLY_20261213.zip",
+  "bytes": 1059521,
+  "members": [
+    "MANIFEST.json",
+    "RESULTS.md",
+    "cohort_membership.csv",
+    "common_threshold_metrics.csv",
+    "label_complete.json",
+    "native_threshold_metrics.csv",
+    "predictions_with_similarity.csv",
+    "predictions_with_similarity.parquet",
+    "protocol.json",
+    "source_audit.json",
+    "status.json",
+    "test_similarity_labels.csv"
+  ],
+  "sha256": "fe39bd88dd17287e8ee6328a7379c4f432b195db23349dcf7208876e9b120839",
+  "status": "passed"
+}

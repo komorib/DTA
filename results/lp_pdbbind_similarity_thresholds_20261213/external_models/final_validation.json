@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "fe39bd88dd17287e8ee6328a7379c4f432b195db23349dcf7208876e9b120839",
+  "audit_type": "independent_six_external_plus_current_Full_existing_prediction_replay",
+  "checks": {
+    "Full_actual_train_reference_only": true,
+    "archive_crc_manifest_and_out_agree": true,
+    "current_Full_replaces_historical_v2": true,
+    "frozen_predictions_and_sources": true,
+    "identical_common_keys_per_threshold": true,
+    "independent_metrics": true,
+    "long_csv_parquet_npz_agree": true,
+    "native_coverage_and_exclusions": true
+  },
+  "counts": {
+    "archive_members": 12,
+    "external_models": 6,
+    "independent_metric_comparisons": 280,
+    "manifest_file_hashes": 11,
+    "models": 7,
+    "native_prediction_rows": 32689,
+    "raw_membership_rows": 4860,
+    "sealed_report_invariant_metric_comparisons": 48,
+    "shared_test_keys": 4291,
+    "threshold_metric_rows": 56
+  },
+  "created_utc": "2026-12-13T12:23:53.747854+00:00",
+  "model_inference_run": false,
+  "model_retrained": false,
+  "shared_cohort_sha256": "c4a475c98d08b6c347c8fc0c4298c7d2c4197e7400bc47733b7c98087df0517f",
+  "similarities_recomputed": false,
+  "similarity_reference_train_count": 11037,
+  "status": "passed"
+}

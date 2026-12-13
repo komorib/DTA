@@ -1,0 +1,18 @@
+{
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "inputs_unchanged": true,
+  "labels_sha256": "526bb90bfdf64b2eb1553a5c59fdda19b8175fb2cbb5ecb6e2a1beb810faaf39",
+  "length_composition_pruned": 2083496,
+  "maximum_adaptive_worker_capacity": 3,
+  "membership_certificates_exact": true,
+  "model_test": 4751,
+  "official_alignments": 112220,
+  "raw_test": 4860,
+  "signature_sha256": "24294af24b770c360de56a77b2029d4e4e939821d3fc123932061fb7334779be",
+  "status": "passed",
+  "threshold_bound_alignments": 7239553,
+  "threshold_bound_pruned": 7129505,
+  "unique_query_sequences": 2633,
+  "unique_train_sequences": 7493,
+  "wall_seconds": 606.1930013308302
+}

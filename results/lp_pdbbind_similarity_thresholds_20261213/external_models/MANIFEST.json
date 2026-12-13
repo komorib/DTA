@@ -1,0 +1,50 @@
+{
+  "files": {
+    "RESULTS.md": {
+      "bytes": 5262,
+      "sha256": "a1acceec89e33fea43c0fc831a6ca36fb73f3a49001b65f3a6d0346c136d122c"
+    },
+    "cohort_membership.csv": {
+      "bytes": 512428,
+      "sha256": "0a0d5cce823f5e56793f6a2a4f7c2c32353efabc185de1f91715ac2d29a7f266"
+    },
+    "common_threshold_metrics.csv": {
+      "bytes": 5909,
+      "sha256": "b7e3da67dfb4bcc5c0c809ca047d6973734c22d3459381f583053f3b76efd531"
+    },
+    "label_complete.json": {
+      "bytes": 701,
+      "sha256": "6d6b536a41dfe68d1a6062eb106dcead7a90da6bd5b86bafd4dbff7ec19984a1"
+    },
+    "native_threshold_metrics.csv": {
+      "bytes": 5886,
+      "sha256": "8a4d1574a40d11d8e2bcb14ccf71e3515fc7f1aaac37c965d3072852b29cb87e"
+    },
+    "predictions_with_similarity.csv": {
+      "bytes": 2533430,
+      "sha256": "bbf89bd836dc0d243da7397f61553126dff9324a1d9ddd3a0766ca4dbe4d41ac"
+    },
+    "predictions_with_similarity.parquet": {
+      "bytes": 376124,
+      "sha256": "abd9ded398e02c5a971fda7b7cf25335c0b92b9a19d3aea5f8ccedd6169923cb"
+    },
+    "protocol.json": {
+      "bytes": 3163,
+      "sha256": "4360084ca3ca0c39ceb209a15056ffb7aaac70664878b21c4c0fe1218f521504"
+    },
+    "source_audit.json": {
+      "bytes": 13861,
+      "sha256": "c91bd00ed33e5fcbf56e4d2e64aaf3382be0aaa53bb1d4c051e30c40a411c7f0"
+    },
+    "status.json": {
+      "bytes": 2105,
+      "sha256": "11807f5b00ea14ba17838d8533ce3cae50ae9cd563d42147c794d1ee1736eff8"
+    },
+    "test_similarity_labels.csv": {
+      "bytes": 803792,
+      "sha256": "526bb90bfdf64b2eb1553a5c59fdda19b8175fb2cbb5ecb6e2a1beb810faaf39"
+    }
+  },
+  "format_version": 1,
+  "scope": "results_only_no_sequences_weights_code_or_shards"
+}

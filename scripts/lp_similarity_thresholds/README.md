@@ -25,4 +25,17 @@ SIMD 证书的证明：将一个任意全局比对的得分定义为 `10 × 匹�
 
 `runtime/` 是本机编译库，`label_shards/` 是可续算的序列证书缓存，均不进入结果包。CPU worker 根据主机实时空闲量调整，并降低调度优先级，避免挤占现有任务。
 
+## 六个既有外部模型的相同分层
+
+用户追加授权后，复用正式 `LP_PDBBind_ExternalFair_v1` 六模型冻结预测，与当前 Full 共享上述四标签：
+
+```bash
+/home/user/wangzhiwen/miniconda3/envs/gernabind/bin/python scripts/lp_similarity_thresholds/build_external_results.py
+/home/user/wangzhiwen/miniconda3/envs/gernabind/bin/python scripts/lp_similarity_thresholds/check_external_results.py
+```
+
+产物在同一结果目录的 `external_models/`。`RESULTS.md` 和 `common_threshold_metrics.csv` 以七者共同覆盖的 4,291 个 PDB 为基底再分层，四组共同 N 分别为 695、1,070、1,374、1,485；`native_threshold_metrics.csv` 另保留各模型自身可用预测的全部覆盖。两种口径分开，不混用样本数。
+
+所有标签的训练参考仍为 Full 实际训练 11,037 条，并非外部模型各自训练池。外部实际训练数不同，分层只用于同一固定测试子集的比较。使用的六个模型为 TankBind、CASTER-DTA、3DProtDTA、GraphDTA、DeepDTAGen、AttentionMGT-DTA，没有使用历史 pretrained 诊断结果或旧 Full v2。`source_audit.json` 记录冻结预测、checkpoint、历史封存报告及原标签的来源哈希。结果专用 ZIP 在 `external_models/transfer/`，不更改原 Full 结果包。
+
 官方来源：[相似度定义](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/calc_similarities.ipynb)、[划分参数](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/create_splitting.ipynb)、[全局比对与跨类别修复](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/filter_cross_category_leakage.py)。
