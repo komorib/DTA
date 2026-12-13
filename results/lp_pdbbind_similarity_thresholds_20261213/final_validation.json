@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "4eb0eaed3374c5467e7ac3b6931df1e35b6b8b98036e4a50f358d90ba0264318",
+  "audit_type": "independent_frozen_results_read_only_replay",
+  "biopython": "1.79",
+  "checks": {
+    "archive_crc_manifest_and_out_agree": true,
+    "csv_parquet_and_npz_agree": true,
+    "frozen_inputs_and_checkpoint": true,
+    "independent_metrics": true,
+    "official_first_path_witness_replay": true,
+    "output_json_checksums": true,
+    "raw_and_model_test_membership": true,
+    "same_query_labels_bounds_and_witness": true
+  },
+  "counts": {
+    "actual_training_samples": 11037,
+    "archive_members": 10,
+    "duplicate_query_consistency_checks": 2227,
+    "fixed_input_files_hashed": 9,
+    "independent_metric_comparisons": 20,
+    "independent_threshold_count_comparisons": 12,
+    "independently_reconstructed_alignment_scores": 2605,
+    "joined_fixed_predictions": 4751,
+    "manifest_file_hashes": 9,
+    "output_json_checksums": 3,
+    "raw_test_labels": 4860,
+    "threshold_metric_rows": 4,
+    "unique_queries_without_witness": 28,
+    "unique_query_sequences": 2633,
+    "unique_query_witnesses": 2605,
+    "witness_integer_statistics_compared": 5210,
+    "witness_test_rows": 4826
+  },
+  "created_utc": "2026-12-13T11:32:09.600410+00:00",
+  "model_inference_run": false,
+  "model_retrained": false,
+  "source_checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "status": "passed"
+}

@@ -1,0 +1,145 @@
+{
+  "continuous_identity_policy": "bounds are certificates; exact max is populated only when explicitly computed",
+  "coverage": {
+    "earliest_index_exclusion_reason": "not_recorded_in_available_source_artifacts",
+    "in_index_but_missing_lmdb": 34,
+    "not_in_historical_imported_index": 75
+  },
+  "created_utc": "2026-12-13T11:30:50.938218+00:00",
+  "evaluated_test_count": 4751,
+  "exact_max_identity_count": 1650,
+  "frozen_historical_train": true,
+  "full_summary_sanity": {
+    "MAE": 1.1422133237951675,
+    "Pearson": 0.5698808992456982,
+    "RMSE": 1.4427209206979648,
+    "legacy_full_summary_spearman_not_used": true,
+    "passed": true
+  },
+  "input_audit_sha256": "f34e633e4eee7e2a48368b3d68f726078388e892356d906b94d3b67fad04e306",
+  "inputs": {
+    "checkpoint": {
+      "bytes": 105299781,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/aligned_msa/best.pt",
+      "sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad"
+    },
+    "full_summary": {
+      "bytes": 2046,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/summary.json",
+      "sha256": "c05c9fc218381bd1a36c8175a1970dcad25d3ce4430e2fd194b1a18912f881ea"
+    },
+    "imported_index": {
+      "bytes": 5672637,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/external_benchmarks/imported_index_20260721/index.pkl",
+      "sha256": "b89eeb580aa7727502be55fdb0222eac25b9f21a74488b6d1ef1f9fe674b112b"
+    },
+    "predictions": {
+      "bytes": 44423,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/test_predictions.npz",
+      "sha256": "66136961dca14d5a16b85d0096abd12861206bdfdf2c8e83b7aee98d5cc5ea46"
+    },
+    "source_csv": {
+      "bytes": 10943440,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/LP_PDBBind.csv",
+      "sha256": "121ca090fede90ec87b214ddae939f2c37803b2ab7b36be6933819b29216f93a"
+    },
+    "split_summary": {
+      "bytes": 4223,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/split_summary.json",
+      "sha256": "808fb6ccfadcdd7bd4d6785c05fe2f69ed90e021f00670ab95e07d46b05a1f57"
+    },
+    "test_manifest": {
+      "bytes": 298950,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/test_manifest.json",
+      "sha256": "f8741d40837568c552ca0bd3725e0b079ba855d56d2a663c0bb95c4bc09c95b8"
+    },
+    "train_manifest": {
+      "bytes": 693925,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/train_manifest.json",
+      "sha256": "def47b0307750099bcd8accc17ac5c6960d4d92ffc789daac2cadb10faf55213"
+    },
+    "training_summary": {
+      "bytes": 7025,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/summary.json",
+      "sha256": "7e445c8a9465557d491cad1e3ed4c4b5028cd94ee832acd6ca6b97c7e9b9069a"
+    }
+  },
+  "label_complete_sha256": "6d6b536a41dfe68d1a6062eb106dcead7a90da6bd5b86bafd4dbff7ec19984a1",
+  "label_input_sha256": "526bb90bfdf64b2eb1553a5c59fdda19b8175fb2cbb5ecb6e2a1beb810faaf39",
+  "metric_definitions": {
+    "CI": "true difference >1e-8; prediction difference <=1e-8 gives exclusive half credit",
+    "Spearman": "scipy.stats.spearmanr; average ranks for ties"
+  },
+  "metric_reasons": {
+    "30": {},
+    "35": {},
+    "40": {},
+    "45": {}
+  },
+  "model_inference_run": false,
+  "model_retrained": false,
+  "protocol_sha256": "4360084ca3ca0c39ceb209a15056ffb7aaac70664878b21c4c0fe1218f521504",
+  "raw_test_count": 4860,
+  "scope": "Full_only_four_sequence_identity_thresholds",
+  "similarity_status_counts": {
+    "certified_above_45": 2340,
+    "certified_at_most_30": 870,
+    "exact_identical_training_sequence": 737,
+    "exact_maximum": 913
+  },
+  "status": "passed",
+  "threshold_results": [
+    {
+      "CI": 0.7045098787005993,
+      "MAE": 1.2411020111070938,
+      "N_evaluated": 840,
+      "N_no_prediction": 31,
+      "N_raw_test": 871,
+      "Pearson": 0.5852627491527634,
+      "RMSE": 1.5523733090535219,
+      "Spearman": 0.5772574843391952,
+      "threshold_pct": 30
+    },
+    {
+      "CI": 0.6949251196778878,
+      "MAE": 1.1609588187623119,
+      "N_evaluated": 1252,
+      "N_no_prediction": 37,
+      "N_raw_test": 1289,
+      "Pearson": 0.5667908490048423,
+      "RMSE": 1.4610114673319257,
+      "Spearman": 0.5555191324458673,
+      "threshold_pct": 35
+    },
+    {
+      "CI": 0.7010351942737902,
+      "MAE": 1.1452217706518875,
+      "N_evaluated": 1607,
+      "N_no_prediction": 43,
+      "N_raw_test": 1650,
+      "Pearson": 0.5772405936351744,
+      "RMSE": 1.4573957292223674,
+      "Spearman": 0.570278110937693,
+      "threshold_pct": 40
+    },
+    {
+      "CI": 0.7000784900640226,
+      "MAE": 1.1442336257530243,
+      "N_evaluated": 1737,
+      "N_no_prediction": 46,
+      "N_raw_test": 1783,
+      "Pearson": 0.5749967400298993,
+      "RMSE": 1.456050457235773,
+      "Spearman": 0.568630309520138,
+      "threshold_pct": 45
+    }
+  ],
+  "thresholds_pct": [
+    30,
+    35,
+    40,
+    45
+  ],
+  "training_reference_count": 11037,
+  "unique_query_sequences": 2633
+}

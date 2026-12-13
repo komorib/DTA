@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "official_first_path_pairs": 151,
+  "independent_linear_DP_pairs": 87,
+  "exhaustive_small_reference_queries": 36,
+  "exact_boundary_tests": 8,
+  "input_order": "test first, train second",
+  "biopython": "1.79",
+  "parasail": "1.3.4",
+  "code_sha256": {
+    "alignment.py": "aef9e47bbda03b6bfc90ce6fcdf067a558e8c4e2f2e52efd034bc6e29c6924f9",
+    "firstpath.c": "c425e47c28ecf642f1aaf3c3d1bd8e881bdb1d6f5210cda39bcde126714629d2",
+    "check_alignment.py": "90bc8cbac353127ec3db599a5f3c0a4bcfd78a1545292597fc3a9b21d9a59518"
+  },
+  "note": "CPU software correctness diagnostic; no model inference or scientific test results."
+}

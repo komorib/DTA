@@ -1,0 +1,26 @@
+{
+  "archive": "LP_PDBBind_similarity_30_35_40_45_RESULTS_ONLY_20261213.zip",
+  "bytes": 724274,
+  "excluded_content": [
+    "input_sequences",
+    "weights",
+    "source_code",
+    "cache_shards",
+    "historical_stage1_results"
+  ],
+  "manifest_sha256": "890403fc1c313ef8bd3f0eaff57d5eb00ade054c3dfbbb69118a0fbc42de21c1",
+  "members": [
+    "MANIFEST.json",
+    "RESULTS.md",
+    "full_predictions_with_similarity.csv",
+    "full_predictions_with_similarity.parquet",
+    "input_audit.json",
+    "label_complete.json",
+    "protocol.json",
+    "status.json",
+    "test_similarity_labels.csv",
+    "threshold_metrics.csv"
+  ],
+  "sha256": "4eb0eaed3374c5467e7ac3b6931df1e35b6b8b98036e4a50f358d90ba0264318",
+  "status": "passed"
+}

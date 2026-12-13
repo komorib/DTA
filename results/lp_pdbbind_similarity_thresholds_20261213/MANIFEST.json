@@ -1,0 +1,42 @@
+{
+  "files": {
+    "RESULTS.md": {
+      "bytes": 3946,
+      "sha256": "fa82f9c576442534ee7889df733c5710a1cce4c9be791d7d03ac84f0914c6d9f"
+    },
+    "full_predictions_with_similarity.csv": {
+      "bytes": 1023301,
+      "sha256": "a651260c8caac8aab19a73592374b51d89dc0909320885b8589f1b757d468bfd"
+    },
+    "full_predictions_with_similarity.parquet": {
+      "bytes": 354106,
+      "sha256": "50ba7cd5dcfa99a407e8788938b946dd7df5ebbe32810239ed88ecb22789dcd0"
+    },
+    "input_audit.json": {
+      "bytes": 1994,
+      "sha256": "f34e633e4eee7e2a48368b3d68f726078388e892356d906b94d3b67fad04e306"
+    },
+    "label_complete.json": {
+      "bytes": 701,
+      "sha256": "6d6b536a41dfe68d1a6062eb106dcead7a90da6bd5b86bafd4dbff7ec19984a1"
+    },
+    "protocol.json": {
+      "bytes": 3163,
+      "sha256": "4360084ca3ca0c39ceb209a15056ffb7aaac70664878b21c4c0fe1218f521504"
+    },
+    "status.json": {
+      "bytes": 5222,
+      "sha256": "3346ce93430def6fe915fce511fbe535aab49ac863570faed0558db569fb9600"
+    },
+    "test_similarity_labels.csv": {
+      "bytes": 803792,
+      "sha256": "526bb90bfdf64b2eb1553a5c59fdda19b8175fb2cbb5ecb6e2a1beb810faaf39"
+    },
+    "threshold_metrics.csv": {
+      "bytes": 526,
+      "sha256": "02726c4a42efde131d5b07dca6d98aa5ac1b6f6284a10adab7b9c12120d84842"
+    }
+  },
+  "format_version": 1,
+  "scope": "results_only_no_sequences_weights_code_or_cache_shards"
+}

@@ -1,0 +1,35 @@
+{
+  "actual_train": 11037,
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "inputs_unchanged": true,
+  "missing_reason_note": "75 raw test entries absent from the pre-existing imported index; their original per-entry exclusion cause was not recovered. 34 further entries are listed as missing LMDB keys.",
+  "model_test": 4751,
+  "no_prediction": 109,
+  "no_prediction_missing_lmdb": 34,
+  "no_prediction_not_in_imported_index": 75,
+  "raw_test": 4860,
+  "raw_train": 11513,
+  "signature": {
+    "biopython": "1.79",
+    "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+    "code_sha256": {
+      "alignment.py": "aef9e47bbda03b6bfc90ce6fcdf067a558e8c4e2f2e52efd034bc6e29c6924f9",
+      "firstpath.c": "c425e47c28ecf642f1aaf3c3d1bd8e881bdb1d6f5210cda39bcde126714629d2",
+      "run_labels.py": "3754909502fbb4e5dd3ab4d1fb3e0088952ebea9ed79b73104d451c21ee5c466"
+    },
+    "inputs": {
+      ".codex_runtime/early-kv-full-model-test-gpu7-20261117/test_predictions.npz": "66136961dca14d5a16b85d0096abd12861206bdfdf2c8e83b7aee98d5cc5ea46",
+      "data/LP_PDBBind.csv": "121ca090fede90ec87b214ddae939f2c37803b2ab7b36be6933819b29216f93a",
+      "data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/test_manifest.json": "f8741d40837568c552ca0bd3725e0b079ba855d56d2a663c0bb95c4bc09c95b8",
+      "data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/train_manifest.json": "def47b0307750099bcd8accc17ac5c6960d4d92ffc789daac2cadb10faf55213",
+      "external_benchmarks/imported_index_20260721/index.pkl": "b89eeb580aa7727502be55fdb0222eac25b9f21a74488b6d1ef1f9fe674b112b"
+    },
+    "ordering_hints_sha256": "c213e4dac4b42eca907b7fb91489e2b707082a8e128aaa215b6ff36fcd1c5917",
+    "parasail": "1.3.4"
+  },
+  "source_prediction_sha256": "66136961dca14d5a16b85d0096abd12861206bdfdf2c8e83b7aee98d5cc5ea46",
+  "status": "passed",
+  "training_reference_unchanged": true,
+  "unique_query_sequences": 2633,
+  "unique_train_sequences": 7493
+}
