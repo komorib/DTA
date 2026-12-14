@@ -1,0 +1,530 @@
+{
+  "builder_code": {
+    "build_external_results.py": {
+      "bytes": 19889,
+      "path": "scripts/lp_similarity_thresholds/build_external_results.py",
+      "sha256": "dbee597bead7b6f02e56f3415a5dfdbf93a701eae49eb16791e20dd67ed85e75"
+    },
+    "build_results.py": {
+      "bytes": 30741,
+      "path": "scripts/lp_similarity_thresholds/build_results.py",
+      "sha256": "4e424fb31114d0cee065b2d93723981675363b337e97ef35a84dc12f7081464a"
+    },
+    "build_six_threshold_results.py": {
+      "bytes": 29718,
+      "path": "scripts/lp_similarity_thresholds/build_six_threshold_results.py",
+      "sha256": "daa6e370d71db2c454ce995fc829ca00183f2ce6dfa515880d915f17d3b944c5"
+    }
+  },
+  "common_count": 4291,
+  "common_key_sha256": "c4a475c98d08b6c347c8fc0c4298c7d2c4197e7400bc47733b7c98087df0517f",
+  "fixed_inputs": {
+    "checkpoint": {
+      "bytes": 105299781,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/aligned_msa/best.pt",
+      "sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad"
+    },
+    "full_summary": {
+      "bytes": 2046,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/summary.json",
+      "sha256": "c05c9fc218381bd1a36c8175a1970dcad25d3ce4430e2fd194b1a18912f881ea"
+    },
+    "imported_index": {
+      "bytes": 5672637,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/external_benchmarks/imported_index_20260721/index.pkl",
+      "sha256": "b89eeb580aa7727502be55fdb0222eac25b9f21a74488b6d1ef1f9fe674b112b"
+    },
+    "predictions": {
+      "bytes": 44423,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/test_predictions.npz",
+      "sha256": "66136961dca14d5a16b85d0096abd12861206bdfdf2c8e83b7aee98d5cc5ea46"
+    },
+    "source_csv": {
+      "bytes": 10943440,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/LP_PDBBind.csv",
+      "sha256": "121ca090fede90ec87b214ddae939f2c37803b2ab7b36be6933819b29216f93a"
+    },
+    "split_summary": {
+      "bytes": 4223,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/split_summary.json",
+      "sha256": "808fb6ccfadcdd7bd4d6785c05fe2f69ed90e021f00670ab95e07d46b05a1f57"
+    },
+    "test_manifest": {
+      "bytes": 298950,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/test_manifest.json",
+      "sha256": "f8741d40837568c552ca0bd3725e0b079ba855d56d2a663c0bb95c4bc09c95b8"
+    },
+    "train_manifest": {
+      "bytes": 693925,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/train_manifest.json",
+      "sha256": "def47b0307750099bcd8accc17ac5c6960d4d92ffc789daac2cadb10faf55213"
+    },
+    "training_summary": {
+      "bytes": 7025,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/summary.json",
+      "sha256": "7e445c8a9465557d491cad1e3ed4c4b5028cd94ee832acd6ca6b97c7e9b9069a"
+    }
+  },
+  "full_reference_train": {
+    "bytes": 693925,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/train_manifest.json",
+    "sha256": "def47b0307750099bcd8accc17ac5c6960d4d92ffc789daac2cadb10faf55213"
+  },
+  "label_inputs": {
+    "input_audit.json": {
+      "bytes": 5537,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20_45_20261214/input_audit.json",
+      "sha256": "3e1d6971b0d0c8a3dd18da916daed529ed0af3fa573b2ff65ec98c76fe9cc567"
+    },
+    "label_complete.json": {
+      "bytes": 1013,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20_45_20261214/label_complete.json",
+      "sha256": "0050de148e886d3973b583d9af15cff982f195b59dcfc11e967f0b13fd7b701b"
+    },
+    "protocol.json": {
+      "bytes": 4590,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20_45_20261214/protocol.json",
+      "sha256": "8c6cc0afeb3cafd80629bd0b54fc7127f8bf5e898ef6bd06c7ec12403b589f92"
+    },
+    "test_similarity_labels.csv": {
+      "bytes": 880508,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20_45_20261214/test_similarity_labels.csv",
+      "sha256": "4bcfba4902dd028e00d73c196f380581ee71f8485dd0fee6f521dae70454d678"
+    }
+  },
+  "metric_definitions": {
+    "CI": "true diff >1e-8; prediction diff <=1e-8 exclusive half credit",
+    "Spearman": "scipy.stats.spearmanr average tie ranks"
+  },
+  "models": {
+    "3dprot": {
+      "actual_training_count": 10950,
+      "actual_training_count_source": {
+        "field": "train",
+        "file": {
+          "bytes": 222,
+          "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/lp_external_fair_v1/3dprot_seed42/prepare_summary.json",
+          "sha256": "f98219fdfdf69366dfe34a0605b9fea10edd66b0282861fb63ef22ee591286d4"
+        },
+        "validation_field": "val"
+      },
+      "actual_validation_count": 2364,
+      "checkpoint": {
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/3dprot_seed42/best_model.pt",
+        "sha256": "f24f1dd311d9d81e9843d64c3793ac2a146a04162a7ea4513724e669ab218c5e"
+      },
+      "checkpoint_epoch": 390,
+      "excluded_count": 21,
+      "fair_run_manifest": {
+        "bytes": 1186,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/3dprot_seed42/fair_run_manifest.json",
+        "sha256": "556bed7e53a5f9f793378e3bc09ab9e5e2cb245b41d4088d4dc4cc42d13e2a6a"
+      },
+      "input_strata": [
+        "protein_structure",
+        "ligand_smiles_graph"
+      ],
+      "native_count": 4730,
+      "native_sanity_metrics": {
+        "CI": 0.6465939991460092,
+        "MAE": 1.3452312410306226,
+        "Pearson": 0.4244189567219939,
+        "RMSE": 1.7618713920053082,
+        "Spearman": 0.4189271801146351
+      },
+      "predictions": {
+        "bytes": 36865,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/3dprot_seed42/test_predictions.npz",
+        "sha256": "778a813f3e388fffa6e453e0b0b57b4ff282ee1d776ad8815cc08235664a298a"
+      },
+      "provenance": {
+        "bytes": 3584,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/3dprot_seed42/test_predictions.provenance.json",
+        "sha256": "b4cc9543d675c9ace54e734ccad0edea365c05302b271643f852ab06cf08491f"
+      },
+      "training_source": {
+        "bytes": 6931915,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/lp_external_fair_source_v1/train_val.csv",
+        "sha256": "d57809d39cb68aa7ee84798ebe17b1366db44d6aa9dfab37b6e0bf5e9700f842"
+      }
+    },
+    "attentionmgt": {
+      "actual_training_count": 9323,
+      "actual_training_count_source": {
+        "field": "train",
+        "file": {
+          "bytes": 192,
+          "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/lp_external_fair_v1/attentionmgt_seed42/prepare_summary.json",
+          "sha256": "a9d5b27bfece4916b6d5f9ec83738bab768e89e66356d2ebe2e275342b009d84"
+        },
+        "validation_field": "val"
+      },
+      "actual_validation_count": 2125,
+      "checkpoint": {
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/attentionmgt_seed42/best_model.pt",
+        "sha256": "29278893de4488179049b9957593e3ec35fbc3a1f6600bf38e8106b8a9f87111"
+      },
+      "checkpoint_epoch": 3,
+      "excluded_count": 441,
+      "fair_run_manifest": {
+        "bytes": 2383,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/attentionmgt_seed42/fair_run_manifest.json",
+        "sha256": "0cebd62e15c031f6c53cf88d280c8193a15ab726f16eec385d877455d0f6593f"
+      },
+      "input_strata": [
+        "pocket_structure",
+        "pretrained_esm2_8m_input",
+        "ligand_smiles_graph"
+      ],
+      "native_count": 4310,
+      "native_sanity_metrics": {
+        "CI": 0.5787537098333357,
+        "MAE": 1.370209214219361,
+        "Pearson": 0.24136156985207632,
+        "RMSE": 1.76838833833044,
+        "Spearman": 0.23529295982660192
+      },
+      "predictions": {
+        "bytes": 33073,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/attentionmgt_seed42/test_predictions.npz",
+        "sha256": "d0dbdbdd86fb87ecc0f4cff97048c69d7d584b170d13bbcbdf2a49b6d511f781"
+      },
+      "provenance": {
+        "bytes": 59391,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/attentionmgt_seed42/test_predictions.provenance.json",
+        "sha256": "f25336c523e89f80260749495b7413a5d8e9781b5d5a27b18cfbfae503c0980c"
+      },
+      "training_source": {
+        "bytes": 6931915,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/lp_external_fair_source_v1/train_val.csv",
+        "sha256": "d57809d39cb68aa7ee84798ebe17b1366db44d6aa9dfab37b6e0bf5e9700f842"
+      }
+    },
+    "caster": {
+      "actual_training_count": 10910,
+      "actual_training_count_source": {
+        "field": "split_counts.train",
+        "file": {
+          "bytes": 913,
+          "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/caster_seed42/dataset_summary.json",
+          "sha256": "fbec2332e053d08a99045bc5ab5dda2936ce296479e36c12294fdc2ec893bf40"
+        },
+        "validation_field": "split_counts.val"
+      },
+      "actual_validation_count": 2353,
+      "checkpoint": {
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/caster_seed42/best_model.pt",
+        "sha256": "690509fe91bf8c7e3a97c5a438f4808d298dfcb010dc87895466041ae178d02c"
+      },
+      "checkpoint_epoch": 21,
+      "excluded_count": 64,
+      "fair_run_manifest": {
+        "bytes": 2185,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/caster_seed42/fair_run_manifest.json",
+        "sha256": "ec70c033dafc559f9383c0b569d21c2ad44b23f89f34e823ec831c7d3deb3db4"
+      },
+      "input_strata": [
+        "protein_structure",
+        "ligand_smiles_graph"
+      ],
+      "native_count": 4687,
+      "native_sanity_metrics": {
+        "CI": 0.6639514213681545,
+        "MAE": 1.2152125186993414,
+        "Pearson": 0.48970031461511804,
+        "RMSE": 1.519898695720267,
+        "Spearman": 0.47527211100938516
+      },
+      "predictions": {
+        "bytes": 36544,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/caster_seed42/test_predictions.npz",
+        "sha256": "c779a3e3a354471416b724fa7ca61092c561baa1ceb2a535bad0d65308d8ea71"
+      },
+      "provenance": {
+        "bytes": 8672,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/caster_seed42/test_predictions.provenance.json",
+        "sha256": "b161955fb17b3ab36cae9e689eec928daf26ec2639b4dfa2472ce891ac17bf6a"
+      },
+      "training_source": {
+        "bytes": 6931915,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/lp_external_fair_source_v1/train_val.csv",
+        "sha256": "d57809d39cb68aa7ee84798ebe17b1366db44d6aa9dfab37b6e0bf5e9700f842"
+      }
+    },
+    "deepdtagen": {
+      "actual_training_count": 11225,
+      "actual_training_count_source": {
+        "field": "train",
+        "file": {
+          "bytes": 417,
+          "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/lp_external_fair_v1/deepdtagen_seed42/prepare_summary.json",
+          "sha256": "4c67a7afc79451d387df3e21fa2a9b89e5b4a3567758ed1bbbf79286f5da6c78"
+        },
+        "validation_field": "val"
+      },
+      "actual_validation_count": 2404,
+      "checkpoint": {
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/deepdtagen_seed42/best_model.pt",
+        "sha256": "5af5e4b458fc515ed9871c21517344bfeb45285a69172a0bb313ac54ed3aceec"
+      },
+      "checkpoint_epoch": 44,
+      "excluded_count": 21,
+      "fair_run_manifest": {
+        "bytes": 1234,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/deepdtagen_seed42/fair_run_manifest.json",
+        "sha256": "231432e2e5b0a5692cf844e61650b9e5270292a998f49ea0f20b0047b41320aa"
+      },
+      "input_strata": [
+        "protein_sequence",
+        "ligand_smiles_graph"
+      ],
+      "native_count": 4730,
+      "native_sanity_metrics": {
+        "CI": 0.6153880537781019,
+        "MAE": 1.3537596593679384,
+        "Pearson": 0.3584698653323589,
+        "RMSE": 1.7172300076380842,
+        "Spearman": 0.33648843357213365
+      },
+      "predictions": {
+        "bytes": 36869,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/deepdtagen_seed42/test_predictions.npz",
+        "sha256": "1faaf15fe1cb276c2f234220d6e71cc4f38f79424b7207ff24faa5431db7fafe"
+      },
+      "provenance": {
+        "bytes": 3863,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/deepdtagen_seed42/test_predictions.provenance.json",
+        "sha256": "1b64863155933ee40f2ff4d4a63f25823c6e92895236fbedf48a910334b3fd9e"
+      },
+      "training_source": {
+        "bytes": 6931915,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/lp_external_fair_source_v1/train_val.csv",
+        "sha256": "d57809d39cb68aa7ee84798ebe17b1366db44d6aa9dfab37b6e0bf5e9700f842"
+      }
+    },
+    "full": {
+      "actual_training_count": 11037,
+      "actual_training_count_source": {
+        "field": "len(samples)",
+        "file": {
+          "bytes": 693925,
+          "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/train_manifest.json",
+          "sha256": "def47b0307750099bcd8accc17ac5c6960d4d92ffc789daac2cadb10faf55213"
+        }
+      },
+      "checkpoint": {
+        "bytes": 105299781,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/aligned_msa/best.pt",
+        "sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad"
+      },
+      "native_count": 4751,
+      "predictions": {
+        "bytes": 44423,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/test_predictions.npz",
+        "sha256": "66136961dca14d5a16b85d0096abd12861206bdfdf2c8e83b7aee98d5cc5ea46"
+      },
+      "training_reference_count": 11037
+    },
+    "graphdta": {
+      "actual_training_count": 11229,
+      "actual_training_count_source": {
+        "field": "CSV data rows excluding header",
+        "files": {
+          "train": {
+            "bytes": 5620321,
+            "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/graphdta_seed42/train_rows.csv",
+            "sha256": "cdb5ae3eb4d0b420a589fa0817f8662adfd0a266d92ddebffbc458339f4fdfe3"
+          },
+          "val": {
+            "bytes": 1034710,
+            "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/graphdta_seed42/val_rows.csv",
+            "sha256": "fa602c43b8de25ba97af1452d411e45475e9316f402b8eb0ef4aae6f028d3c4f"
+          }
+        }
+      },
+      "actual_validation_count": 2404,
+      "checkpoint": {
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/graphdta_seed42/best_model.pt",
+        "sha256": "13add9d912d267e010a9f15b66eed73408498661cc313f7a3e555ea0bee606c5"
+      },
+      "checkpoint_epoch": 3,
+      "excluded_count": 21,
+      "fair_run_manifest": {
+        "bytes": 1268,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/graphdta_seed42/fair_run_manifest.json",
+        "sha256": "c032ee157176c23cbdcc0fcc6b3acb33be27b9f647005b929e673aca10a2e965"
+      },
+      "input_strata": [
+        "protein_sequence",
+        "ligand_smiles_graph"
+      ],
+      "native_count": 4730,
+      "native_sanity_metrics": {
+        "CI": 0.6489626487556968,
+        "MAE": 1.2723167561698412,
+        "Pearson": 0.39765169450175863,
+        "RMSE": 1.6106754126003897,
+        "Spearman": 0.4385760150945673
+      },
+      "predictions": {
+        "bytes": 36533,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/graphdta_seed42/test_predictions.npz",
+        "sha256": "34a2a9a4a234010de1d633f7a0ce3c3c7dd8cc0c38a1f21b851c408f0c2ad7b6"
+      },
+      "provenance": {
+        "bytes": 3671,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/graphdta_seed42/test_predictions.provenance.json",
+        "sha256": "186a1d5308fd1993e79276f1318f156d4b1fbfc939faa340ab12305a1d76c8d5"
+      },
+      "training_source": {
+        "bytes": 6931915,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/lp_external_fair_source_v1/train_val.csv",
+        "sha256": "d57809d39cb68aa7ee84798ebe17b1366db44d6aa9dfab37b6e0bf5e9700f842"
+      }
+    },
+    "tankbind": {
+      "actual_training_count": 10949,
+      "actual_training_count_source": {
+        "field": "splits.train",
+        "file": {
+          "bytes": 166,
+          "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/lp_external_fair_v1/tankbind_seed42/metadata.json",
+          "sha256": "9442095a67f1b6af3852b280ac3714622e2bd82c252911a2981b79bee285f901"
+        },
+        "validation_field": "splits.val"
+      },
+      "actual_validation_count": 2362,
+      "checkpoint": {
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/tankbind_seed42/best_model.pt",
+        "sha256": "b86ed13de6ce10cd3df87848f3576e284a4ab7394deb79aca89e1a4e18dd4145"
+      },
+      "checkpoint_epoch": 65,
+      "excluded_count": 0,
+      "fair_run_manifest": {
+        "bytes": 2246,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/tankbind_seed42/fair_run_manifest.json",
+        "sha256": "7d7b2d4c602e9818ba0a698fdcd499b6e8f602863df79d60487de039bb4ee8c1"
+      },
+      "input_strata": [
+        "protein_structure",
+        "native_ligand_pose",
+        "native_binding_site"
+      ],
+      "native_count": 4751,
+      "native_sanity_metrics": {
+        "CI": 0.6840004984163195,
+        "MAE": 1.2603442164276355,
+        "Pearson": 0.5596852195750993,
+        "RMSE": 1.5997045776969498,
+        "Spearman": 0.5262213516035112
+      },
+      "predictions": {
+        "bytes": 37210,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/tankbind_seed42/test_predictions.npz",
+        "sha256": "698b85b39b016ce741149a74716b1a89b630d117fbc46783ec6fc348880ca617"
+      },
+      "provenance": {
+        "bytes": 1638,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/tankbind_seed42/test_predictions.provenance.json",
+        "sha256": "72aa828bc00d5266258ef2b21d8a05d0dc812503e8fc7e3f76c8084231528d63"
+      },
+      "training_source": {
+        "bytes": 6931915,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/lp_external_fair_source_v1/train_val.csv",
+        "sha256": "d57809d39cb68aa7ee84798ebe17b1366db44d6aa9dfab37b6e0bf5e9700f842"
+      }
+    }
+  },
+  "previous_four_threshold_checks": {
+    "common": {
+      "file": {
+        "bytes": 5909,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/external_models/common_threshold_metrics.csv",
+        "sha256": "b7e3da67dfb4bcc5c0c809ca047d6973734c22d3459381f583053f3b76efd531"
+      },
+      "metric_comparison": "exact binary64 numeric equality; no tolerance",
+      "passed": true,
+      "rows_checked": 28
+    },
+    "full": {
+      "file": {
+        "bytes": 526,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/threshold_metrics.csv",
+        "sha256": "02726c4a42efde131d5b07dca6d98aa5ac1b6f6284a10adab7b9c12120d84842"
+      },
+      "metric_comparison": "exact binary64 numeric equality; no tolerance",
+      "passed": true,
+      "rows_checked": 4
+    },
+    "native": {
+      "file": {
+        "bytes": 5886,
+        "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/external_models/native_threshold_metrics.csv",
+        "sha256": "8a4d1574a40d11d8e2bcb14ccf71e3515fc7f1aaac37c965d3072852b29cb87e"
+      },
+      "metric_comparison": "exact binary64 numeric equality; no tolerance",
+      "passed": true,
+      "rows_checked": 28
+    }
+  },
+  "previous_labels": {
+    "bytes": 803792,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/test_similarity_labels.csv",
+    "sha256": "526bb90bfdf64b2eb1553a5c59fdda19b8175fb2cbb5ecb6e2a1beb810faaf39"
+  },
+  "raw_test_count": 4860,
+  "reference_train_count": 11037,
+  "scope": "six_identity_thresholds_seven_frozen_models",
+  "sealed_external_report": {
+    "bytes": 107315,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/Model/LP_PDBBind_ExternalFair_v1/sealed_seven_test_20261017.json",
+    "sha256": "3564b2b01e37ffa7ecceb5231000f3551c97d73827541fcb3a4750cf8f4388fc"
+  },
+  "similarity_reference": "same current Full actual-train reference for all models; not model-specific train identities",
+  "subset_counts": {
+    "20": {
+      "common": 83,
+      "common_key_sha256": "2d82330ad56641d7f953f7cce2a88d12b6a730ed8082fd3a1d46f0da81d88ff6",
+      "full": 96,
+      "raw": 102
+    },
+    "25": {
+      "common": 490,
+      "common_key_sha256": "b7b9342f1039f0c3fa77ef4190f3482de933a652bbd74bd34e63bffd6975022d",
+      "full": 595,
+      "raw": 620
+    },
+    "30": {
+      "common": 695,
+      "common_key_sha256": "e23df58aa3aeecb00b203070c8bad861798d38af45706573122b7743052a7295",
+      "full": 840,
+      "raw": 871
+    },
+    "35": {
+      "common": 1070,
+      "common_key_sha256": "68804910549fa136e438be6cbf91394ecd952c963f47fddde7e7a9cc3d861812",
+      "full": 1252,
+      "raw": 1289
+    },
+    "40": {
+      "common": 1374,
+      "common_key_sha256": "d49ff1e2f4aab7650a06d6d9170d534dcba9c175e8f53712a1711681b2b3ce18",
+      "full": 1607,
+      "raw": 1650
+    },
+    "45": {
+      "common": 1485,
+      "common_key_sha256": "89265975babf5b0617ddfce1e2ccec9cd4841f4b02226ca450d8d9f4a11d5c7b",
+      "full": 1737,
+      "raw": 1783
+    }
+  },
+  "thresholds_pct": [
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+  ]
+}

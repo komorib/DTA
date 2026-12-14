@@ -1,0 +1,39 @@
+{
+  "archive_sha256": "ccabb99c3bba6fd4b693a9ee72b3251ff52f0b7d932927310ef25d6381e4e6c5",
+  "checks": {
+    "archive_crc_manifest_and_out_agree": true,
+    "coverage_and_raw_missing_reasons": true,
+    "frozen_inputs_and_seven_predictions": true,
+    "full_and_long_csv_parquet_npz_agree": true,
+    "independent_metrics": true,
+    "new_bounds_narrow_old_certificates": true,
+    "new_witnesses_match_official_first_path": true,
+    "old_exact_maxima_preserved": true,
+    "old_four_boolean_labels_unchanged": true,
+    "old_four_threshold_archives_unchanged": true,
+    "six_threshold_common_and_native_cohorts": true
+  },
+  "counts": {
+    "archive_members": 16,
+    "changed_witnesses_replayed": 302,
+    "exactly_preserved_old_metric_values": 300,
+    "full_predictions": 4751,
+    "independent_metric_comparisons": 450,
+    "independent_metric_rows": 90,
+    "manifest_file_hashes": 15,
+    "old_boolean_labels_compared": 19440,
+    "raw_labels": 4860,
+    "relative_change_values_checked": 175,
+    "reused_previously_verified_witnesses": 2331,
+    "seven_model_predictions": 32689,
+    "shared_prediction_keys": 4291,
+    "unique_queries": 2633,
+    "unique_witness_free_certificates": 0
+  },
+  "created_utc": "2026-12-14T09:30:14.775855+00:00",
+  "model_inference_run": false,
+  "model_retrained": false,
+  "note": "Replayed changed saved witnesses only; reused old independently verified witnesses; no additional train/test pairs selected.",
+  "similarity_reference_train_count": 11037,
+  "status": "passed"
+}

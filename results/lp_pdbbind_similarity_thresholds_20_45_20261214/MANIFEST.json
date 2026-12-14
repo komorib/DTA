@@ -1,0 +1,66 @@
+{
+  "files": {
+    "RESULTS.md": {
+      "bytes": 16261,
+      "sha256": "258df854598e0e1b7b2aff5aaaaa6df1fd62c6d941ef3db157b898d0f6d3dbbc"
+    },
+    "cohort_membership.csv": {
+      "bytes": 570038,
+      "sha256": "ec624a54a34949d63b200462d743b06770be5bdd2ec056e54da554e8380bf849"
+    },
+    "common_threshold_metrics.csv": {
+      "bytes": 8760,
+      "sha256": "6cdeab0dc4357c0a45abfffb43f8d6e7808ee04f316db754f43f8f898587bef6"
+    },
+    "full_predictions_with_similarity.csv": {
+      "bytes": 1026314,
+      "sha256": "6cceb2f65a130b9ba4f392d2e830d57220be44bfba366f56e1737d2c0348dc7f"
+    },
+    "full_predictions_with_similarity.parquet": {
+      "bytes": 363211,
+      "sha256": "564f041f5be7d33ad3eb21a15e9efb05b451081184da586575135b74f5deba66"
+    },
+    "input_audit.json": {
+      "bytes": 5537,
+      "sha256": "3e1d6971b0d0c8a3dd18da916daed529ed0af3fa573b2ff65ec98c76fe9cc567"
+    },
+    "label_complete.json": {
+      "bytes": 1013,
+      "sha256": "0050de148e886d3973b583d9af15cff982f195b59dcfc11e967f0b13fd7b701b"
+    },
+    "native_threshold_metrics.csv": {
+      "bytes": 8734,
+      "sha256": "857fa7cbacaec33a03d4b997fea0a060bd44e158892a51b4df5971a8776ac762"
+    },
+    "predictions_with_similarity.csv": {
+      "bytes": 2921003,
+      "sha256": "3589ddc2328d38987237485294e712f0867a82fb986650d37406df5d31dd5fed"
+    },
+    "predictions_with_similarity.parquet": {
+      "bytes": 380871,
+      "sha256": "9c37b6fd3bc31eae20b120a39566eed6b4bea9d586a8586b157450eacd04e53a"
+    },
+    "protocol.json": {
+      "bytes": 4590,
+      "sha256": "8c6cc0afeb3cafd80629bd0b54fc7127f8bf5e898ef6bd06c7ec12403b589f92"
+    },
+    "source_audit.json": {
+      "bytes": 22194,
+      "sha256": "0362ffd833a05eec52539ab1005074ea5aaf39093edb06dc880f00c6eaa1079a"
+    },
+    "status.json": {
+      "bytes": 18647,
+      "sha256": "08ba6e4ca999f959ad27a2a3dc4aadf93efd92ab2c3f0e1d2a2775ccbb232e78"
+    },
+    "test_similarity_labels.csv": {
+      "bytes": 880508,
+      "sha256": "4bcfba4902dd028e00d73c196f380581ee71f8485dd0fee6f521dae70454d678"
+    },
+    "threshold_metrics.csv": {
+      "bytes": 741,
+      "sha256": "59f034829c134544adc8fa2bcb34419c78217b690d7bf94339ab3c324b43eb8a"
+    }
+  },
+  "format_version": 1,
+  "scope": "results_only_no_sequences_weights_code_or_cache_shards"
+}

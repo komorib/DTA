@@ -1,0 +1,26 @@
+{
+  "biopython": "1.79",
+  "boundary_classification_queries": 6,
+  "certificate": "global max_A(5*matches-aligned_length)<=0 proves every identity<=20%; equality retained",
+  "code_sha256": {
+    "alignment.py": "aef9e47bbda03b6bfc90ce6fcdf067a558e8c4e2f2e52efd034bc6e29c6924f9",
+    "check_lower_alignment.py": "bad85ddd293311496f5e43e222db20a11bc3f397ebb7675b20017d6396f8b48e",
+    "extend_lower_thresholds.py": "1ebca1fab5063a93a2e8d785a953671812daa97eb9d16f4d8dd9c5c40667018d",
+    "firstpath.c": "c425e47c28ecf642f1aaf3c3d1bd8e881bdb1d6f5210cda39bcde126714629d2"
+  },
+  "diagnostic": "CPU software correctness only; no model inference or scientific experiment",
+  "exact_integer_boundary_checks": 6,
+  "exhaustive_small_reference_queries": 48,
+  "independent_linear_DP_pairs": 49,
+  "input_order": "test first, train second",
+  "observed_boundary_statuses": [
+    "certified_above_25",
+    "certified_at_most_20",
+    "exact_identical_training_sequence",
+    "extended_exact_maximum"
+  ],
+  "official_first_path_pairs": 65,
+  "parasail": "1.3.4",
+  "small_reference_unique_sequences": 14,
+  "status": "passed"
+}

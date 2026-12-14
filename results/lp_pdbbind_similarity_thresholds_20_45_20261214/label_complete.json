@@ -1,0 +1,40 @@
+{
+  "computed_unique_queries": 449,
+  "inputs_unchanged": true,
+  "labels_sha256": "4bcfba4902dd028e00d73c196f380581ee71f8485dd0fee6f521dae70454d678",
+  "length_composition_pruned": 411497,
+  "maximum_adaptive_worker_capacity": 33,
+  "membership_certificates_exact": true,
+  "model_test": 4751,
+  "official_alignments": 2354914,
+  "original_four_threshold_labels_unchanged": true,
+  "origins": {
+    "lower_threshold_computation": 449,
+    "old_certificate": 2184
+  },
+  "raw_test": 4860,
+  "reused_unique_queries": 2184,
+  "signature_sha256": "89e21c47c8f52ea3edbc385aa469295d6b9fc1d24dde85be16d6c13129300e62",
+  "status": "passed",
+  "threshold_bound_alignments": 2920576,
+  "threshold_bound_pruned": 566083,
+  "threshold_counts": {
+    "20": 102,
+    "25": 620,
+    "30": 871,
+    "35": 1289,
+    "40": 1650,
+    "45": 1783
+  },
+  "thresholds_pct": [
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+  ],
+  "unique_query_sequences": 2633,
+  "unique_train_sequences": 7493,
+  "wall_seconds": 350.44880172330886
+}

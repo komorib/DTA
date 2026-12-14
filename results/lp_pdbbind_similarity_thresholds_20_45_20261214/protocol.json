@@ -1,0 +1,73 @@
+{
+  "added_threshold_percent": [
+    20,
+    25
+  ],
+  "biopython": "1.79",
+  "bound_output": "Continuous exact max only when proven exact; bounds may remain open. All six membership flags are exact.",
+  "checkpoint_sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad",
+  "code_sha256": {
+    "alignment.py": "aef9e47bbda03b6bfc90ce6fcdf067a558e8c4e2f2e52efd034bc6e29c6924f9",
+    "extend_lower_thresholds.py": "1ebca1fab5063a93a2e8d785a953671812daa97eb9d16f4d8dd9c5c40667018d",
+    "firstpath.c": "c425e47c28ecf642f1aaf3c3d1bd8e881bdb1d6f5210cda39bcde126714629d2"
+  },
+  "comparison": "<=",
+  "current_official_update": "The 2026-12-13 removal of train/val samples is documented but is not substituted for the frozen checkpoint training set.",
+  "direction": "test sequence first, train sequence second; Biopython 1.79 first-optimal tie convention",
+  "exact_computation": "Reuse sealed 30/35/40/45 labels and existing bounds. For unresolved 20/25 labels, AA-composition upper bounds and SIMD max_A(5*matches-aligned_length)<=0 certify <=20%; other pairs use the unchanged official first-path C kernel. A witness >25% can exclude both new subsets. No bound is reported as an exact continuous maximum.",
+  "inputs": {
+    ".codex_runtime/early-kv-full-model-test-gpu7-20261117/test_predictions.npz": "66136961dca14d5a16b85d0096abd12861206bdfdf2c8e83b7aee98d5cc5ea46",
+    "data/LP_PDBBind.csv": "121ca090fede90ec87b214ddae939f2c37803b2ab7b36be6933819b29216f93a",
+    "data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/test_manifest.json": "f8741d40837568c552ca0bd3725e0b079ba855d56d2a663c0bb95c4bc09c95b8",
+    "data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/train_manifest.json": "def47b0307750099bcd8accc17ac5c6960d4d92ffc789daac2cadb10faf55213",
+    "external_benchmarks/imported_index_20260721/index.pkl": "b89eeb580aa7727502be55fdb0222eac25b9f21a74488b6d1ef1f9fe674b112b"
+  },
+  "labels": "Six cumulative exact membership labels relative to the same Full actual train 11037.",
+  "ligand": "Keep historical LP split membership and its original ligand rule (Morgan/Dice <0.99); no new ligand threshold or split cleanup.",
+  "lower_alignment_check": {
+    "bytes": 1117,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20_45_20261214/lower_alignment_check.json",
+    "sha256": "2ba82db1fcb3e156eb41b91229b816fa1d416cc094f896d092849e7f94214ffe"
+  },
+  "model_inference": "Reuse sealed Full predictions; no training or GPU inference.",
+  "normalization": "Remove ':' chain separators; map non-BLOSUM62 characters to X, as in official cross-category code.",
+  "ordering_hints_sha256": "c213e4dac4b42eca907b7fb91489e2b707082a8e128aaa215b6ff36fcd1c5917",
+  "original_four_threshold_sources": {
+    "final_validation.json": {
+      "bytes": 1439,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/final_validation.json",
+      "sha256": "e1c2b7b46c15566ba7eef047716c4665a00c911967cb16bccc2a36c62407261f"
+    },
+    "label_complete.json": {
+      "bytes": 701,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/label_complete.json",
+      "sha256": "6d6b536a41dfe68d1a6062eb106dcead7a90da6bd5b86bafd4dbff7ec19984a1"
+    },
+    "protocol.json": {
+      "bytes": 3163,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/protocol.json",
+      "sha256": "4360084ca3ca0c39ceb209a15056ffb7aaac70664878b21c4c0fe1218f521504"
+    },
+    "test_similarity_labels.csv": {
+      "bytes": 803792,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/test_similarity_labels.csv",
+      "sha256": "526bb90bfdf64b2eb1553a5c59fdda19b8175fb2cbb5ecb6e2a1beb810faaf39"
+    }
+  },
+  "parasail": "1.3.4",
+  "protein_similarity": "First optimal Needleman-Wunsch global alignment; BLOSUM62; gap open -10, extend -0.5; exact matches / aligned length including gaps.",
+  "source_urls": [
+    "https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/calc_similarities.ipynb",
+    "https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/create_splitting.ipynb",
+    "https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/filter_cross_category_leakage.py"
+  ],
+  "threshold_percent": [
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+  ],
+  "training_reference": "The fixed existing Full checkpoint actual train manifest; historical LP split."
+}

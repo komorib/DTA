@@ -1,0 +1,89 @@
+{
+  "code_sha256": {
+    "alignment.py": "aef9e47bbda03b6bfc90ce6fcdf067a558e8c4e2f2e52efd034bc6e29c6924f9",
+    "extend_lower_thresholds.py": "1ebca1fab5063a93a2e8d785a953671812daa97eb9d16f4d8dd9c5c40667018d",
+    "firstpath.c": "c425e47c28ecf642f1aaf3c3d1bd8e881bdb1d6f5210cda39bcde126714629d2"
+  },
+  "frozen_inputs": {
+    "checkpoint": {
+      "bytes": 105299781,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/aligned_msa/best.pt",
+      "sha256": "f5ecc499732ad62503b73b64d1488b1aa19032c052208d33ee6db4c2dee437ad"
+    },
+    "full_summary": {
+      "bytes": 2046,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/summary.json",
+      "sha256": "c05c9fc218381bd1a36c8175a1970dcad25d3ce4430e2fd194b1a18912f881ea"
+    },
+    "imported_index": {
+      "bytes": 5672637,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/external_benchmarks/imported_index_20260721/index.pkl",
+      "sha256": "b89eeb580aa7727502be55fdb0222eac25b9f21a74488b6d1ef1f9fe674b112b"
+    },
+    "predictions": {
+      "bytes": 44423,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/early-kv-full-model-test-gpu7-20261117/test_predictions.npz",
+      "sha256": "66136961dca14d5a16b85d0096abd12861206bdfdf2c8e83b7aee98d5cc5ea46"
+    },
+    "source_csv": {
+      "bytes": 10943440,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/LP_PDBBind.csv",
+      "sha256": "121ca090fede90ec87b214ddae939f2c37803b2ab7b36be6933819b29216f93a"
+    },
+    "split_summary": {
+      "bytes": 4223,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/split_summary.json",
+      "sha256": "808fb6ccfadcdd7bd4d6785c05fe2f69ed90e021f00670ab95e07d46b05a1f57"
+    },
+    "test_manifest": {
+      "bytes": 298950,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/test_manifest.json",
+      "sha256": "f8741d40837568c552ca0bd3725e0b079ba855d56d2a663c0bb95c4bc09c95b8"
+    },
+    "train_manifest": {
+      "bytes": 693925,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/data/PDBbind_chain_esm_residue_DTA/lp_pdbbind/train_manifest.json",
+      "sha256": "def47b0307750099bcd8accc17ac5c6960d4d92ffc789daac2cadb10faf55213"
+    },
+    "training_summary": {
+      "bytes": 7025,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/.codex_runtime/molformer-early-kv-gpu7-20261112_222241-63318/summary.json",
+      "sha256": "7e445c8a9465557d491cad1e3ed4c4b5028cd94ee832acd6ca6b97c7e9b9069a"
+    }
+  },
+  "lower_alignment_check": {
+    "bytes": 1117,
+    "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20_45_20261214/lower_alignment_check.json",
+    "sha256": "2ba82db1fcb3e156eb41b91229b816fa1d416cc094f896d092849e7f94214ffe"
+  },
+  "source_labels": {
+    "final_validation.json": {
+      "bytes": 1439,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/final_validation.json",
+      "sha256": "e1c2b7b46c15566ba7eef047716c4665a00c911967cb16bccc2a36c62407261f"
+    },
+    "label_complete.json": {
+      "bytes": 701,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/label_complete.json",
+      "sha256": "6d6b536a41dfe68d1a6062eb106dcead7a90da6bd5b86bafd4dbff7ec19984a1"
+    },
+    "protocol.json": {
+      "bytes": 3163,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/protocol.json",
+      "sha256": "4360084ca3ca0c39ceb209a15056ffb7aaac70664878b21c4c0fe1218f521504"
+    },
+    "test_similarity_labels.csv": {
+      "bytes": 803792,
+      "path": "/home/user/wangzhiwen/GerNA-Bind/results/lp_pdbbind_similarity_thresholds_20261213/test_similarity_labels.csv",
+      "sha256": "526bb90bfdf64b2eb1553a5c59fdda19b8175fb2cbb5ecb6e2a1beb810faaf39"
+    }
+  },
+  "thresholds_pct": [
+    20,
+    25,
+    30,
+    35,
+    40,
+    45
+  ]
+}

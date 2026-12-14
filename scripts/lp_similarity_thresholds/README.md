@@ -38,4 +38,20 @@ SIMD 证书的证明：将一个任意全局比对的得分定义为 `10 × 匹�
 
 所有标签的训练参考仍为 Full 实际训练 11,037 条，并非外部模型各自训练池。外部实际训练数不同，分层只用于同一固定测试子集的比较。使用的六个模型为 TankBind、CASTER-DTA、3DProtDTA、GraphDTA、DeepDTAGen、AttentionMGT-DTA，没有使用历史 pretrained 诊断结果或旧 Full v2。`source_audit.json` 记录冻结预测、checkpoint、历史封存报告及原标签的来源哈希。结果专用 ZIP 在 `external_models/transfer/`，不更改原 Full 结果包。
 
+## 追加 ≤20%、≤25%：六个阈值
+
+2026-12-14 按用户要求将上限扩展为 20%、25%、30%、35%、40%、45%，仍使用当前 Full 和六个外部模型的既有预测。
+
+```bash
+bash scripts/lp_similarity_thresholds/run_cpu_six.sh
+```
+
+新产物单独存放在 `results/lp_pdbbind_similarity_thresholds_20_45_20261214/`。原四阈值产物保持封存；新标签逐行保留四个旧标记，原 Full、共同样本和 native 的旧四组指标按原顺序复算并要求数值完全相等。
+
+旧计算对部分样本只证明相似度 ≤30%，不能直接用于判定 ≤20% 或 ≤25%。`extend_lower_thresholds.py` 先复用已有精确值或足以判定两个新标签的上下界，再对未决序列补算。新增 SIMD 证书最大化 `5×匹配数−对齐长度`（match=4、mismatch=−1、线性 gap=−1），非正最优分证明所有全局比对 identity 均 ≤20%；未被证书排除的训练序列继续用原官方首条最优路径计算。真实 identity >25% 的见证可终止两个新标签的判定，新旧上下界取交集，连续最大值仍只在精确求得时填写。
+
+`threshold_metrics.csv` 为 Full 六组全覆盖指标；`common_threshold_metrics.csv`、`native_threshold_metrics.csv` 分别有 42 行。共同集仍为七模型均有预测的 4,291 个 PDB，再按六阈值筛选；所有模型共用相对 Full 训练集的标签。报告和结果专用 ZIP 一并包含六个阈值的五项指标、逐条预测、覆盖账本及来源记录。空样本或不足以定义的指标留空并记录原因，不补预测。
+
+`lower_alignment_check.json` 记录新证书与官方比对的小型正确性校验；`final_validation.json` 记录六阈值指标、变化值、见证、旧结果一致性和 ZIP 的独立复核。`runtime/`、`label_shards/` 仅供本地续算，不进入结果包或代码提交。
+
 官方来源：[相似度定义](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/calc_similarities.ipynb)、[划分参数](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/create_splitting.ipynb)、[全局比对与跨类别修复](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/filter_cross_category_leakage.py)。
