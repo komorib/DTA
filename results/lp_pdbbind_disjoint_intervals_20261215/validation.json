@@ -1,0 +1,59 @@
+{
+  "additional_equal_30": 0,
+  "coverage": [
+    {
+      "N_common": 490,
+      "N_full": 594,
+      "N_raw": 619,
+      "interval": "<25%"
+    },
+    {
+      "N_common": 204,
+      "N_full": 245,
+      "N_raw": 251,
+      "interval": "[25%,30%)"
+    },
+    {
+      "N_common": 375,
+      "N_full": 412,
+      "N_raw": 418,
+      "interval": "[30%,35%)"
+    },
+    {
+      "N_common": 303,
+      "N_full": 354,
+      "N_raw": 360,
+      "interval": "[35%,40%)"
+    },
+    {
+      "N_common": 113,
+      "N_full": 132,
+      "N_raw": 135,
+      "interval": "[40%,45%]"
+    }
+  ],
+  "exact_edge_counts_raw": {
+    "25": 1,
+    "30": 1,
+    "35": 1,
+    "40": 2
+  },
+  "independently_checked_metrics": 350,
+  "interval_order": [
+    "<25%",
+    "[25%,30%)",
+    "[30%,35%)",
+    "[35%,40%)",
+    "[40%,45%]"
+  ],
+  "model_inference_run": false,
+  "model_retrained": false,
+  "official_pairs_checked": 12853,
+  "overlap_pdb_count": 0,
+  "source_directory": "results/lp_pdbbind_similarity_thresholds_20_45_20261214",
+  "source_manifest_sha256": "2d2395064ffd77aa0915bb91fb757f4d95e75f89686119c6ecebdf5cacdce6dc",
+  "status": "passed",
+  "strict_30_checks": 151,
+  "training_reference": "Full actual train (11037)",
+  "union_equals_archived_le45": true
+}

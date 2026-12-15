@@ -1,0 +1,9 @@
+{
+  "RESULTS.md": "71cf8d81bf4d5614cd23be07cb783d359d8610523a9418595d7e9f9c3d5acc82",
+  "boundary_30.csv": "d3738256e44aa117b7aa23d26e6085bb6b63134a0fc9928f5d1bad121a65e605",
+  "common_interval_metrics.csv": "bac3543609dbae65775ded53f7986a0e245c46ac1fb866df50e06668d8e5bf2e",
+  "interval_counts.csv": "a068cf7ae0284721860f4e79aa36ce912c46dd9dbd5a387e3de17f7e95d70441",
+  "interval_predictions.csv": "0c7ed63307ae1f1be4dee2d1c9d73db429ebb86a5bfe591850197c75209e5324",
+  "native_interval_metrics.csv": "872b976b283da46367019b080a5c10681a649cf2f9e817475b798e8dfd49ef1a",
+  "validation.json": "b6a464aa54283bcbfdf151901628a66a5d0b1a1aa8ecf9519acf367892a3a3a9"
+}

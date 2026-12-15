@@ -54,4 +54,15 @@ bash scripts/lp_similarity_thresholds/run_cpu_six.sh
 
 `lower_alignment_check.json` 记录新证书与官方比对的小型正确性校验；`final_validation.json` 记录六阈值指标、变化值、见证、旧结果一致性和 ZIP 的独立复核。`runtime/`、`label_shards/` 仅供本地续算，不进入结果包或代码提交。
 
+## 互斥区间统计
+
+2026-12-15 将原 ≤45% 范围按 `<25%`、`[25%,30%)`、`[30%,35%)`、`[35%,40%)`、`[40%,45%]` 分成五组。边界值归入以该值为下限的一组。旧计算中 151 条去重序列只确定了最大一致性 ≤30%，补查等号时保留组成上界等于 30% 或线性打分等于 0 的候选，并按原首路径计算实际匹配数。
+
+```bash
+/home/user/wangzhiwen/miniconda3/envs/gernabind/bin/python -B scripts/lp_similarity_thresholds/resolve_interval_boundary.py
+/home/user/wangzhiwen/miniconda3/envs/gernabind/bin/python -B scripts/lp_similarity_thresholds/build_interval_results.py
+```
+
+两步均用 CPU。脚本读取已校验的六阈值标签和逐条预测，输出至 `results/lp_pdbbind_disjoint_intervals_20261215/`。主表按七模型共同样本逐组重算，补充表按各模型可用预测重算。原始 PDB、Full 和共同样本分别合计 1,783、1,737 和 1,485 条。各组互斥，并集与原 ≤45% 集合相同。
+
 官方来源：[相似度定义](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/calc_similarities.ipynb)、[划分参数](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/create_splitting.ipynb)、[全局比对与跨类别修复](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/filter_cross_category_leakage.py)。
