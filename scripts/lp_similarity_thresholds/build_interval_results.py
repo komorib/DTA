@@ -18,8 +18,8 @@ ZIP_NAME = "LP_PDBBind_disjoint_intervals_RESULTS_ONLY_20261215.zip"
 BOUNDARY_SHA = "d3738256e44aa117b7aa23d26e6085bb6b63134a0fc9928f5d1bad121a65e605"
 
 
-def write_csv(name, rows):
-    with (OUT / name).open("w", encoding="utf-8", newline="") as handle:
+def write_csv(name, rows, out=OUT):
+    with (out / name).open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
@@ -164,21 +164,26 @@ def main():
         independently_checked_metrics=len(rows)*len(METRIC_NAMES), model_inference_run=False, model_retrained=False))
     members = ["RESULTS.md", "interval_counts.csv", "common_interval_metrics.csv", "native_interval_metrics.csv",
                "interval_predictions.csv", "validation.json", "boundary_30.csv"]
-    hashes = {name: sha256(OUT / name) for name in members}
-    write_json(OUT / "MANIFEST.json", hashes)
-    hashes["MANIFEST.json"] = sha256(OUT / "MANIFEST.json")
-    transfer = OUT / "transfer"
+    archive = package(OUT, members, ZIP_NAME)
+    print(json.dumps(dict(coverage=coverage, checked=len(rows)*5, bytes=archive.stat().st_size, sha256=sha256(archive))))
+
+
+def package(out, members, zip_name):
+    hashes = {name: sha256(out / name) for name in members}
+    write_json(out / "MANIFEST.json", hashes)
+    hashes["MANIFEST.json"] = sha256(out / "MANIFEST.json")
+    transfer = out / "transfer"
     transfer.mkdir(exist_ok=True)
-    archive = transfer / ZIP_NAME
+    archive = transfer / zip_name
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name in hashes:
-            z.write(OUT / name, arcname=name)
+            z.write(out / name, arcname=name)
     with zipfile.ZipFile(archive) as z:
         require(z.testzip() is None and sorted(z.namelist()) == sorted(hashes), "ZIP members differ")
         for name, expected in hashes.items():
             require(hashlib.sha256(z.read(name)).hexdigest() == expected, "ZIP payload differs")
-    (transfer / (ZIP_NAME + ".sha256")).write_text(sha256(archive) + "  " + ZIP_NAME + "\n", encoding="ascii")
-    print(json.dumps(dict(coverage=coverage, checked=len(rows)*5, bytes=archive.stat().st_size, sha256=sha256(archive))))
+    (transfer / (zip_name + ".sha256")).write_text(sha256(archive) + "  " + zip_name + "\n", encoding="ascii")
+    return archive
 
 
 if __name__ == "__main__":

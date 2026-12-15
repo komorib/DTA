@@ -65,4 +65,15 @@ bash scripts/lp_similarity_thresholds/run_cpu_six.sh
 
 两步均用 CPU。脚本读取已校验的六阈值标签和逐条预测，输出至 `results/lp_pdbbind_disjoint_intervals_20261215/`。主表按七模型共同样本逐组重算，补充表按各模型可用预测重算。原始 PDB、Full 和共同样本分别合计 1,783、1,737 和 1,485 条。各组互斥，并集与原 ≤45% 集合相同。
 
+## 追加 45%–50% 区间
+
+```bash
+/home/user/wangzhiwen/miniconda3/envs/gernabind/bin/python -B scripts/lp_similarity_thresholds/resolve_upper_50.py
+/home/user/wangzhiwen/miniconda3/envs/gernabind/bin/python -B scripts/lp_similarity_thresholds/build_intervals_to_50.py
+```
+
+两步继续复用已有模型预测和 Full 的 11,037 条实际训练记录。旧标签的 45% 以上样本中，已有严格高于 50% 的比对见证者直接排除，其余 195 条记录对应 155 条去重序列。程序检查所有可能改善原见证的训练序列。仅在实际比对一致性严格超过 50% 后才可提前停止，原值恰好为 50% 仍需检查其余候选。保留在新组内的样本记录精确最大值，最终见证用 Bio.Align 的首条最优路径复核。
+
+新报告和轻量结果包在 `results/lp_pdbbind_disjoint_intervals_to_50_20261215/`。原始测试集没有恰好 45% 的样本，末两组记为 `[40%,45%)`、`[45%,50%]`。合并时逐项核对前五组的 PDB 集合和五项指标。
+
 官方来源：[相似度定义](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/calc_similarities.ipynb)、[划分参数](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/create_splitting.ipynb)、[全局比对与跨类别修复](https://github.com/THGLab/LP-PDBBind/blob/543d8acdc203f2d22dab0f6acc385686bc417804/dataset_creation/filter_cross_category_leakage.py)。

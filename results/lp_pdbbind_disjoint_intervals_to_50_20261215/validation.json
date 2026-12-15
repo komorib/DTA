@@ -1,0 +1,64 @@
+{
+  "at_45_count": 0,
+  "at_50_pdb_ids": [
+    "4u0i"
+  ],
+  "boundary_50_sha256": "cbfa4f6fcc2d7d1d13150d6172b15603db8c3adf1367e2e03ae8bbe45a8562ff",
+  "common_count": 1617,
+  "coverage": [
+    {
+      "N_common": 490,
+      "N_full": 594,
+      "N_raw": 619,
+      "interval": "<25%"
+    },
+    {
+      "N_common": 204,
+      "N_full": 245,
+      "N_raw": 251,
+      "interval": "[25%,30%)"
+    },
+    {
+      "N_common": 375,
+      "N_full": 412,
+      "N_raw": 418,
+      "interval": "[30%,35%)"
+    },
+    {
+      "N_common": 303,
+      "N_full": 354,
+      "N_raw": 360,
+      "interval": "[35%,40%)"
+    },
+    {
+      "N_common": 113,
+      "N_full": 132,
+      "N_raw": 135,
+      "interval": "[40%,45%)"
+    },
+    {
+      "N_common": 132,
+      "N_full": 151,
+      "N_raw": 155,
+      "interval": "[45%,50%]"
+    }
+  ],
+  "excluded_above_50_raw": 2922,
+  "independently_checked_metrics": 420,
+  "interval_order": [
+    "<25%",
+    "[25%,30%)",
+    "[30%,35%)",
+    "[35%,40%)",
+    "[40%,45%)",
+    "[45%,50%]"
+  ],
+  "model_inference_run": false,
+  "model_retrained": false,
+  "overlap_pdb_count": 0,
+  "previous_five_groups_identical": true,
+  "previous_interval_manifest_sha256": "81503ffc31b17f5afdd016e24b037723cb9fe90d4f2d6d1a22cfd85874e54fbf",
+  "raw_count": 1938,
+  "source_manifest_sha256": "2d2395064ffd77aa0915bb91fb757f4d95e75f89686119c6ecebdf5cacdce6dc",
+  "status": "passed"
+}
